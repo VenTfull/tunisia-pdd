@@ -1,3 +1,4 @@
+import { references } from '../data/references';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -40,21 +41,6 @@ interface QuizViewProps {
   onStartNextPlanDay: (dayNumber: number) => void;
   onExit: () => void;
 }
-
-const code = 'https://www.transport.tn/uploads/Loi/Route.pdf#page=';
-const references: [string[], string, string][] = [
-  [['c02','c04','c05'], 'Минтранс Туниса • ст. 8, с. 270', code + '270'],
-  [['c07','c08'], 'Приказ от 31.03.2021 • ст. 2 и приложение', 'https://www.jurisitetunisie.com/download_jort.php?f=A2021_9986-F2021_031.pdf'],
-  [['c28'], 'Кодекс дорожного движения • ст. 13', code + '15'],
-  [['c52','m19'], 'Минтранс Туниса • обгон, с. 272', code + '272'],
-  [['l01','l13','l14'], 'Минтранс Туниса • таблица баллов, с. 128–129', code + '128'],
-  [['l08','l09','l10'], 'Закон 2024-48 • ст. 49', 'https://jort.tn/view/journal-officiel/fr/2024/149/loi-2024-48/'],
-  [['d08','d09'], 'La Presse • периодичность техосмотра', 'https://www.lapresse.tn/2026/12/13/visite-technique-des-vehicules-ce-quil-faut-retenir'],
-  [['a02'], 'Экстренные службы Туниса • GOV.UK', 'https://www.gov.uk/foreign-travel-advice/tunisia/getting-help'],
-  [['a03','a04','h12'], 'МВД Туниса • экстренные номера', 'https://www.interieur.gov.tn/ar/actualite/3268/بلاغ'],
-  [['a09'], 'Первая помощь • рекомендации 2025 года', 'https://www.resus.org.uk/cy/node/36662'],
-  [['a14'], 'Красный Крест • охлаждение ожога', 'https://www.redcross.org/content/dam/redcross/docs/Burn%20Cooling%E2%80%94ADVISORY.pdf'],
-];
 
 function Reference({id}: {id: string}) {
   const source = references.find(([ids]) => ids.includes(id));

@@ -1,3 +1,4 @@
+import { citedIds } from '../data/references';
 import React from 'react';
 import {
   AlertCircle,
@@ -31,6 +32,7 @@ interface HomeViewProps {
   onOpenPlan: () => void;
   onStartPlanDay: (dayNumber: number) => void;
   onStartExam: (timed: boolean) => void;
+  onStartCited: () => void;
   onStartCategory: (categoryId: CategoryId) => void;
   onStartMistakes: () => void;
   onStartBookmarks: () => void;
@@ -72,6 +74,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onOpenPlan,
   onStartPlanDay,
   onStartExam,
+  onStartCited,
   onStartCategory,
   onStartMistakes,
   onStartBookmarks,
@@ -276,7 +279,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </div>
 
-      {/* 10 Official ATTT Categories */}
+      <button type="button" onClick={onStartCited}
+        className="w-full rounded-2xl border border-sky-500/30 bg-sky-500/10 p-4 text-left text-sky-100">
+        <span className="block font-bold">Вопросы с источниками · {citedIds.size}</span>
+        <span className="block mt-1 text-xs">Начать тренировку. После ответа можно открыть документ и проверить правило.</span>
+      </button>
       <div>
         <div className="flex items-center justify-between px-1 mb-2.5">
           <h2 className="text-sm font-bold text-slate-200">Все 10 тем экзамена ATTT (без повторов)</h2>

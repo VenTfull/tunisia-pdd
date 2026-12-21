@@ -1,3 +1,4 @@
+import { citedIds } from './data/references';
 import { shuffleOptions } from './lib/shuffle';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, BookOpenCheck, BookText, CalendarCheck, Home } from 'lucide-react';
@@ -88,7 +89,7 @@ export const App: React.FC = () => {
         const spec = getPlanDaySpec(mode.dayNumber);
         pool = buildPlanDayQuestions(spec, QUESTIONS, progress);
       } else if (mode.type === 'practice') {
-        const filtered = mode.categoryId
+        const filtered = mode.citedOnly ? QUESTIONS.filter(q => citedIds.has(q.id)) : mode.categoryId
           ? QUESTIONS.filter((q) => q.category === mode.categoryId)
           : QUESTIONS;
         pool = sortQuestionsAntiRepeat(filtered, progress);
@@ -182,6 +183,7 @@ export const App: React.FC = () => {
             }}
             onStartPlanDay={(day) => launchQuiz({ type: 'plan_day', dayNumber: day })}
             onStartExam={(timed) => launchQuiz({ type: 'exam', timed })}
+            onStartCited={() => launchQuiz({ type: 'practice', citedOnly: true })}
             onStartCategory={(categoryId) => launchQuiz({ type: 'practice', categoryId })}
             onStartMistakes={() => launchQuiz({ type: 'mistakes' })}
             onStartBookmarks={() => launchQuiz({ type: 'bookmarks' })}

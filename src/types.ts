@@ -231,7 +231,7 @@ export interface PlanDaySpec {
 }
 
 export type QuizMode =
-  | { type: 'practice'; categoryId?: CategoryId }
+  | { type: 'practice'; categoryId?: CategoryId; citedOnly?: boolean }
   | { type: 'mistakes' }
   | { type: 'bookmarks' }
   | { type: 'exam'; timed: boolean }

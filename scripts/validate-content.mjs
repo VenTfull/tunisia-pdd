@@ -57,6 +57,14 @@ for (const [file, exportName] of questionFiles) {
   questions.push(...arr);
 }
 
+const {references, citedIds} = loadTsModule('src/data/references.ts');
+const ids = references.flatMap(([ids]) => ids);
+if (!ids.length || ids.length !== citedIds.size) fail('Empty or duplicate citations');
+for (const [group, label, url] of references) {
+  if (!label || !url.startsWith('https://')) fail('Invalid source ' + label);
+  for (const id of group) if (!questions.some(q => q.id === id)) fail('Missing source question ' + id);
+}
+ok('Questions with source links: ' + ids.length);
 const categoriesMod = loadTsModule('src/data/categories.ts');
 const categories = categoriesMod.CATEGORIES || [];
 const validCatIds = new Set(categories.map((c) => c.id));
