@@ -1,0 +1,612 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  Languages,
+  RotateCcw,
+  Timer,
+  Trophy,
+  XCircle,
+} from 'lucide-react';
+import { CATEGORY_MAP } from '../data/categories';
+import { hapticImpact, hapticNotify, setVerticalSwipesEnabled } from '../lib/telegram';
+import { CategoryId, ExamAttempt, Question, QuizMode, TranslationMode } from '../types';
+import { TrafficVisual } from './TrafficVisual';
+
+interface QuizViewProps {
+  mode: QuizMode;
+  questions: Question[];
+  bookmarkIds: string[];
+  translationMode: TranslationMode;
+  onChangeTranslationMode: (mode: TranslationMode) => void;
+  onToggleBookmark: (questionId: string) => void;
+  onPracticeAnswer: (
+    questionId: string,
+    categoryId: CategoryId,
+    isCorrect: boolean,
+    removeMistakeOnSuccess: boolean
+  ) => void;
+  onExamComplete: (
+    attempt: ExamAttempt,
+    questionResults: Array<{ id: string; category: CategoryId; isCorrect: boolean }>
+  ) => void;
+  onExit: () => void;
+}
+
+const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+const EXAM_QUESTION_SECONDS = 30;
+const PASSING_SCORE = 24;
+
+export const QuizView: React.FC<QuizViewProps> = ({
+  mode,
+  questions,
+  bookmarkIds,
+  translationMode,
+  onChangeTranslationMode,
+  onToggleBookmark,
+  onPracticeAnswer,
+  onExamComplete,
+  onExit,
+}) => {
+  const isExam = mode.type === 'exam';
+  const isTimedExam = mode.type === 'exam' && mode.timed;
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedByIdx, setSelectedByIdx] = useState<Record<number, number | null>>({});
+  const [showRuLocal, setShowRuLocal] = useState(false);
+  const [showKeyTerms, setShowKeyTerms] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [examFilter, setExamFilter] = useState<'mistakes' | 'all'>('mistakes');
+  const [timeLeft, setTimeLeft] = useState(EXAM_QUESTION_SECONDS);
+  const startedAtRef = useRef<number>(Date.now());
+  const examSavedRef = useRef(false);
+
+  useEffect(() => {
+    setVerticalSwipesEnabled(false);
+    return () => setVerticalSwipesEnabled(true);
+  }, []);
+
+  const currentQuestion = questions[currentIndex];
+  const selectedOption = selectedByIdx[currentIndex];
+  const isAnswered = selectedOption !== undefined;
+
+  // Reset per-question UI toggles when stepping forward/back
+  useEffect(() => {
+    setShowRuLocal(false);
+    setShowKeyTerms(false);
+    if (isTimedExam) {
+      setTimeLeft(EXAM_QUESTION_SECONDS);
+    }
+  }, [currentIndex, isTimedExam]);
+
+  // Countdown timer for timed ATTT exam
+  useEffect(() => {
+    if (!isTimedExam || finished || isAnswered || !currentQuestion) return;
+    const id = window.setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(id);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [isTimedExam, finished, isAnswered, currentIndex, currentQuestion]);
+
+  // Handle timeout -> mark as unanswered/wrong and move on automatically
+  useEffect(() => {
+    if (!isTimedExam || finished || isAnswered || timeLeft > 0 || !currentQuestion) return;
+    hapticNotify('warning');
+    setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: null }));
+    const moveTimer = window.setTimeout(() => {
+      if (currentIndex + 1 < questions.length) {
+        setCurrentIndex((i) => i + 1);
+      } else {
+        setFinished(true);
+      }
+    }, 350);
+    return () => window.clearTimeout(moveTimer);
+  }, [timeLeft, isTimedExam, finished, isAnswered, currentIndex, questions.length, currentQuestion]);
+
+  const examSummary = useMemo(() => {
+    let score = 0;
+    const breakdown: Partial<Record<CategoryId, { right: number; total: number }>> = {};
+    const results: Array<{ id: string; category: CategoryId; isCorrect: boolean }> = [];
+
+    questions.forEach((q, idx) => {
+      const picked = selectedByIdx[idx];
+      const isCorrect = picked === q.correctIndex;
+      if (isCorrect) score += 1;
+      const prev = breakdown[q.category] ?? { right: 0, total: 0 };
+      breakdown[q.category] = {
+        right: prev.right + (isCorrect ? 1 : 0),
+        total: prev.total + 1,
+      };
+      results.push({ id: q.id, category: q.category, isCorrect });
+    });
+
+    return { score, total: questions.length, passed: score >= PASSING_SCORE, breakdown, results };
+  }, [questions, selectedByIdx]);
+
+  // Save exam attempt once finished
+  useEffect(() => {
+    if (!finished || !isExam || examSavedRef.current || questions.length === 0) return;
+    examSavedRef.current = true;
+    const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
+    const attempt: ExamAttempt = {
+      id: `exam_${Date.now()}`,
+      date: new Date().toISOString(),
+      score: examSummary.score,
+      total: examSummary.total,
+      passed: examSummary.passed,
+      durationSec,
+      categoryBreakdown: examSummary.breakdown,
+    };
+    onExamComplete(attempt, examSummary.results);
+    hapticNotify(examSummary.passed ? 'success' : 'error');
+  }, [finished, isExam, examSummary, onExamComplete, questions.length]);
+
+  const handleSelectOption = (optionIndex: number) => {
+    if (isAnswered || !currentQuestion) return;
+    const isCorrect = optionIndex === currentQuestion.correctIndex;
+
+    setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: optionIndex }));
+
+    if (isExam) {
+      hapticImpact('light');
+      window.setTimeout(() => {
+        if (currentIndex + 1 < questions.length) {
+          setCurrentIndex((i) => i + 1);
+        } else {
+          setFinished(true);
+        }
+      }, 280);
+    } else {
+      hapticNotify(isCorrect ? 'success' : 'error');
+      onPracticeAnswer(
+        currentQuestion.id,
+        currentQuestion.category,
+        isCorrect,
+        mode.type === 'mistakes' || mode.type === 'practice'
+      );
+    }
+  };
+
+  const handleNext = () => {
+    hapticImpact('light');
+    if (currentIndex + 1 < questions.length) {
+      setCurrentIndex((i) => i + 1);
+    } else {
+      setFinished(true);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentIndex(0);
+    setSelectedByIdx({});
+    setFinished(false);
+    setTimeLeft(EXAM_QUESTION_SECONDS);
+    startedAtRef.current = Date.now();
+    examSavedRef.current = false;
+  };
+
+  if (questions.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-20 text-center px-4">
+        <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-3" />
+        <h2 className="text-lg font-bold text-white">Здесь пока пусто</h2>
+        <p className="text-sm text-slate-400 mt-1 mb-5">
+          {mode.type === 'mistakes'
+            ? 'У вас нет неразобранных ошибок!'
+            : 'В этой подборке пока нет вопросов.'}
+        </p>
+        <button
+          type="button"
+          onClick={onExit}
+          className="rounded-2xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
+        >
+          На главную
+        </button>
+      </div>
+    );
+  }
+
+  // ================== FINISHED SUMMARY SCREEN ==================
+  if (finished) {
+    const score = examSummary.score;
+    const total = examSummary.total;
+    const passed = isExam ? score >= PASSING_SCORE : score / total >= 0.8;
+    const reviewItems = questions
+      .map((q, idx) => ({ q, idx, picked: selectedByIdx[idx] ?? null }))
+      .filter((item) => (examFilter === 'all' ? true : item.picked !== item.q.correctIndex));
+
+    return (
+      <div className="space-y-4 pb-24">
+        <div
+          className={`rounded-3xl border p-5 text-center shadow-xl ${
+            passed
+              ? 'border-emerald-500/40 bg-gradient-to-b from-emerald-950/60 to-slate-900'
+              : 'border-rose-500/40 bg-gradient-to-b from-rose-950/50 to-slate-900'
+          }`}
+        >
+          <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-slate-950/70 border border-slate-700">
+            {passed ? (
+              <Trophy className="w-8 h-8 text-emerald-400" />
+            ) : (
+              <XCircle className="w-8 h-8 text-rose-400" />
+            )}
+          </div>
+          <div className="text-2xl font-extrabold font-ar text-white" dir="rtl">
+            {passed ? 'ناجح — مبروك!' : 'راسب — حاول مجدداً'}
+          </div>
+          <h1 className="text-lg font-bold text-white mt-1">
+            {isExam
+              ? passed
+                ? 'Экзамен ATTT сдан!'
+                : 'Пока не хватает до 24/30'
+              : 'Тренировка завершена!'}
+          </h1>
+          <div className="mt-3 text-4xl font-black tracking-tight text-white">
+            {score} <span className="text-xl text-slate-400 font-semibold">/ {total}</span>
+          </div>
+          {isExam && (
+            <p className="text-xs text-slate-300 mt-1">
+              Проходной порог в Тунисе: 24/30 (максимум 6 ошибок). Ошибки сохранены в раздел «Ошибки».
+            </p>
+          )}
+
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleRestart}
+              className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Заново
+            </button>
+            <button
+              type="button"
+              onClick={onExit}
+              className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-3 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
+            >
+              На главную
+            </button>
+          </div>
+        </div>
+
+        {/* Review filter */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setExamFilter('mistakes')}
+            className={`flex-1 rounded-xl py-2 text-xs font-bold border transition cursor-pointer ${
+              examFilter === 'mistakes'
+                ? 'bg-rose-500/20 border-rose-500/40 text-rose-200'
+                : 'bg-slate-900 border-slate-800 text-slate-400'
+            }`}
+          >
+            Только ошибки ({total - score})
+          </button>
+          <button
+            type="button"
+            onClick={() => setExamFilter('all')}
+            className={`flex-1 rounded-xl py-2 text-xs font-bold border transition cursor-pointer ${
+              examFilter === 'all'
+                ? 'bg-sky-500/20 border-sky-500/40 text-sky-200'
+                : 'bg-slate-900 border-slate-800 text-slate-400'
+            }`}
+          >
+            Все вопросы ({total})
+          </button>
+        </div>
+
+        {/* Detailed Arabic + Russian breakdown */}
+        <div className="space-y-3">
+          {reviewItems.length === 0 ? (
+            <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center text-sm text-emerald-200 font-semibold">
+              Идеально! Ни одной ошибки.
+            </div>
+          ) : (
+            reviewItems.map(({ q, idx, picked }) => {
+              const isCorrect = picked === q.correctIndex;
+              return (
+                <div
+                  key={`${q.id}_${idx}`}
+                  className="rounded-2xl border border-slate-800 bg-slate-900 p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-slate-400">
+                      Вопрос #{idx + 1} • {CATEGORY_MAP[q.category].titleRu}
+                    </span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        isCorrect
+                          ? 'bg-emerald-500/20 text-emerald-300'
+                          : 'bg-rose-500/20 text-rose-300'
+                      }`}
+                    >
+                      {isCorrect ? 'Верно' : picked === null ? 'Время вышло' : 'Ошибка'}
+                    </span>
+                  </div>
+                  <p className="text-sm font-bold text-white font-ar text-right" dir="rtl">
+                    {q.questionAr}
+                  </p>
+                  <p className="text-xs text-slate-300">{q.questionRu}</p>
+                  {!isCorrect && picked !== null && (
+                    <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-1.5 text-xs text-rose-200">
+                      Ваш ответ: <span className="font-ar font-semibold">{q.options[picked].ar}</span> — {q.options[picked].ru}
+                    </div>
+                  )}
+                  <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 text-xs text-emerald-200">
+                    Правильно: <span className="font-ar font-semibold">{q.options[q.correctIndex].ar}</span> — {q.options[q.correctIndex].ru}
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+                    {q.explanationRu}
+                  </p>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ================== ACTIVE QUESTION SCREEN ==================
+  const isBookmarked = bookmarkIds.includes(currentQuestion.id);
+  const categoryMeta = CATEGORY_MAP[currentQuestion.category];
+  const progressPct = ((currentIndex + 1) / questions.length) * 100;
+  const shouldShowRu = !isExam && (translationMode === 'always' || showRuLocal || isAnswered);
+
+  return (
+    <div className="space-y-3 pb-24">
+      {/* Top toolbar */}
+      <div className="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onClick={onExit}
+          className="inline-flex items-center gap-1 rounded-xl bg-slate-900 border border-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Назад
+        </button>
+
+        <div className="flex items-center gap-2">
+          {isTimedExam ? (
+            <span
+              className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-xs font-extrabold tabular-nums ${
+                timeLeft <= 7
+                  ? 'border-rose-500/50 bg-rose-500/20 text-rose-200 animate-pulse'
+                  : 'border-amber-500/35 bg-amber-500/15 text-amber-200'
+              }`}
+            >
+              <Timer className="w-3.5 h-3.5" />
+              {timeLeft}с
+            </span>
+          ) : (
+            !isExam && (
+              <button
+                type="button"
+                onClick={() =>
+                  onChangeTranslationMode(translationMode === 'always' ? 'toggle' : 'always')
+                }
+                className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                  translationMode === 'always'
+                    ? 'border-sky-500/40 bg-sky-500/15 text-sky-200'
+                    : 'border-slate-700 bg-slate-900 text-slate-300'
+                }`}
+              >
+                <Languages className="w-3.5 h-3.5" />
+                {translationMode === 'always' ? 'RU: Всегда' : 'RU: По кнопке'}
+              </button>
+            )
+          )}
+
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(currentQuestion.id)}
+            aria-label="Добавить в закладки"
+            className={`rounded-xl border p-1.5 transition cursor-pointer ${
+              isBookmarked
+                ? 'border-amber-500/40 bg-amber-500/20 text-amber-300'
+                : 'border-slate-800 bg-slate-900 text-slate-400 hover:text-white'
+            }`}
+          >
+            <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-current' : ''}`} />
+          </button>
+        </div>
+      </div>
+
+      {/* Progress bar */}
+      <div className="space-y-1">
+        <div className="flex items-center justify-between text-[11px]">
+          <span className={`px-2 py-0.5 rounded-md border font-semibold ${categoryMeta.badgeBg}`}>
+            {categoryMeta.titleRu}
+          </span>
+          <span className="font-bold text-slate-300 tabular-nums">
+            {currentIndex + 1} / {questions.length}
+          </span>
+        </div>
+        <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+          <div
+            className={`h-full rounded-full transition-all duration-300 ${
+              isExam ? 'bg-amber-400' : 'bg-emerald-400'
+            }`}
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+      </div>
+
+      {/* Visual card */}
+      <TrafficVisual visual={currentQuestion.visual} />
+
+      {/* Question Card */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/95 p-4 space-y-2.5 shadow-lg">
+        <p
+          className="text-[19px] font-bold text-white font-ar text-right leading-relaxed"
+          dir="rtl"
+          lang="ar"
+        >
+          {currentQuestion.questionAr}
+        </p>
+
+        {shouldShowRu && (
+          <p className="text-sm text-sky-200 border-t border-slate-800 pt-2 leading-snug">
+            {currentQuestion.questionRu}
+          </p>
+        )}
+
+        {/* Practice helpers */}
+        {!isExam && (
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            {translationMode !== 'always' && !isAnswered && (
+              <button
+                type="button"
+                onClick={() => setShowRuLocal((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-200 cursor-pointer"
+              >
+                {showRuLocal ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                {showRuLocal ? 'Скрыть перевод' : 'Показать перевод RU'}
+              </button>
+            )}
+            {currentQuestion.keyTerms.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowKeyTerms((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 cursor-pointer"
+              >
+                Слова в вопросе ({currentQuestion.keyTerms.length})
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* Key terms chip bar */}
+        {!isExam && showKeyTerms && currentQuestion.keyTerms.length > 0 && (
+          <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5">
+            {currentQuestion.keyTerms.map((term, idx) => (
+              <div key={idx} className="flex items-center justify-between gap-2 text-xs">
+                <div className="text-left min-w-0">
+                  <span className="font-semibold text-slate-200">{term.ru}</span>
+                  {term.translit && (
+                    <span className="text-slate-500 ml-1.5 text-[10px]">[{term.translit}]</span>
+                  )}
+                </div>
+                <span className="font-ar font-bold text-emerald-300 flex-shrink-0" dir="rtl">
+                  {term.ar}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Options */}
+      <div className="space-y-2.5">
+        {currentQuestion.options.map((opt, idx) => {
+          const isPicked = selectedOption === idx;
+          const isRight = idx === currentQuestion.correctIndex;
+
+          let cardStyle =
+            'border-slate-800 bg-slate-900 hover:border-slate-600 active:scale-[0.99] text-slate-100';
+          let badgeStyle = 'bg-slate-800 text-slate-300 border-slate-700';
+
+          if (!isExam && isAnswered) {
+            if (isRight) {
+              cardStyle = 'border-emerald-500 bg-emerald-500/15 text-white';
+              badgeStyle = 'bg-emerald-500 text-slate-950 border-emerald-400';
+            } else if (isPicked) {
+              cardStyle = 'border-rose-500 bg-rose-500/15 text-rose-100';
+              badgeStyle = 'bg-rose-500 text-white border-rose-400';
+            } else {
+              cardStyle = 'border-slate-800/70 bg-slate-900/50 text-slate-400 opacity-75';
+            }
+          } else if (isExam && isPicked) {
+            cardStyle = 'border-sky-400 bg-sky-500/20 text-white';
+            badgeStyle = 'bg-sky-400 text-slate-950 border-sky-300';
+          }
+
+          return (
+            <button
+              key={idx}
+              type="button"
+              disabled={isAnswered}
+              onClick={() => handleSelectOption(idx)}
+              className={`w-full rounded-2xl border p-3.5 text-right transition cursor-pointer disabled:cursor-default ${cardStyle}`}
+            >
+              <div className="flex items-start gap-3" dir="rtl">
+                <span
+                  className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border text-sm font-extrabold font-ar ${badgeStyle}`}
+                >
+                  {ARABIC_LETTERS[idx] ?? idx + 1}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="font-ar text-[15px] font-semibold leading-snug">{opt.ar}</div>
+                  {shouldShowRu && (
+                    <div
+                      className="text-xs text-slate-300 mt-1 text-left font-sans"
+                      dir="ltr"
+                    >
+                      {opt.ru}
+                    </div>
+                  )}
+                </div>
+                {!isExam && isAnswered && isRight && (
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                )}
+                {!isExam && isAnswered && isPicked && !isRight && (
+                  <XCircle className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5" />
+                )}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Practice Instant Explanation + Next CTA */}
+      {!isExam && isAnswered && (
+        <div className="space-y-3 pt-1">
+          <div className="rounded-2xl border border-slate-700 bg-slate-900 p-3.5 space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold uppercase tracking-wide text-emerald-300">
+                Разбор по ПДД Туниса
+              </span>
+              <span
+                className={`text-xs font-bold ${
+                  selectedOption === currentQuestion.correctIndex
+                    ? 'text-emerald-400'
+                    : 'text-rose-400'
+                }`}
+              >
+                {selectedOption === currentQuestion.correctIndex ? 'Верно ✓' : 'Ошибка ✕'}
+              </span>
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed">
+              {currentQuestion.explanationRu}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleNext}
+            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer"
+          >
+            {currentIndex + 1 < questions.length ? 'Следующий вопрос' : 'Посмотреть результат'}
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {isExam && (
+        <p className="text-center text-[11px] text-slate-500 pt-1">
+          Режим экзамена ATTT: подсказки и перевод скрыты до окончания 30 вопросов.
+        </p>
+      )}
+    </div>
+  );
+};
