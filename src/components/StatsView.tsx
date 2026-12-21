@@ -1,7 +1,7 @@
 import React from 'react';
 import { BarChart3, CheckCircle2, RotateCcw, Trash2, Trophy, XCircle } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
-import { computeReadinessPercent } from '../lib/storage';
+import { computeReadinessPercent, getSrsBreakdown } from '../lib/storage';
 import { UserProgress } from '../types';
 
 interface StatsViewProps {
@@ -29,12 +29,11 @@ export const StatsView: React.FC<StatsViewProps> = ({
   onResetProgress,
 }) => {
   const readiness = computeReadinessPercent(progress, totalQuestions);
-  const answeredCount = Object.keys(progress.answeredIds).length;
-  const correctCount = Object.values(progress.answeredIds).filter(Boolean).length;
-  const overallAcc = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+  const srs = getSrsBreakdown(progress, totalQuestions);
+  const completedDays = Object.keys(progress.completedPlanDays).length;
 
   const handleResetClick = () => {
-    if (window.confirm('Сбросить весь прогресс, историю экзаменов и закладки?')) {
+    if (window.confirm('Сбросить весь прогресс, SRS-память, план 60 дней и историю экзаменов?')) {
       onResetProgress();
     }
   };
@@ -44,34 +43,49 @@ export const StatsView: React.FC<StatsViewProps> = ({
       <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 to-emerald-950/40 p-4">
         <div className="flex items-center gap-2 text-emerald-300 text-xs font-semibold mb-1">
           <BarChart3 className="w-4 h-4" />
-          <span>Синхронизируется через Telegram CloudStorage</span>
+          <span>Синхронизация через Telegram CloudStorage</span>
         </div>
-        <h1 className="text-lg font-bold text-white">Мой прогресс</h1>
+        <h1 className="text-lg font-bold text-white">Мой прогресс ({totalQuestions} вопр.)</h1>
 
         <div className="mt-3 grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-3 text-center">
             <div className="text-xl font-extrabold text-emerald-400">{readiness}%</div>
-            <div className="text-[10px] text-slate-400">готовность</div>
+            <div className="text-[10px] text-slate-400">SRS-готовность</div>
           </div>
           <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-3 text-center">
-            <div className="text-xl font-extrabold text-sky-300">{overallAcc}%</div>
-            <div className="text-[10px] text-slate-400">точность</div>
+            <div className="text-xl font-extrabold text-sky-300">{completedDays}/60</div>
+            <div className="text-[10px] text-slate-400">дней плана</div>
           </div>
           <div className="rounded-2xl bg-slate-950/70 border border-slate-800 p-3 text-center">
             <div className="text-xl font-extrabold text-amber-300">{progress.streakDays}</div>
             <div className="text-[10px] text-slate-400">дней серия</div>
           </div>
         </div>
+
+        {/* SRS buckets */}
+        <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+          <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 py-1.5">
+            <div className="font-bold text-emerald-300">{srs.retained}</div>
+            <div className="text-[10px] text-slate-400">в памяти (Box 3–5)</div>
+          </div>
+          <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 py-1.5">
+            <div className="font-bold text-amber-300">{srs.learning}</div>
+            <div className="text-[10px] text-slate-400">учу (Box 1–2)</div>
+          </div>
+          <div className="rounded-xl bg-slate-950/70 border border-slate-800 py-1.5">
+            <div className="font-bold text-slate-300">{srs.unseen}</div>
+            <div className="text-[10px] text-slate-400">новые</div>
+          </div>
+        </div>
       </div>
 
       {/* Category breakdown */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4 space-y-3">
-        <h2 className="text-sm font-bold text-white">Слабые и сильные темы</h2>
+        <h2 className="text-sm font-bold text-white">Точность по 10 официальным темам ATTT</h2>
         <div className="space-y-2.5">
           {CATEGORIES.map((cat) => {
             const st = progress.categoryStats[cat.id];
-            const pct =
-              st && st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+            const pct = st && st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
             return (
               <div key={cat.id} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
@@ -112,7 +126,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
         {progress.examHistory.length === 0 ? (
           <p className="text-xs text-slate-400 py-2">
-            Вы ещё не проходили пробный экзамен на 30 вопросов. Запустите его с главной страницы!
+            Вы ещё не проходили пробный экзамен на 30 вопросов.
           </p>
         ) : (
           <div className="space-y-2">
@@ -152,7 +166,6 @@ export const StatsView: React.FC<StatsViewProps> = ({
         )}
       </div>
 
-      {/* Reset button */}
       <button
         type="button"
         onClick={handleResetClick}
@@ -163,7 +176,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
       </button>
       <div className="text-center text-[10px] text-slate-600 flex items-center justify-center gap-1">
         <RotateCcw className="w-3 h-3" />
-        Данные сохраняются автоматически на устройстве и в Telegram Cloud
+        Сохраняется автоматически на устройстве и в Telegram Cloud
       </div>
     </div>
   );

@@ -1,11 +1,14 @@
 export type CategoryId =
-  | 'signs'
+  | 'circulation'
   | 'priority'
-  | 'speed_distance'
-  | 'overtaking_parking'
+  | 'signs'
   | 'penalties_points'
-  | 'lights_vehicle'
-  | 'first_aid_safety';
+  | 'overtaking'
+  | 'driver_vehicle'
+  | 'parking'
+  | 'first_aid'
+  | 'maintenance_eco'
+  | 'hazmat';
 
 export type VisualKind =
   // Road Signs — Priority & Danger
@@ -37,7 +40,7 @@ export type VisualKind =
   | 'sign_info_autoroute'
   | 'sign_info_one_way'
   | 'sign_info_crosswalk'
-  // Top-Down & Contextual Road Scenes
+  // Top-Down & Contextual Road Scenes (base)
   | 'scene_unmarked_crossroad'
   | 'scene_left_turn_opposite'
   | 'scene_roundabout_yield'
@@ -54,7 +57,20 @@ export type VisualKind =
   | 'scene_points_license'
   | 'scene_tire_tread'
   | 'scene_first_aid_pas'
-  | 'scene_safety_distance';
+  | 'scene_safety_distance'
+  // New ATTT v2 visuals (12)
+  | 'scene_tunnel_lights'
+  | 'scene_tram_crossing'
+  | 'scene_railway_barrier'
+  | 'scene_dual_mixed_line'
+  | 'scene_curb_yellow_lines'
+  | 'sign_parking_alternating'
+  | 'scene_load_overhang'
+  | 'scene_visite_technique'
+  | 'scene_constat_amiable'
+  | 'scene_eco_driving'
+  | 'scene_hazmat_adr'
+  | 'sign_direction_colors';
 
 export interface VisualSpec {
   kind: VisualKind;
@@ -75,6 +91,7 @@ export interface KeyTermRef {
 
 export interface Question {
   id: string;
+  pack: number; // 1..20 (15 questions per pack = 300)
   category: CategoryId;
   visual: VisualSpec;
   questionAr: string;
@@ -87,26 +104,31 @@ export interface Question {
 
 export interface CategoryMeta {
   id: CategoryId;
+  examQuota: number; // official ATTT 30-question quota
   titleAr: string;
   titleRu: string;
   descriptionRu: string;
   color: string;
   badgeBg: string;
   iconName:
-    | 'signpost'
+    | 'car'
     | 'git-fork'
-    | 'gauge'
-    | 'move-horizontal'
+    | 'signpost'
     | 'shield-alert'
-    | 'lightbulb'
-    | 'heart-pulse';
+    | 'move-horizontal'
+    | 'id-card'
+    | 'square-parking'
+    | 'heart-pulse'
+    | 'wrench'
+    | 'flame';
 }
 
 export type GlossaryCategory =
   | 'signs_road'
   | 'maneuvers_priority'
   | 'speed_lights'
-  | 'penalties_docs';
+  | 'penalties_docs'
+  | 'vehicle_hazmat';
 
 export interface GlossaryTerm {
   id: string;
@@ -150,28 +172,74 @@ export interface CategoryProgress {
 
 export type TranslationMode = 'toggle' | 'always';
 
+/**
+ * Compact SRS tuple: [box (0..5), dueStudyDay, streak, lastSeenSeq]
+ */
+export type SrsTuple = [number, number, number, number];
+
+export interface CompletedPlanDay {
+  score: number;
+  total: number;
+  completedAt: string;
+}
+
 export interface UserProgress {
-  answeredIds: Record<string, boolean>; // questionId -> last answer was correct
+  answeredIds: Record<string, boolean>;
   mistakeIds: string[];
   bookmarkIds: string[];
   categoryStats: Partial<Record<CategoryId, CategoryProgress>>;
   examHistory: ExamAttempt[];
   learnedGlossaryIds: string[];
   streakDays: number;
-  lastStudyDate: string; // YYYY-MM-DD
+  lastStudyDate: string;
   todayCount: number;
   dailyGoal: number;
   translationMode: TranslationMode;
+  // v2 SRS & 60-day plan
+  srs: Record<string, SrsTuple>;
+  seenCounter: number;
+  currentPlanDay: number; // 1..60
+  completedPlanDays: Record<number, CompletedPlanDay>;
+}
+
+export type PlanDayKind =
+  | 'learn_pack'
+  | 'consolidate_pack'
+  | 'learn_and_check'
+  | 'spiral_mix'
+  | 'srs_review'
+  | 'arabic_reflex'
+  | 'plan_exam'
+  | 'weak_drill'
+  | 'final_exam';
+
+export interface PlanDaySpec {
+  day: number; // 1..60
+  phase: 1 | 2 | 3 | 4;
+  kind: PlanDayKind;
+  titleRu: string;
+  subtitleRu: string;
+  durationMin: string;
+  pack?: number;
+  reviewPacks?: number[];
+  packsUpTo?: number;
+  count: number;
+  passRatio?: number;
+  passScore?: number;
+  hideRuUntilAnswer: boolean;
+  retryMistakesLoop: boolean;
 }
 
 export type QuizMode =
   | { type: 'practice'; categoryId?: CategoryId }
   | { type: 'mistakes' }
   | { type: 'bookmarks' }
-  | { type: 'exam'; timed: boolean };
+  | { type: 'exam'; timed: boolean }
+  | { type: 'plan_day'; dayNumber: number };
 
 export type AppScreen =
   | { name: 'home' }
+  | { name: 'plan' }
   | { name: 'quiz'; mode: QuizMode }
   | { name: 'glossary' }
   | { name: 'cheatsheets' }

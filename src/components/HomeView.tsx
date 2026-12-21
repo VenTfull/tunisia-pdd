@@ -2,21 +2,25 @@ import React from 'react';
 import {
   AlertCircle,
   Bookmark,
+  CalendarCheck,
+  Car,
   ChevronRight,
   Flame,
-  Gauge,
   GitFork,
   HeartPulse,
-  Lightbulb,
+  IdCard,
   MoveHorizontal,
   Play,
   ShieldAlert,
   Signpost,
+  SquareParking,
   Timer,
   Trophy,
+  Wrench,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
-import { computeReadinessPercent } from '../lib/storage';
+import { getPlanDaySpec } from '../data/studyPlan';
+import { computeReadinessPercent, getSrsBreakdown } from '../lib/storage';
 import { CategoryId, CategoryMeta, UserProgress } from '../types';
 
 interface HomeViewProps {
@@ -24,6 +28,8 @@ interface HomeViewProps {
   questionsByCategory: Record<CategoryId, number>;
   progress: UserProgress;
   userFirstName: string | null;
+  onOpenPlan: () => void;
+  onStartPlanDay: (dayNumber: number) => void;
   onStartExam: (timed: boolean) => void;
   onStartCategory: (categoryId: CategoryId) => void;
   onStartMistakes: () => void;
@@ -35,20 +41,26 @@ const CategoryIcon: React.FC<{ name: CategoryMeta['iconName']; className?: strin
   className = 'w-5 h-5',
 }) => {
   switch (name) {
-    case 'signpost':
-      return <Signpost className={className} />;
+    case 'car':
+      return <Car className={className} />;
     case 'git-fork':
       return <GitFork className={className} />;
-    case 'gauge':
-      return <Gauge className={className} />;
-    case 'move-horizontal':
-      return <MoveHorizontal className={className} />;
+    case 'signpost':
+      return <Signpost className={className} />;
     case 'shield-alert':
       return <ShieldAlert className={className} />;
-    case 'lightbulb':
-      return <Lightbulb className={className} />;
+    case 'move-horizontal':
+      return <MoveHorizontal className={className} />;
+    case 'id-card':
+      return <IdCard className={className} />;
+    case 'square-parking':
+      return <SquareParking className={className} />;
     case 'heart-pulse':
       return <HeartPulse className={className} />;
+    case 'wrench':
+      return <Wrench className={className} />;
+    case 'flame':
+      return <Flame className={className} />;
   }
 };
 
@@ -57,15 +69,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
   questionsByCategory,
   progress,
   userFirstName,
+  onOpenPlan,
+  onStartPlanDay,
   onStartExam,
   onStartCategory,
   onStartMistakes,
   onStartBookmarks,
 }) => {
   const readiness = computeReadinessPercent(progress, totalQuestions);
-  const answeredTotal = Object.keys(progress.answeredIds).length;
+  const srs = getSrsBreakdown(progress, totalQuestions);
   const passedExams = progress.examHistory.filter((e) => e.passed).length;
   const dailyRatio = Math.min(100, Math.round((progress.todayCount / progress.dailyGoal) * 100));
+  const todaySpec = getPlanDaySpec(progress.currentPlanDay);
 
   const ringRadius = 32;
   const ringCircumference = 2 * Math.PI * ringRadius;
@@ -78,27 +93,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 mb-2">
-              <span>🇹🇳 ATTT • صنف ب</span>
+              <span>🇹🇳 ATTT • {totalQuestions} вопросов • 10 тем</span>
             </div>
             <h1 className="text-xl font-bold text-white truncate">
               {userFirstName ? `Привет, ${userFirstName}!` : 'ПДД Туниса'}
             </h1>
             <p className="text-xs text-slate-400 font-ar mt-0.5" dir="rtl">
-              قانون الطرقات التونسي — باللغة العربية مع شرح روسي
+              قانون الطرقات التونسي — خطة 60 يوماً
             </p>
           </div>
 
-          {/* Readiness ring */}
           <div className="relative flex-shrink-0 w-20 h-20 flex items-center justify-center">
             <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-              <circle
-                cx="40"
-                cy="40"
-                r={ringRadius}
-                fill="none"
-                stroke="#1e293b"
-                strokeWidth="7"
-              />
+              <circle cx="40" cy="40" r={ringRadius} fill="none" stroke="#1e293b" strokeWidth="7" />
               <circle
                 cx="40"
                 cy="40"
@@ -114,23 +121,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-lg font-extrabold text-white leading-none">{readiness}%</span>
-              <span className="text-[9px] text-slate-400 mt-0.5">готов</span>
+              <span className="text-[9px] text-slate-400 mt-0.5">SRS</span>
             </div>
           </div>
         </div>
 
-        {/* Mini stats row */}
         <div className="mt-4 grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-slate-950/60 border border-slate-800/80 px-3 py-2 text-center">
             <div className="flex items-center justify-center gap-1 text-amber-400 font-bold text-sm">
               <Flame className="w-3.5 h-3.5" />
               {progress.streakDays}
             </div>
-            <div className="text-[10px] text-slate-400">дней подряд</div>
+            <div className="text-[10px] text-slate-400">дней серия</div>
           </div>
           <div className="rounded-2xl bg-slate-950/60 border border-slate-800/80 px-3 py-2 text-center">
             <div className="text-sky-300 font-bold text-sm">
-              {answeredTotal}/{totalQuestions}
+              {srs.retained + srs.learning}/{totalQuestions}
             </div>
             <div className="text-[10px] text-slate-400">изучено</div>
           </div>
@@ -143,7 +149,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* Daily goal progress */}
         <div className="mt-3">
           <div className="flex items-center justify-between text-[11px] mb-1">
             <span className="text-slate-400">Цель на сегодня</span>
@@ -160,24 +165,51 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </div>
 
-      {/* ATTT Exam CTA */}
-      <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-r from-emerald-600/20 via-teal-600/15 to-slate-900 p-4 shadow-lg">
-        <div className="flex items-start justify-between gap-2 mb-3">
+      {/* Today's 60-Day Study Plan Card */}
+      <div className="rounded-3xl border border-sky-500/35 bg-gradient-to-r from-sky-600/20 via-indigo-600/15 to-slate-900 p-4 shadow-lg space-y-3">
+        <div className="flex items-start justify-between gap-2">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              Экзамен ATTT (как в реале)
-            </h2>
-            <p className="text-xs text-slate-300 mt-0.5">
-              30 вопросов строго на арабском • нужно <strong className="text-emerald-300">24/30</strong> для сдачи.
-              Перевод и разбор откроются после финиша.
-            </p>
+            <div className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-300 mb-1">
+              <CalendarCheck className="w-3.5 h-3.5" />
+              Сегодня по плану • День {todaySpec.day} из 60
+            </div>
+            <h2 className="text-base font-bold text-white">{todaySpec.titleRu}</h2>
+            <p className="text-xs text-slate-300 mt-0.5">{todaySpec.subtitleRu}</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
+            onClick={() => onStartPlanDay(todaySpec.day)}
+            className="flex items-center justify-center gap-1.5 rounded-2xl bg-sky-400 hover:bg-sky-300 active:scale-[0.98] px-3 py-2.5 text-sm font-extrabold text-slate-950 transition cursor-pointer"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            Заняться сейчас
+          </button>
+          <button
+            type="button"
+            onClick={onOpenPlan}
+            className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+          >
+            Весь план (60 дн.)
+          </button>
+        </div>
+      </div>
+
+      {/* Official ATTT Exam CTA */}
+      <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-slate-900 p-4 shadow-lg">
+        <div className="mb-3">
+          <h2 className="text-sm font-bold text-white">Симулятор экзамена ATTT (10 осей)</h2>
+          <p className="text-xs text-slate-300 mt-0.5">
+            30 вопросов строго по квотам ATTT (`7+4+4+3+3+2+2+2+2+1`), порог{' '}
+            <strong className="text-emerald-300">24/30</strong>. Подсказки откроются в разборе.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
             onClick={() => onStartExam(true)}
-            className="flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] px-3 py-2.5 text-sm font-bold text-slate-950 transition shadow-md shadow-emerald-500/20 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] px-3 py-2.5 text-xs font-extrabold text-slate-950 transition cursor-pointer"
           >
             <Timer className="w-4 h-4" />
             С таймером 30с
@@ -185,15 +217,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onStartExam(false)}
-            className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white transition cursor-pointer"
+            className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-xs font-semibold text-white transition cursor-pointer"
           >
-            <Play className="w-4 h-4 text-emerald-400" />
+            <Play className="w-3.5 h-3.5 text-emerald-400" />
             Без таймера
           </button>
         </div>
       </div>
 
-      {/* Quick drills: Mistakes & Bookmarks */}
+      {/* Quick drills */}
       <div className="grid grid-cols-2 gap-2.5">
         <button
           type="button"
@@ -211,9 +243,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span className="truncate">Ошибки</span>
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              {progress.mistakeIds.length > 0
-                ? `${progress.mistakeIds.length} на повторение`
-                : 'Ошибок нет!'}
+              {progress.mistakeIds.length > 0 ? `${progress.mistakeIds.length} на повтор` : 'Чисто!'}
             </p>
           </div>
           <span className="ml-2 flex-shrink-0 rounded-full bg-rose-500/20 px-2 py-0.5 text-xs font-extrabold text-rose-200">
@@ -237,9 +267,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span className="truncate">Закладки</span>
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5">
-              {progress.bookmarkIds.length > 0
-                ? `${progress.bookmarkIds.length} сохр. вопр.`
-                : 'Пусто'}
+              {progress.bookmarkIds.length > 0 ? `${progress.bookmarkIds.length} сохр.` : 'Пусто'}
             </p>
           </div>
           <span className="ml-2 flex-shrink-0 rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-extrabold text-amber-200">
@@ -248,11 +276,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </div>
 
-      {/* Categories */}
+      {/* 10 Official ATTT Categories */}
       <div>
         <div className="flex items-center justify-between px-1 mb-2.5">
-          <h2 className="text-sm font-bold text-slate-200">Темы для тренировки (с переводом RU)</h2>
-          <span className="text-[11px] text-slate-400">{CATEGORIES.length} разделов</span>
+          <h2 className="text-sm font-bold text-slate-200">Все 10 тем экзамена ATTT (без повторов)</h2>
+          <span className="text-[11px] text-slate-400">{totalQuestions} вопр.</span>
         </div>
 
         <div className="space-y-2.5">
@@ -269,7 +297,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => onStartCategory(cat.id)}
-                className={`w-full rounded-2xl border bg-gradient-to-r ${cat.color} p-3.5 text-left transition hover:brightness-110 active:scale-[0.99] cursor-pointer`}
+                className={`w-full rounded-2xl border bg-gradient-to-r ${cat.color} p-3 text-left transition hover:brightness-110 active:scale-[0.99] cursor-pointer`}
               >
                 <div className="flex items-center gap-3">
                   <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border ${cat.badgeBg}`}>
@@ -277,16 +305,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-white truncate">{cat.titleRu}</span>
-                      <span className="text-[11px] font-semibold text-slate-300 flex-shrink-0">
-                        {count} вопр.
+                      <span className="text-xs font-bold text-white truncate">{cat.titleRu}</span>
+                      <span className="text-[10px] font-semibold text-slate-300 flex-shrink-0">
+                        {count} вопр. • {cat.examQuota} в экз.
                       </span>
                     </div>
-                    <div className="text-xs text-slate-200/90 font-ar text-right truncate mt-0.5" dir="rtl">
+                    <div className="text-[11px] text-slate-200/90 font-ar text-right truncate mt-0.5" dir="rtl">
                       {cat.titleAr}
                     </div>
                     <div className="mt-1 flex items-center justify-between gap-2">
-                      <span className="text-[11px] text-slate-400 truncate">{cat.descriptionRu}</span>
+                      <span className="text-[10px] text-slate-400 truncate">{cat.descriptionRu}</span>
                       {acc !== null && (
                         <span
                           className={`text-[10px] font-bold flex-shrink-0 px-1.5 py-0.5 rounded-md ${
@@ -297,7 +325,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                                 : 'bg-rose-500/20 text-rose-300'
                           }`}
                         >
-                          {acc}% точн.
+                          {acc}%
                         </span>
                       )}
                     </div>

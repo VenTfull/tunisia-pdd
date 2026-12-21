@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const root = process.cwd();
 
-function loadTsModule(relPath) {
+function loadTsModule(relPath, extraRequires = {}) {
   const fullPath = path.join(root, relPath);
   const src = fs.readFileSync(fullPath, 'utf8');
   const transpiled = ts.transpileModule(src, {
@@ -20,7 +20,7 @@ function loadTsModule(relPath) {
   const sandbox = {
     module,
     exports: module.exports,
-    require: () => ({}),
+    require: (id) => extraRequires[id] || {},
   };
   vm.runInNewContext(transpiled, sandbox, { filename: fullPath });
   return module.exports;
@@ -33,114 +33,153 @@ const fail = (msg) => {
   console.error(`  ✗ ${msg}`);
 };
 
-console.log('Validating Tunisia PDD content bank...\n');
+console.log('Validating Tunisia PDD v2 (300 questions + 60-day plan)...\n');
 
-// 1. Load questions across the 3 modular files
-const q1 = loadTsModule('src/data/questions/signsAndPriority.ts').SIGNS_AND_PRIORITY_QUESTIONS || [];
-const q2 = loadTsModule('src/data/questions/speedAndManeuvers.ts').SPEED_AND_MANEUVERS_QUESTIONS || [];
-const q3 = loadTsModule('src/data/questions/penaltiesLightsAid.ts').PENALTIES_LIGHTS_AID_QUESTIONS || [];
-const questions = [...q1, ...q2, ...q3];
+const questionFiles = [
+  ['src/data/questions/q01_circulation_a.ts', 'Q01_CIRCULATION_A'],
+  ['src/data/questions/q02_circulation_b.ts', 'Q02_CIRCULATION_B'],
+  ['src/data/questions/q03_priority_a.ts', 'Q03_PRIORITY_A'],
+  ['src/data/questions/q04_priority_b.ts', 'Q04_PRIORITY_B'],
+  ['src/data/questions/q05_signs_a.ts', 'Q05_SIGNS_A'],
+  ['src/data/questions/q06_signs_b.ts', 'Q06_SIGNS_B'],
+  ['src/data/questions/q07_penalties.ts', 'Q07_PENALTIES'],
+  ['src/data/questions/q08_overtaking.ts', 'Q08_OVERTAKING'],
+  ['src/data/questions/q09_driver_vehicle.ts', 'Q09_DRIVER_VEHICLE'],
+  ['src/data/questions/q10_parking.ts', 'Q10_PARKING'],
+  ['src/data/questions/q11_first_aid.ts', 'Q11_FIRST_AID'],
+  ['src/data/questions/q12_maint_hazmat.ts', 'Q12_MAINT_HAZMAT'],
+];
 
-const categories = loadTsModule('src/data/categories.ts').CATEGORIES || [];
+const questions = [];
+for (const [file, exportName] of questionFiles) {
+  const mod = loadTsModule(file);
+  const arr = mod[exportName] || [];
+  questions.push(...arr);
+}
+
+const categoriesMod = loadTsModule('src/data/categories.ts');
+const categories = categoriesMod.CATEGORIES || [];
 const validCatIds = new Set(categories.map((c) => c.id));
 const glossary = loadTsModule('src/data/glossary.ts').GLOSSARY_TERMS || [];
+const planMod = loadTsModule('src/data/studyPlan.ts', { './categories': categoriesMod });
+const planDays = planMod.PLAN_DAYS || [];
 
-// 2. Parse handled visual cases in TrafficVisual.tsx
+// Visual cases in TrafficVisual.tsx
 const visualSrc = fs.readFileSync(path.join(root, 'src/components/TrafficVisual.tsx'), 'utf8');
 const handledVisuals = new Set(
   [...visualSrc.matchAll(/case\s+['"]([^'"]+)['"]\s*:/g)].map((m) => m[1])
 );
 
-// 3. Question count & uniqueness
-if (questions.length >= 75) ok(`Total questions: ${questions.length} (>= 75)`);
-else fail(`Expected >= 75 questions, got ${questions.length}`);
+// 1. Total questions
+if (questions.length === 300) ok(`Total questions: ${questions.length} (exact 300)`);
+else fail(`Expected 300 questions, got ${questions.length}`);
 
+// 2. Uniqueness & field checks
 const seenIds = new Set();
+const seenAr = new Set();
 const catCounts = {};
+const packCounts = {};
+
 for (const q of questions) {
-  if (!q.id || seenIds.has(q.id)) fail(`Duplicate or missing question id: ${q.id}`);
+  if (!q.id || seenIds.has(q.id)) fail(`Duplicate or missing id: ${q.id}`);
   seenIds.add(q.id);
 
-  if (!validCatIds.has(q.category)) fail(`Question ${q.id} has unknown category: ${q.category}`);
+  const normAr = (q.questionAr || '').trim();
+  if (!normAr) fail(`Question ${q.id} missing questionAr`);
+  else if (seenAr.has(normAr)) fail(`Duplicate questionAr text at ${q.id}: "${normAr}"`);
+  seenAr.add(normAr);
+
+  if (!validCatIds.has(q.category)) fail(`Unknown category on ${q.id}: ${q.category}`);
   catCounts[q.category] = (catCounts[q.category] || 0) + 1;
 
-  if (!q.questionAr?.trim()) fail(`Question ${q.id} missing questionAr`);
-  if (!q.questionRu?.trim()) fail(`Question ${q.id} missing questionRu`);
-  if (!q.explanationRu?.trim()) fail(`Question ${q.id} missing explanationRu`);
-
-  if (!Array.isArray(q.options) || q.options.length < 2) {
-    fail(`Question ${q.id} must have >= 2 options`);
+  if (!Number.isInteger(q.pack) || q.pack < 1 || q.pack > 20) {
+    fail(`Invalid pack number on ${q.id}: ${q.pack}`);
   } else {
-    if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
-      fail(`Question ${q.id} has out-of-range correctIndex: ${q.correctIndex}`);
-    }
-    q.options.forEach((opt, i) => {
-      if (!opt.ar?.trim() || !opt.ru?.trim()) {
-        fail(`Question ${q.id} option ${i} missing ar or ru`);
-      }
-    });
+    packCounts[q.pack] = (packCounts[q.pack] || 0) + 1;
   }
 
+  if (!q.questionRu?.trim()) fail(`Question ${q.id} missing questionRu`);
+  if (!q.explanationRu?.trim()) fail(`Question ${q.id} missing explanationRu`);
+  if (!Array.isArray(q.options) || q.options.length < 2) {
+    fail(`Question ${q.id} needs >= 2 options`);
+  } else if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+    fail(`Question ${q.id} invalid correctIndex: ${q.correctIndex}`);
+  } else {
+    q.options.forEach((opt, i) => {
+      if (!opt.ar?.trim() || !opt.ru?.trim()) fail(`Question ${q.id} option ${i} missing ar/ru`);
+    });
+  }
   if (!Array.isArray(q.keyTerms) || q.keyTerms.length === 0) {
     fail(`Question ${q.id} missing keyTerms`);
   }
-
   if (!q.visual?.kind || !handledVisuals.has(q.visual.kind)) {
-    fail(`Question ${q.id} visual kind "${q.visual?.kind}" is NOT handled in TrafficVisual.tsx`);
+    fail(`Question ${q.id} visual "${q.visual?.kind}" NOT handled in TrafficVisual.tsx`);
   }
 }
 
+// 3. Exact 10-axis totals & exam quota sum
+const expectedCatTotals = {
+  circulation: 54,
+  priority: 42,
+  signs: 45,
+  penalties_points: 30,
+  overtaking: 30,
+  driver_vehicle: 24,
+  parking: 24,
+  first_aid: 21,
+  maintenance_eco: 18,
+  hazmat: 12,
+};
+
+let quotaSum = 0;
 for (const cat of categories) {
-  const count = catCounts[cat.id] || 0;
-  if (count >= 7) ok(`Category "${cat.id}": ${count} questions`);
-  else fail(`Category "${cat.id}" has only ${count} questions (expected >= 7)`);
+  quotaSum += cat.examQuota || 0;
+  const got = catCounts[cat.id] || 0;
+  const exp = expectedCatTotals[cat.id];
+  if (got === exp) ok(`Category "${cat.id}": ${got} questions (exam quota ${cat.examQuota})`);
+  else fail(`Category "${cat.id}": expected ${exp}, got ${got}`);
 }
+if (quotaSum === 30) ok(`Official ATTT exam quota sum: ${quotaSum}`);
+else fail(`Expected exam quota sum 30, got ${quotaSum}`);
 
-// 4. Glossary checks
-if (glossary.length >= 80) ok(`Total glossary terms: ${glossary.length} (>= 80)`);
-else fail(`Expected >= 80 glossary terms, got ${glossary.length}`);
-
-const seenGloss = new Set();
-for (const t of glossary) {
-  if (!t.id || seenGloss.has(t.id)) fail(`Duplicate or missing glossary id: ${t.id}`);
-  seenGloss.add(t.id);
-  if (!t.ar?.trim() || !t.translitRu?.trim() || !t.ru?.trim()) {
-    fail(`Glossary term ${t.id} missing ar, translitRu, or ru`);
+// 4. Packs 1..20 each have 15 questions
+let badPacks = 0;
+for (let p = 1; p <= 20; p++) {
+  if (packCounts[p] !== 15) {
+    fail(`Pack ${p} has ${packCounts[p] || 0} questions (expected 15)`);
+    badPacks++;
   }
 }
+if (badPacks === 0) ok('All 20 study packs have exactly 15 questions (20 × 15 = 300)');
 
-// 5. Tunisian-specific factual invariants
+// 5. 60-day plan checks
+if (planDays.length === 60) ok(`Study plan days: ${planDays.length} (days 1..60)`);
+else fail(`Expected 60 plan days, got ${planDays.length}`);
+
+// 6. Glossary
+if (glossary.length >= 135) ok(`Total glossary terms: ${glossary.length} (>= 135)`);
+else fail(`Expected >= 135 glossary terms, got ${glossary.length}`);
+
+// 7. Key Tunisian law invariants
 const byId = Object.fromEntries(questions.map((q) => [q.id, q]));
-if (byId.v01?.options[byId.v01.correctIndex]?.ar.includes('110')) {
-  ok('Invariant: Autoroute dry speed limit is 110 km/h');
-} else {
-  fail('Invariant FAILED: Autoroute dry speed limit must be 110 km/h');
-}
-if (byId.v02?.options[byId.v02.correctIndex]?.ar.includes('90')) {
-  ok('Invariant: Autoroute rain speed limit is 90 km/h');
-} else {
-  fail('Invariant FAILED: Autoroute rain speed limit must be 90 km/h');
-}
-if (byId.v06?.options[byId.v06.correctIndex]?.ar.includes('80')) {
-  ok('Invariant: Probation driver max speed is 80 km/h');
-} else {
-  fail('Invariant FAILED: Probation max speed must be 80 km/h');
-}
-if (byId.l01?.options[byId.l01.correctIndex]?.ar.includes('25')) {
-  ok('Invariant: Tunisia points license starts at 25 points');
-} else {
-  fail('Invariant FAILED: Initial points balance must be 25');
-}
-if (byId.l04?.options[byId.l04.correctIndex]?.ar.includes('0.3')) {
-  ok('Invariant: Regular driver BAC limit is 0.3 g/l');
-} else {
-  fail('Invariant FAILED: Regular driver BAC limit must be 0.3 g/l');
-}
-if (byId.l05?.options[byId.l05.correctIndex]?.ar.includes('0.0')) {
-  ok('Invariant: Probation/commercial BAC limit is 0.0 g/l');
-} else {
-  fail('Invariant FAILED: Probation BAC limit must be 0.0 g/l');
-}
+const check = (id, needle, label) => {
+  const ans = byId[id]?.options[byId[id].correctIndex]?.ar || '';
+  if (ans.includes(needle)) ok(`Invariant: ${label}`);
+  else fail(`Invariant FAILED (${id}): ${label} (got "${ans}")`);
+};
+check('c01', '110', 'Autoroute dry speed = 110 km/h');
+check('c02', '90', 'Autoroute rain speed = 90 km/h');
+check('c06', '80', 'Probation max speed = 80 km/h');
+check('l01', '25', 'Points license initial balance = 25');
+check('l05', '0.3', 'Regular driver BAC = 0.3 g/l');
+check('l06', '0.0', 'Probation/commercial BAC = 0.0 g/l');
+check('l08', '20', 'Class 1 fine = 20 DT');
+check('l09', '40', 'Class 2 fine = 40 DT');
+check('l10', '60', 'Class 3 fine = 60 DT');
+check('d01', '3500', 'Permis B PTAC = 3500 kg');
+check('d04', '3 أمتار', 'Rear load overhang max = 3 m');
+check('d08', '4 سنوات', 'First Visite Technique = 4 years');
+check('a06', '5 أيام', 'Constat amiable deadline = 5 working days');
 
 console.log('');
 if (errors.length > 0) {

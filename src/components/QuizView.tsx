@@ -7,12 +7,14 @@ import {
   Eye,
   EyeOff,
   Languages,
+  RefreshCw,
   RotateCcw,
   Timer,
   Trophy,
   XCircle,
 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
+import { getPlanDaySpec } from '../data/studyPlan';
 import { hapticImpact, hapticNotify, setVerticalSwipesEnabled } from '../lib/telegram';
 import { CategoryId, ExamAttempt, Question, QuizMode, TranslationMode } from '../types';
 import { TrafficVisual } from './TrafficVisual';
@@ -34,6 +36,8 @@ interface QuizViewProps {
     attempt: ExamAttempt,
     questionResults: Array<{ id: string; category: CategoryId; isCorrect: boolean }>
   ) => void;
+  onPlanDayComplete: (dayNumber: number, score: number, total: number) => void;
+  onStartNextPlanDay: (dayNumber: number) => void;
   onExit: () => void;
 }
 
@@ -50,11 +54,21 @@ export const QuizView: React.FC<QuizViewProps> = ({
   onToggleBookmark,
   onPracticeAnswer,
   onExamComplete,
+  onPlanDayComplete,
+  onStartNextPlanDay,
   onExit,
 }) => {
-  const isExam = mode.type === 'exam';
-  const isTimedExam = mode.type === 'exam' && mode.timed;
+  const planSpec = mode.type === 'plan_day' ? getPlanDaySpec(mode.dayNumber) : null;
+  const isPlanExam = planSpec?.kind === 'plan_exam' || planSpec?.kind === 'final_exam';
+  const isExam = mode.type === 'exam' || isPlanExam;
+  const isTimedExam = (mode.type === 'exam' && mode.timed) || isPlanExam;
+  const hasRetryLoop = Boolean(planSpec?.retryMistakesLoop);
+  const hideRuInitially = Boolean(planSpec?.hideRuUntilAnswer);
 
+  const [deck, setDeck] = useState<Question[]>(questions);
+  const [inRetryRound, setInRetryRound] = useState(false);
+  const [retryQueue, setRetryQueue] = useState<Question[]>([]);
+  const [firstPassScore, setFirstPassScore] = useState<number | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedByIdx, setSelectedByIdx] = useState<Record<number, number | null>>({});
   const [showRuLocal, setShowRuLocal] = useState(false);
@@ -63,18 +77,31 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [examFilter, setExamFilter] = useState<'mistakes' | 'all'>('mistakes');
   const [timeLeft, setTimeLeft] = useState(EXAM_QUESTION_SECONDS);
   const startedAtRef = useRef<number>(Date.now());
-  const examSavedRef = useRef(false);
+  const savedResultRef = useRef(false);
+
+  // Sync if user launches a different plan day directly from summary CTA
+  useEffect(() => {
+    setDeck(questions);
+    setInRetryRound(false);
+    setRetryQueue([]);
+    setFirstPassScore(null);
+    setCurrentIndex(0);
+    setSelectedByIdx({});
+    setFinished(false);
+    setTimeLeft(EXAM_QUESTION_SECONDS);
+    startedAtRef.current = Date.now();
+    savedResultRef.current = false;
+  }, [questions, mode]);
 
   useEffect(() => {
     setVerticalSwipesEnabled(false);
     return () => setVerticalSwipesEnabled(true);
   }, []);
 
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = deck[currentIndex];
   const selectedOption = selectedByIdx[currentIndex];
   const isAnswered = selectedOption !== undefined;
 
-  // Reset per-question UI toggles when stepping forward/back
   useEffect(() => {
     setShowRuLocal(false);
     setShowKeyTerms(false);
@@ -83,7 +110,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
     }
   }, [currentIndex, isTimedExam]);
 
-  // Countdown timer for timed ATTT exam
   useEffect(() => {
     if (!isTimedExam || finished || isAnswered || !currentQuestion) return;
     const id = window.setInterval(() => {
@@ -98,27 +124,26 @@ export const QuizView: React.FC<QuizViewProps> = ({
     return () => window.clearInterval(id);
   }, [isTimedExam, finished, isAnswered, currentIndex, currentQuestion]);
 
-  // Handle timeout -> mark as unanswered/wrong and move on automatically
   useEffect(() => {
     if (!isTimedExam || finished || isAnswered || timeLeft > 0 || !currentQuestion) return;
     hapticNotify('warning');
     setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: null }));
     const moveTimer = window.setTimeout(() => {
-      if (currentIndex + 1 < questions.length) {
+      if (currentIndex + 1 < deck.length) {
         setCurrentIndex((i) => i + 1);
       } else {
         setFinished(true);
       }
     }, 350);
     return () => window.clearTimeout(moveTimer);
-  }, [timeLeft, isTimedExam, finished, isAnswered, currentIndex, questions.length, currentQuestion]);
+  }, [timeLeft, isTimedExam, finished, isAnswered, currentIndex, deck.length, currentQuestion]);
 
-  const examSummary = useMemo(() => {
+  const summary = useMemo(() => {
     let score = 0;
     const breakdown: Partial<Record<CategoryId, { right: number; total: number }>> = {};
     const results: Array<{ id: string; category: CategoryId; isCorrect: boolean }> = [];
 
-    questions.forEach((q, idx) => {
+    deck.forEach((q, idx) => {
       const picked = selectedByIdx[idx];
       const isCorrect = picked === q.correctIndex;
       if (isCorrect) score += 1;
@@ -130,26 +155,45 @@ export const QuizView: React.FC<QuizViewProps> = ({
       results.push({ id: q.id, category: q.category, isCorrect });
     });
 
-    return { score, total: questions.length, passed: score >= PASSING_SCORE, breakdown, results };
-  }, [questions, selectedByIdx]);
+    const total = deck.length;
+    const passScore = planSpec?.passScore ?? (isExam ? PASSING_SCORE : null);
+    const passed = passScore !== null
+      ? score >= passScore
+      : planSpec?.passRatio !== undefined
+        ? score / Math.max(1, total) >= planSpec.passRatio
+        : hasRetryLoop
+          ? true
+          : score / Math.max(1, total) >= 0.8;
 
-  // Save exam attempt once finished
+    return { score, total, passed, breakdown, results };
+  }, [deck, selectedByIdx, planSpec, isExam, hasRetryLoop]);
+
+  // Save exam / plan completion once finished
   useEffect(() => {
-    if (!finished || !isExam || examSavedRef.current || questions.length === 0) return;
-    examSavedRef.current = true;
-    const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
-    const attempt: ExamAttempt = {
-      id: `exam_${Date.now()}`,
-      date: new Date().toISOString(),
-      score: examSummary.score,
-      total: examSummary.total,
-      passed: examSummary.passed,
-      durationSec,
-      categoryBreakdown: examSummary.breakdown,
-    };
-    onExamComplete(attempt, examSummary.results);
-    hapticNotify(examSummary.passed ? 'success' : 'error');
-  }, [finished, isExam, examSummary, onExamComplete, questions.length]);
+    if (!finished || savedResultRef.current || deck.length === 0) return;
+    savedResultRef.current = true;
+
+    if (isExam) {
+      const durationSec = Math.max(1, Math.round((Date.now() - startedAtRef.current) / 1000));
+      const attempt: ExamAttempt = {
+        id: `exam_${Date.now()}`,
+        date: new Date().toISOString(),
+        score: summary.score,
+        total: summary.total,
+        passed: summary.score >= (planSpec?.passScore ?? PASSING_SCORE),
+        durationSec,
+        categoryBreakdown: summary.breakdown,
+      };
+      onExamComplete(attempt, summary.results);
+    }
+
+    if (planSpec && summary.passed) {
+      const finalScore = firstPassScore ?? summary.score;
+      onPlanDayComplete(planSpec.day, finalScore, questions.length);
+    }
+
+    hapticNotify(summary.passed ? 'success' : 'error');
+  }, [finished, isExam, planSpec, summary, deck.length, onExamComplete, onPlanDayComplete, firstPassScore, questions.length]);
 
   const handleSelectOption = (optionIndex: number) => {
     if (isAnswered || !currentQuestion) return;
@@ -157,10 +201,16 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
     setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: optionIndex }));
 
+    if (hasRetryLoop && !isCorrect) {
+      setRetryQueue((prev) =>
+        prev.some((q) => q.id === currentQuestion.id) ? prev : [...prev, currentQuestion]
+      );
+    }
+
     if (isExam) {
       hapticImpact('light');
       window.setTimeout(() => {
-        if (currentIndex + 1 < questions.length) {
+        if (currentIndex + 1 < deck.length) {
           setCurrentIndex((i) => i + 1);
         } else {
           setFinished(true);
@@ -168,34 +218,49 @@ export const QuizView: React.FC<QuizViewProps> = ({
       }, 280);
     } else {
       hapticNotify(isCorrect ? 'success' : 'error');
-      onPracticeAnswer(
-        currentQuestion.id,
-        currentQuestion.category,
-        isCorrect,
-        mode.type === 'mistakes' || mode.type === 'practice'
-      );
+      onPracticeAnswer(currentQuestion.id, currentQuestion.category, isCorrect, true);
     }
   };
 
   const handleNext = () => {
     hapticImpact('light');
-    if (currentIndex + 1 < questions.length) {
+    if (currentIndex + 1 < deck.length) {
       setCurrentIndex((i) => i + 1);
-    } else {
-      setFinished(true);
+      return;
     }
+
+    // Error-retry mastery loop for learning packs
+    if (hasRetryLoop && retryQueue.length > 0) {
+      if (firstPassScore === null) {
+        setFirstPassScore(summary.score);
+      }
+      const nextRetry = [...retryQueue];
+      setRetryQueue([]);
+      setDeck(nextRetry);
+      setInRetryRound(true);
+      setCurrentIndex(0);
+      setSelectedByIdx({});
+      hapticNotify('warning');
+      return;
+    }
+
+    setFinished(true);
   };
 
   const handleRestart = () => {
+    setDeck(questions);
+    setInRetryRound(false);
+    setRetryQueue([]);
+    setFirstPassScore(null);
     setCurrentIndex(0);
     setSelectedByIdx({});
     setFinished(false);
     setTimeLeft(EXAM_QUESTION_SECONDS);
     startedAtRef.current = Date.now();
-    examSavedRef.current = false;
+    savedResultRef.current = false;
   };
 
-  if (questions.length === 0) {
+  if (deck.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center px-4">
         <CheckCircle2 className="w-12 h-12 text-emerald-400 mb-3" />
@@ -218,12 +283,20 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   // ================== FINISHED SUMMARY SCREEN ==================
   if (finished) {
-    const score = examSummary.score;
-    const total = examSummary.total;
-    const passed = isExam ? score >= PASSING_SCORE : score / total >= 0.8;
-    const reviewItems = questions
+    const shownScore = firstPassScore ?? summary.score;
+    const shownTotal = questions.length;
+    const passed = summary.passed;
+    const reviewItems = deck
       .map((q, idx) => ({ q, idx, picked: selectedByIdx[idx] ?? null }))
       .filter((item) => (examFilter === 'all' ? true : item.picked !== item.q.correctIndex));
+
+    const requiredText = planSpec?.passScore
+      ? `Цель: ≥ ${planSpec.passScore}/${shownTotal}`
+      : planSpec?.passRatio
+        ? `Нужно: ≥ ${Math.round(planSpec.passRatio * 100)}%`
+        : isExam
+          ? 'Порог ATTT: 24/30'
+          : null;
 
     return (
       <div className="space-y-4 pb-24">
@@ -242,40 +315,71 @@ export const QuizView: React.FC<QuizViewProps> = ({
             )}
           </div>
           <div className="text-2xl font-extrabold font-ar text-white" dir="rtl">
-            {passed ? 'ناجح — مبروك!' : 'راسب — حاول مجدداً'}
+            {passed ? 'ممتاز — أحسنت!' : 'حاول مجدداً'}
           </div>
           <h1 className="text-lg font-bold text-white mt-1">
-            {isExam
+            {planSpec
               ? passed
-                ? 'Экзамен ATTT сдан!'
-                : 'Пока не хватает до 24/30'
-              : 'Тренировка завершена!'}
+                ? `День ${planSpec.day} закреплён!`
+                : `День ${planSpec.day}: нужно повторить`
+              : isExam
+                ? passed
+                  ? 'Экзамен ATTT сдан!'
+                  : 'Пока не хватает до 24/30'
+                : 'Тренировка завершена!'}
           </h1>
           <div className="mt-3 text-4xl font-black tracking-tight text-white">
-            {score} <span className="text-xl text-slate-400 font-semibold">/ {total}</span>
+            {shownScore} <span className="text-xl text-slate-400 font-semibold">/ {shownTotal}</span>
           </div>
-          {isExam && (
+          {hasRetryLoop && firstPassScore !== null && (
+            <p className="text-xs text-emerald-300 mt-1 font-semibold">
+              Все ошибки дожаты до 100%! Итог первого прохода: {firstPassScore}/{shownTotal}
+            </p>
+          )}
+          {requiredText && (
             <p className="text-xs text-slate-300 mt-1">
-              Проходной порог в Тунисе: 24/30 (максимум 6 ошибок). Ошибки сохранены в раздел «Ошибки».
+              {requiredText}
+              {!passed && ' — разбери ошибки ниже и пройди тест заново, чтобы перейти дальше.'}
             </p>
           )}
 
           <div className="mt-5 grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={handleRestart}
-              className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Заново
-            </button>
-            <button
-              type="button"
-              onClick={onExit}
-              className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-3 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
-            >
-              На главную
-            </button>
+            {planSpec && passed && planSpec.day < 60 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white cursor-pointer"
+                >
+                  К плану
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onStartNextPlanDay(planSpec.day + 1)}
+                  className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-3 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
+                >
+                  День {planSpec.day + 1} →
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleRestart}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-2.5 text-sm font-semibold text-white cursor-pointer"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  Заново
+                </button>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-3 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
+                >
+                  На главную
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -290,7 +394,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-slate-900 border-slate-800 text-slate-400'
             }`}
           >
-            Только ошибки ({total - score})
+            Ошибки ({deck.length - summary.score})
           </button>
           <button
             type="button"
@@ -301,15 +405,14 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-slate-900 border-slate-800 text-slate-400'
             }`}
           >
-            Все вопросы ({total})
+            Все ({deck.length})
           </button>
         </div>
 
-        {/* Detailed Arabic + Russian breakdown */}
         <div className="space-y-3">
           {reviewItems.length === 0 ? (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center text-sm text-emerald-200 font-semibold">
-              Идеально! Ни одной ошибки.
+              Идеально! Все вопросы решены без ошибок.
             </div>
           ) : (
             reviewItems.map(({ q, idx, picked }) => {
@@ -321,7 +424,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-bold text-slate-400">
-                      Вопрос #{idx + 1} • {CATEGORY_MAP[q.category].titleRu}
+                      #{idx + 1} • {CATEGORY_MAP[q.category].titleRu}
                     </span>
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
@@ -360,8 +463,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
   // ================== ACTIVE QUESTION SCREEN ==================
   const isBookmarked = bookmarkIds.includes(currentQuestion.id);
   const categoryMeta = CATEGORY_MAP[currentQuestion.category];
-  const progressPct = ((currentIndex + 1) / questions.length) * 100;
-  const shouldShowRu = !isExam && (translationMode === 'always' || showRuLocal || isAnswered);
+  const progressPct = ((currentIndex + 1) / deck.length) * 100;
+  const canToggleRu = !isExam && !hideRuInitially;
+  const shouldShowRu =
+    !isExam &&
+    (isAnswered || (!hideRuInitially && (translationMode === 'always' || showRuLocal)));
 
   return (
     <div className="space-y-3 pb-24">
@@ -389,7 +495,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               {timeLeft}с
             </span>
           ) : (
-            !isExam && (
+            canToggleRu && (
               <button
                 type="button"
                 onClick={() =>
@@ -422,33 +528,40 @@ export const QuizView: React.FC<QuizViewProps> = ({
         </div>
       </div>
 
+      {/* Retry loop banner */}
+      {inRetryRound && (
+        <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-xs font-bold text-amber-200">
+          <RefreshCw className="w-3.5 h-3.5 flex-shrink-0" />
+          Дожим ошибок! Закройте эти вопросы верно для 100% усвоения.
+        </div>
+      )}
+
       {/* Progress bar */}
       <div className="space-y-1">
         <div className="flex items-center justify-between text-[11px]">
           <span className={`px-2 py-0.5 rounded-md border font-semibold ${categoryMeta.badgeBg}`}>
-            {categoryMeta.titleRu}
+            {planSpec ? `День ${planSpec.day} • ${categoryMeta.titleRu}` : categoryMeta.titleRu}
           </span>
           <span className="font-bold text-slate-300 tabular-nums">
-            {currentIndex + 1} / {questions.length}
+            {currentIndex + 1} / {deck.length}
           </span>
         </div>
         <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-300 ${
-              isExam ? 'bg-amber-400' : 'bg-emerald-400'
+              inRetryRound ? 'bg-amber-400' : isExam ? 'bg-amber-400' : 'bg-emerald-400'
             }`}
             style={{ width: `${progressPct}%` }}
           />
         </div>
       </div>
 
-      {/* Visual card */}
       <TrafficVisual visual={currentQuestion.visual} />
 
       {/* Question Card */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/95 p-4 space-y-2.5 shadow-lg">
         <p
-          className="text-[19px] font-bold text-white font-ar text-right leading-relaxed"
+          className="text-[18px] font-bold text-white font-ar text-right leading-relaxed"
           dir="rtl"
           lang="ar"
         >
@@ -461,8 +574,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </p>
         )}
 
-        {/* Practice helpers */}
-        {!isExam && (
+        {!isExam && hideRuInitially && !isAnswered && (
+          <p className="text-[11px] text-amber-300/90 border-t border-slate-800 pt-2">
+            Режим закрепления: перевод и разбор откроются сразу после вашего ответа.
+          </p>
+        )}
+
+        {canToggleRu && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
             {translationMode !== 'always' && !isAnswered && (
               <button
@@ -486,7 +604,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
         )}
 
-        {/* Key terms chip bar */}
         {!isExam && showKeyTerms && currentQuestion.keyTerms.length > 0 && (
           <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5">
             {currentQuestion.keyTerms.map((term, idx) => (
@@ -548,10 +665,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="font-ar text-[15px] font-semibold leading-snug">{opt.ar}</div>
                   {shouldShowRu && (
-                    <div
-                      className="text-xs text-slate-300 mt-1 text-left font-sans"
-                      dir="ltr"
-                    >
+                    <div className="text-xs text-slate-300 mt-1 text-left font-sans" dir="ltr">
                       {opt.ru}
                     </div>
                   )}
@@ -568,7 +682,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
         })}
       </div>
 
-      {/* Practice Instant Explanation + Next CTA */}
       {!isExam && isAnswered && (
         <div className="space-y-3 pt-1">
           <div className="rounded-2xl border border-slate-700 bg-slate-900 p-3.5 space-y-1.5">
@@ -586,9 +699,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 {selectedOption === currentQuestion.correctIndex ? 'Верно ✓' : 'Ошибка ✕'}
               </span>
             </div>
-            <p className="text-sm text-slate-200 leading-relaxed">
-              {currentQuestion.explanationRu}
-            </p>
+            <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanationRu}</p>
           </div>
 
           <button
@@ -596,7 +707,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
             onClick={handleNext}
             className="w-full flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 cursor-pointer"
           >
-            {currentIndex + 1 < questions.length ? 'Следующий вопрос' : 'Посмотреть результат'}
+            {currentIndex + 1 < deck.length
+              ? 'Следующий вопрос'
+              : hasRetryLoop && retryQueue.length > 0
+                ? `Дожать ошибки (${retryQueue.length})`
+                : 'Посмотреть результат'}
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -604,7 +719,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
       {isExam && (
         <p className="text-center text-[11px] text-slate-500 pt-1">
-          Режим экзамена ATTT: подсказки и перевод скрыты до окончания 30 вопросов.
+          Экзамен ATTT: перевод и подсказки скрыты до окончания 30 вопросов.
         </p>
       )}
     </div>

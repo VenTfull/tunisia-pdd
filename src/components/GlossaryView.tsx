@@ -14,7 +14,8 @@ const FILTER_TABS: Array<{ id: 'all' | GlossaryCategory; label: string }> = [
   { id: 'signs_road', label: 'Знаки и дорога' },
   { id: 'maneuvers_priority', label: 'Манёвры' },
   { id: 'speed_lights', label: 'Скорость и свет' },
-  { id: 'penalties_docs', label: 'Штрафы и доки' },
+  { id: 'penalties_docs', label: 'Штрафы и ДТП' },
+  { id: 'vehicle_hazmat', label: 'Груз, ТО и ADR' },
 ];
 
 export const GlossaryView: React.FC<GlossaryViewProps> = ({ learnedIds, onSetLearned }) => {

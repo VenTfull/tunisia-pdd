@@ -818,6 +818,307 @@ export const TrafficVisual: React.FC<TrafficVisualProps> = ({ visual, className 
             </text>
           </svg>
         );
+
+      // ================== NEW ATTT V2 VISUALS (12) ==================
+      case 'scene_tunnel_lights':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="نفق وأضواء المقاطعة">
+            <rect width="320" height="176" fill="#0f172a" />
+            {/* Tunnel arch */}
+            <path d="M52,176 L52,86 A108,82 0 0 1 268,86 L268,176 Z" fill="#1e293b" stroke="#64748b" strokeWidth="6" />
+            <path d="M84,176 L84,96 A76,58 0 0 1 236,96 L236,176 Z" fill="#020617" />
+            {/* Ceiling lamps */}
+            <rect x="130" y="48" width="60" height="5" rx="2" fill="#fef08a" opacity="0.8" />
+            <rect x="142" y="64" width="36" height="4" rx="2" fill="#fef08a" opacity="0.55" />
+            {/* Road */}
+            <polygon points="84,176 236,176 196,118 124,118" fill="#334155" />
+            <line x1="160" y1="118" x2="160" y2="176" stroke="#f8fafc" strokeWidth="2.5" strokeDasharray="7 6" />
+            {/* Car headlights cone */}
+            <polygon points="140,148 118,118 158,118" fill="#fef08a" opacity="0.25" />
+            <polygon points="180,148 162,118 202,118" fill="#fef08a" opacity="0.25" />
+            <rect x="136" y="138" width="48" height="26" rx="8" fill="#2563eb" />
+            <circle cx="144" cy="146" r="4" fill="#fef08a" />
+            <circle cx="176" cy="146" r="4" fill="#fef08a" />
+            {/* Dipped beam blue badge */}
+            <g transform="translate(274 38)">
+              <circle r="22" fill="#2563eb" stroke="#f8fafc" strokeWidth="2.5" />
+              <path d="M3,-8 A9,9 0 0 1 3,8 Z" fill="#fff" />
+              <path d="M-2,-5 L-12,-1 M-2,0 L-12,4 M-2,5 L-12,9" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+            </g>
+            <text x="58" y="34" textAnchor="middle" fill="#7dd3fc" fontSize="13" fontWeight="800">نفق</text>
+          </svg>
+        );
+
+      case 'scene_tram_crossing':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="المترو الخفيف">
+            <rect width="320" height="176" fill="#1e293b" />
+            {/* Tram rails */}
+            <rect x="0" y="64" width="320" height="48" fill="#475569" />
+            <line x1="0" y1="76" x2="320" y2="76" stroke="#cbd5e1" strokeWidth="3" />
+            <line x1="0" y1="100" x2="320" y2="100" stroke="#cbd5e1" strokeWidth="3" />
+            {/* Crossroad asphalt */}
+            <rect x="128" y="0" width="64" height="176" fill="#334155" opacity="0.65" />
+            {/* Green/white Tunisian light rail tram */}
+            <g transform="translate(115 88)">
+              <rect x="-82" y="-18" width="164" height="36" rx="8" fill="#f8fafc" stroke="#16a34a" strokeWidth="3" />
+              <rect x="-82" y="2" width="164" height="9" fill="#16a34a" />
+              <rect x="-68" y="-12" width="22" height="11" rx="2" fill="#0f172a" opacity="0.7" />
+              <rect x="-36" y="-12" width="22" height="11" rx="2" fill="#0f172a" opacity="0.7" />
+              <rect x="-4" y="-12" width="22" height="11" rx="2" fill="#0f172a" opacity="0.7" />
+              <rect x="28" y="-12" width="22" height="11" rx="2" fill="#0f172a" opacity="0.7" />
+              <rect x="60" y="-13" width="18" height="14" rx="2" fill="#38bdf8" opacity="0.8" />
+            </g>
+            {/* Waiting car */}
+            <CarTopDown x={160} y={146} color="#2563eb" label="أنت" />
+            <text x="160" y="26" textAnchor="middle" fill="#86efac" fontSize="14" fontWeight="800">
+              الأولوية المطلقة للمترو الخفيف
+            </text>
+          </svg>
+        );
+
+      case 'scene_railway_barrier':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="تقاطع سكة حديدية">
+            <rect width="320" height="176" fill="#0f172a" />
+            <rect x="0" y="108" width="320" height="68" fill="#334155" />
+            {/* Tracks */}
+            {[20, 60, 100, 140, 180, 220, 260, 300].map((tx) => (
+              <rect key={tx} x={tx} y="100" width="10" height="24" fill="#78350f" />
+            ))}
+            <line x1="0" y1="104" x2="320" y2="104" stroke="#e2e8f0" strokeWidth="4" />
+            <line x1="0" y1="120" x2="320" y2="120" stroke="#e2e8f0" strokeWidth="4" />
+            {/* Red/white barrier */}
+            <rect x="44" y="84" width="12" height="60" fill="#64748b" />
+            <rect x="52" y="82" width="196" height="12" rx="3" fill="#f8fafc" />
+            {[62, 106, 150, 194, 232].map((bx) => (
+              <rect key={bx} x={bx} y="82" width="22" height="12" fill="#dc2626" />
+            ))}
+            {/* Saint Andrew's Cross + Flashing red */}
+            <g transform="translate(262 56)">
+              <line x1="-22" y1="-22" x2="22" y2="22" stroke="#f8fafc" strokeWidth="9" strokeLinecap="round" />
+              <line x1="22" y1="-22" x2="-22" y2="22" stroke="#f8fafc" strokeWidth="9" strokeLinecap="round" />
+              <line x1="-22" y1="-22" x2="22" y2="22" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" />
+              <line x1="22" y1="-22" x2="-22" y2="22" stroke="#dc2626" strokeWidth="4" strokeLinecap="round" />
+            </g>
+            <circle cx="110" cy="48" r="14" fill="#dc2626">
+              <animate attributeName="opacity" values="1;0.2;1" dur="0.7s" repeatCount="indefinite" />
+            </circle>
+            <text x="160" y="156" textAnchor="middle" fill="#fca5a5" fontSize="13" fontWeight="700">
+              ممنوع اجتياز الحاجز أو الضوء الأحمر
+            </text>
+          </svg>
+        );
+
+      case 'scene_dual_mixed_line':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="خط مزدوج متواصل ومتقطع">
+            <rect width="320" height="176" fill="#1e293b" />
+            <rect x="0" y="34" width="320" height="108" fill="#334155" />
+            {/* Upper dashed line */}
+            <line x1="0" y1="82" x2="320" y2="82" stroke="#f8fafc" strokeWidth="4" strokeDasharray="16 12" />
+            {/* Lower solid line */}
+            <line x1="0" y1="94" x2="320" y2="94" stroke="#f8fafc" strokeWidth="4.5" />
+            <CarTopDown x={92} y={118} rotate={90} color="#2563eb" label="أنت" />
+            <CarTopDown x={228} y={58} rotate={-90} color="#f59e0b" />
+            <text x="160" y="24" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="700">
+              خط مزدوج (متقطع جهة الأعلى / متواصل جهتك)
+            </text>
+            <text x="160" y="160" textAnchor="middle" fill="#fda4af" fontSize="12" fontWeight="700">
+              العبور مسموح فقط من جهة الخط المتقطع
+            </text>
+          </svg>
+        );
+
+      case 'scene_curb_yellow_lines':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="خطوط صفراء على الرصيف">
+            <rect width="320" height="176" fill="#0f172a" />
+            {/* Top: dashed yellow */}
+            <g transform="translate(0 18)">
+              <rect x="24" y="8" width="272" height="52" rx="10" fill="#1e293b" stroke="#334155" />
+              <line x1="40" y1="54" x2="280" y2="54" stroke="#facc15" strokeWidth="8" strokeDasharray="24 14" />
+              <text x="160" y="34" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="800">
+                خط أصفر متقطع: ممنوع الوقوف (فقط)
+              </text>
+            </g>
+            {/* Bottom: solid yellow */}
+            <g transform="translate(0 94)">
+              <rect x="24" y="8" width="272" height="52" rx="10" fill="#1e293b" stroke="#334155" />
+              <line x1="40" y1="54" x2="280" y2="54" stroke="#facc15" strokeWidth="8" />
+              <text x="160" y="34" textAnchor="middle" fill="#fca5a5" fontSize="13" fontWeight="800">
+                خط أصفر متواصل: ممنوع الوقوف والتوقف
+              </text>
+            </g>
+          </svg>
+        );
+
+      case 'sign_parking_alternating':
+        return (
+          <SignBackdrop captionAr="الوقوف بالتناوب 1-15 و 16-31">
+            <g transform="translate(106 76)">
+              <circle r="40" fill="#2563eb" stroke="#dc2626" strokeWidth="9" />
+              <line x1="-26" y1="-26" x2="26" y2="26" stroke="#dc2626" strokeWidth="8" />
+              <text y="6" textAnchor="middle" fill="#fff" fontSize="16" fontWeight="800">1–15</text>
+            </g>
+            <g transform="translate(214 76)">
+              <circle r="40" fill="#2563eb" stroke="#dc2626" strokeWidth="9" />
+              <line x1="-26" y1="-26" x2="26" y2="26" stroke="#dc2626" strokeWidth="8" />
+              <text y="6" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="800">16–31</text>
+            </g>
+            <text x="160" y="160" textAnchor="middle" fill="#fde047" fontSize="12" fontWeight="700">
+              الوقوف بالتناوب نصف الشهري
+            </text>
+          </SignBackdrop>
+        );
+
+      case 'scene_load_overhang':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="بروز الحمولة من الخلف">
+            <rect width="320" height="176" fill="#0f172a" />
+            <rect x="0" y="128" width="320" height="48" fill="#334155" />
+            {/* Car side silhouette */}
+            <g transform="translate(150 94)">
+              <rect x="-20" y="-4" width="128" height="32" rx="8" fill="#2563eb" />
+              <path d="M2,-4 L22,-26 L74,-26 L94,-4 Z" fill="#1d4ed8" />
+              <circle cx="8" cy="30" r="13" fill="#0f172a" stroke="#94a3b8" strokeWidth="3.5" />
+              <circle cx="82" cy="30" r="13" fill="#0f172a" stroke="#94a3b8" strokeWidth="3.5" />
+              {/* Long load protruding rear (left) */}
+              <rect x="-112" y="-34" width="184" height="9" rx="2" fill="#d97706" stroke="#fef3c7" strokeWidth="1.5" />
+              {/* Red flag marker at rear end */}
+              <rect x="-118" y="-38" width="12" height="22" rx="2" fill="#ef4444" stroke="#fff" strokeWidth="1.5" />
+              {/* Dimension arrow */}
+              <line x1="-112" y1="16" x2="-22" y2="16" stroke="#fde047" strokeWidth="2.5" strokeDasharray="4 3" />
+            </g>
+            <text x="160" y="30" textAnchor="middle" fill="#fde047" fontSize="13" fontWeight="800">
+              البروز الخلفي: أقصى 3 م (&gt; 1 م = علامة حمراء!)
+            </text>
+            <text x="160" y="156" textAnchor="middle" fill="#fca5a5" fontSize="12" fontWeight="700">
+              البروز من الأمام ممنوع تماماً (0 م)
+            </text>
+          </svg>
+        );
+
+      case 'scene_visite_technique':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="الفحص الفني الدوري">
+            <rect width="320" height="176" fill="#0f172a" />
+            <text x="160" y="32" textAnchor="middle" fill="#6ee7b7" fontSize="15" fontWeight="800">
+              الفحص الفني الدوري (سيارة خاصة)
+            </text>
+            {/* 3 timeline cards */}
+            <g transform="translate(56 96)">
+              <rect x="-42" y="-44" width="84" height="88" rx="14" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.5" />
+              <text y="-8" textAnchor="middle" fill="#7dd3fc" fontSize="22" fontWeight="800">4</text>
+              <text y="12" textAnchor="middle" fill="#f8fafc" fontSize="12" fontWeight="700">سنوات</text>
+              <text y="30" textAnchor="middle" fill="#94a3b8" fontSize="10">أول فحص</text>
+            </g>
+            <path d="M102,96 L114,96" stroke="#64748b" strokeWidth="3" />
+            <g transform="translate(160 96)">
+              <rect x="-42" y="-44" width="84" height="88" rx="14" fill="#1e293b" stroke="#fbbf24" strokeWidth="2.5" />
+              <text y="-8" textAnchor="middle" fill="#fde047" fontSize="22" fontWeight="800">2</text>
+              <text y="12" textAnchor="middle" fill="#f8fafc" fontSize="12" fontWeight="700">سنتان</text>
+              <text y="30" textAnchor="middle" fill="#94a3b8" fontSize="10">من 4 إلى 10</text>
+            </g>
+            <path d="M206,96 L218,96" stroke="#64748b" strokeWidth="3" />
+            <g transform="translate(264 96)">
+              <rect x="-42" y="-44" width="84" height="88" rx="14" fill="#1e293b" stroke="#f87171" strokeWidth="2.5" />
+              <text y="-8" textAnchor="middle" fill="#fca5a5" fontSize="22" fontWeight="800">1</text>
+              <text y="12" textAnchor="middle" fill="#f8fafc" fontSize="12" fontWeight="700">سنة</text>
+              <text y="30" textAnchor="middle" fill="#94a3b8" fontSize="10">بعد 10 سنوات</text>
+            </g>
+          </svg>
+        );
+
+      case 'scene_constat_amiable':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="المعاينة الودية">
+            <rect width="320" height="176" fill="#0f172a" />
+            {/* Document card */}
+            <g transform="translate(160 88)">
+              <rect x="-112" y="-56" width="224" height="112" rx="14" fill="#1e293b" stroke="#38bdf8" strokeWidth="2.5" />
+              <rect x="-98" y="-42" width="196" height="24" rx="6" fill="#0284c7" />
+              <text y="-26" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">
+                المعاينة الودية — Constat amiable
+              </text>
+              <text y="2" textAnchor="middle" fill="#bae6fd" fontSize="13" fontWeight="700">
+                أضرار مادية فقط (بدون جرحى)
+              </text>
+              <rect x="-76" y="18" width="152" height="24" rx="6" fill="#065f46" />
+              <text y="34" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontWeight="800">
+                الأجل: 5 أيام عمل للتأمين
+              </text>
+            </g>
+          </svg>
+        );
+
+      case 'scene_eco_driving':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="السياقة الاقتصادية">
+            <rect width="320" height="176" fill="#061b14" />
+            {/* RPM arc */}
+            <g transform="translate(160 116)">
+              <path d="M-76,0 A76,76 0 0 1 76,0" fill="none" stroke="#1e293b" strokeWidth="18" strokeLinecap="round" />
+              <path d="M-76,0 A76,76 0 0 1 -10,-75" fill="none" stroke="#10b981" strokeWidth="18" strokeLinecap="round" />
+              <path d="M-4,-76 A76,76 0 0 1 76,0" fill="none" stroke="#ef4444" strokeWidth="14" strokeLinecap="round" opacity="0.55" />
+              {/* Needle */}
+              <line x1="0" y1="0" x2="-36" y2="-56" stroke="#fef08a" strokeWidth="5" strokeLinecap="round" />
+              <circle r="9" fill="#f8fafc" />
+              <text y="28" textAnchor="middle" fill="#6ee7b7" fontSize="15" fontWeight="800">
+                ≈ 2000 tr/min — اقتصاد في الوقود
+              </text>
+            </g>
+            <text x="160" y="24" textAnchor="middle" fill="#a7f3d0" fontSize="13" fontWeight="700">
+              السياقة الاقتصادية وحماية البيئة
+            </text>
+          </svg>
+        );
+
+      case 'scene_hazmat_adr':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="نقل المواد الخطرة ADR">
+            <rect width="320" height="176" fill="#0f172a" />
+            {/* Orange ADR plate */}
+            <g transform="translate(106 88)">
+              <rect x="-64" y="-44" width="128" height="88" rx="6" fill="#f97316" stroke="#0f172a" strokeWidth="5" />
+              <line x1="-64" y1="0" x2="64" y2="0" stroke="#0f172a" strokeWidth="5" />
+              <text y="-12" textAnchor="middle" fill="#0f172a" fontSize="28" fontWeight="900">33</text>
+              <text y="32" textAnchor="middle" fill="#0f172a" fontSize="26" fontWeight="900">1203</text>
+            </g>
+            {/* Red flammable diamond */}
+            <g transform="translate(242 88)">
+              <polygon points="0,-46 46,0 0,46 -46,0" fill="#dc2626" stroke="#f8fafc" strokeWidth="3.5" />
+              <path d="M0,-22 Q14,-6 10,10 Q6,20 0,20 Q-10,18 -12,6 Q-12,-4 -4,-10 Q-2,-2 0,-22 Z" fill="#fef08a" />
+              <text y="34" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">3</text>
+            </g>
+            <text x="160" y="160" textAnchor="middle" fill="#fdba74" fontSize="12" fontWeight="700">
+              أعلى: رمز الخطر • أسفل: رقم المادة (الأمم المتحدة)
+            </text>
+          </svg>
+        );
+
+      case 'sign_direction_colors':
+        return (
+          <svg viewBox="0 0 320 176" className="w-full h-full block" role="img" aria-label="ألوان علامات الاتجاه">
+            <rect width="320" height="176" fill="#0f172a" />
+            <g transform="translate(160 28)">
+              <rect x="-126" y="0" width="252" height="28" rx="6" fill="#15803d" stroke="#fff" strokeWidth="2" />
+              <text x="0" y="19" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">أخضر: طريق سيارة / اتجاهات كبرى</text>
+            </g>
+            <g transform="translate(160 64)">
+              <rect x="-126" y="0" width="252" height="28" rx="6" fill="#1d4ed8" stroke="#fff" strokeWidth="2" />
+              <text x="0" y="19" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">أزرق: طريق سيارة / مدن رئيسية</text>
+            </g>
+            <g transform="translate(160 100)">
+              <rect x="-126" y="0" width="252" height="28" rx="6" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
+              <text x="0" y="19" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="800">أبيض: اتجاهات محلية / أحياء</text>
+            </g>
+            <g transform="translate(160 136)">
+              <rect x="-126" y="0" width="252" height="28" rx="6" fill="#facc15" stroke="#0f172a" strokeWidth="2" />
+              <text x="0" y="19" textAnchor="middle" fill="#0f172a" fontSize="12" fontWeight="800">أصفر: انحراف مؤقت / أشغال</text>
+            </g>
+          </svg>
+        );
     }
   };
 
