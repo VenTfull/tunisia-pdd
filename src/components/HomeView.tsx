@@ -93,7 +93,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300 mb-2">
-              <span>🇹🇳 ATTT • {totalQuestions} вопросов • 10 тем</span>
+              <span>🇹🇳 Тренажёр • {totalQuestions} вопросов • 10 тем</span>
             </div>
             <h1 className="text-xl font-bold text-white truncate">
               {userFirstName ? `Привет, ${userFirstName}!` : 'ПДД Туниса'}
@@ -145,7 +145,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <Trophy className="w-3.5 h-3.5" />
               {passedExams}
             </div>
-            <div className="text-[10px] text-slate-400">сдано ATTT</div>
+            <div className="text-[10px] text-slate-400">сдано пробных</div>
           </div>
         </div>
 
@@ -199,10 +199,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* Official ATTT Exam CTA */}
       <div className="rounded-3xl border border-emerald-500/35 bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-slate-900 p-4 shadow-lg">
         <div className="mb-3">
-          <h2 className="text-sm font-bold text-white">Симулятор экзамена ATTT (10 осей)</h2>
+          <h2 className="text-sm font-bold text-white">Пробный экзамен • категория B</h2>
           <p className="text-xs text-slate-300 mt-0.5">
-            30 вопросов строго по квотам ATTT (`7+4+4+3+3+2+2+2+2+1`), порог{' '}
-            <strong className="text-emerald-300">24/30</strong>. Подсказки откроются в разборе.
+            30 вопросов по 10 темам, учебный порог{' '}
+            <strong className="text-emerald-300">24/30</strong>. База учебная. Сверка с источниками продолжается.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2">

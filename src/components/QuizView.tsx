@@ -41,6 +41,28 @@ interface QuizViewProps {
   onExit: () => void;
 }
 
+const code = 'https://www.transport.tn/uploads/Loi/Route.pdf#page=';
+const references: [string[], string, string][] = [
+  [['c02','c04','c05'], 'Минтранс Туниса • ст. 8, с. 270', code + '270'],
+  [['c07','c08'], 'Приказ от 31.03.2021 • ст. 2 и приложение', 'https://www.jurisitetunisie.com/download_jort.php?f=A2021_9986-F2021_031.pdf'],
+  [['c28'], 'Кодекс дорожного движения • ст. 13', code + '15'],
+  [['c52','m19'], 'Минтранс Туниса • обгон, с. 272', code + '272'],
+  [['l01','l13','l14'], 'Минтранс Туниса • таблица баллов, с. 128–129', code + '128'],
+  [['l08','l09','l10'], 'Закон 2024-48 • ст. 49', 'https://jort.tn/view/journal-officiel/fr/2024/149/loi-2024-48/'],
+  [['d08','d09'], 'La Presse • периодичность техосмотра', 'https://www.lapresse.tn/2026/12/13/visite-technique-des-vehicules-ce-quil-faut-retenir'],
+  [['a02'], 'Экстренные службы Туниса • GOV.UK', 'https://www.gov.uk/foreign-travel-advice/tunisia/getting-help'],
+  [['a03','a04','h12'], 'МВД Туниса • экстренные номера', 'https://www.interieur.gov.tn/ar/actualite/3268/بلاغ'],
+  [['a09'], 'Первая помощь • рекомендации 2025 года', 'https://www.resus.org.uk/cy/node/36662'],
+  [['a14'], 'Красный Крест • охлаждение ожога', 'https://www.redcross.org/content/dam/redcross/docs/Burn%20Cooling%E2%80%94ADVISORY.pdf'],
+];
+
+function Reference({id}: {id: string}) {
+  const source = references.find(([ids]) => ids.includes(id));
+  return source
+    ? <a className="block text-xs text-sky-300 underline" href={source[2]} target="_blank" rel="noopener noreferrer">{source[1]} ↗</a>
+    : <span className="block text-xs text-slate-400">Сверка с источником не завершена</span>;
+}
+
 const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
 const EXAM_QUESTION_SECONDS = 30;
 const PASSING_SCORE = 24;
@@ -79,19 +101,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const startedAtRef = useRef<number>(Date.now());
   const savedResultRef = useRef(false);
 
-  // Sync if user launches a different plan day directly from summary CTA
-  useEffect(() => {
-    setDeck(questions);
-    setInRetryRound(false);
-    setRetryQueue([]);
-    setFirstPassScore(null);
-    setCurrentIndex(0);
-    setSelectedByIdx({});
-    setFinished(false);
-    setTimeLeft(EXAM_QUESTION_SECONDS);
-    startedAtRef.current = Date.now();
-    savedResultRef.current = false;
-  }, [questions, mode]);
+  const firstAnswers = useRef<typeof selectedByIdx | null>(null);
+  const deadline = useRef(0);
 
   useEffect(() => {
     setVerticalSwipesEnabled(false);
@@ -105,38 +116,42 @@ export const QuizView: React.FC<QuizViewProps> = ({
   useEffect(() => {
     setShowRuLocal(false);
     setShowKeyTerms(false);
-    if (isTimedExam) {
-      setTimeLeft(EXAM_QUESTION_SECONDS);
-    }
-  }, [currentIndex, isTimedExam]);
+    window.scrollTo(0, 0);
+  }, [currentIndex, deck, finished]);
 
   useEffect(() => {
     if (!isTimedExam || finished || isAnswered || !currentQuestion) return;
-    const id = window.setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(id);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
+    deadline.current = Date.now() + EXAM_QUESTION_SECONDS * 1000;
+    setTimeLeft(EXAM_QUESTION_SECONDS);
+    const tick = () => {
+      const seconds = Math.ceil((deadline.current - Date.now()) / 1000);
+      setTimeLeft(Math.max(0, seconds));
+      if (seconds <= 0) {
+        setSelectedByIdx(prev => prev[currentIndex] === undefined
+          ? { ...prev, [currentIndex]: null } : prev);
+      }
+    };
+    const id = window.setInterval(tick, 250);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener('visibilitychange', tick);
+    };
   }, [isTimedExam, finished, isAnswered, currentIndex, currentQuestion]);
 
   useEffect(() => {
-    if (!isTimedExam || finished || isAnswered || timeLeft > 0 || !currentQuestion) return;
-    hapticNotify('warning');
-    setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: null }));
-    const moveTimer = window.setTimeout(() => {
+    if (!isExam || finished || selectedOption === undefined) return;
+    if (selectedOption === null) hapticNotify('warning');
+    const id = window.setTimeout(() => {
       if (currentIndex + 1 < deck.length) {
-        setCurrentIndex((i) => i + 1);
+        setTimeLeft(EXAM_QUESTION_SECONDS);
+        setCurrentIndex(currentIndex + 1);
       } else {
         setFinished(true);
       }
-    }, 350);
-    return () => window.clearTimeout(moveTimer);
-  }, [timeLeft, isTimedExam, finished, isAnswered, currentIndex, deck.length, currentQuestion]);
+    }, selectedOption === null ? 350 : 280);
+    return () => window.clearTimeout(id);
+  }, [isExam, finished, selectedOption, currentIndex, deck.length]);
 
   const summary = useMemo(() => {
     let score = 0;
@@ -197,6 +212,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   const handleSelectOption = (optionIndex: number) => {
     if (isAnswered || !currentQuestion) return;
+    if (isTimedExam && deadline.current && Date.now() >= deadline.current) {
+      setTimeLeft(0);
+      setSelectedByIdx(prev => ({ ...prev, [currentIndex]: null }));
+      return;
+    }
     const isCorrect = optionIndex === currentQuestion.correctIndex;
 
     setSelectedByIdx((prev) => ({ ...prev, [currentIndex]: optionIndex }));
@@ -209,13 +229,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
     if (isExam) {
       hapticImpact('light');
-      window.setTimeout(() => {
-        if (currentIndex + 1 < deck.length) {
-          setCurrentIndex((i) => i + 1);
-        } else {
-          setFinished(true);
-        }
-      }, 280);
+
     } else {
       hapticNotify(isCorrect ? 'success' : 'error');
       onPracticeAnswer(currentQuestion.id, currentQuestion.category, isCorrect, true);
@@ -232,6 +246,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     // Error-retry mastery loop for learning packs
     if (hasRetryLoop && retryQueue.length > 0) {
       if (firstPassScore === null) {
+        firstAnswers.current = selectedByIdx;
         setFirstPassScore(summary.score);
       }
       const nextRetry = [...retryQueue];
@@ -248,6 +263,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const handleRestart = () => {
+    firstAnswers.current = null;
+    setExamFilter('mistakes');
     setDeck(questions);
     setInRetryRound(false);
     setRetryQueue([]);
@@ -275,7 +292,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           onClick={onExit}
           className="rounded-2xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
         >
-          На главную
+          {planSpec ? 'К плану' : 'На главную'}
         </button>
       </div>
     );
@@ -286,8 +303,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const shownScore = firstPassScore ?? summary.score;
     const shownTotal = questions.length;
     const passed = summary.passed;
-    const reviewItems = deck
-      .map((q, idx) => ({ q, idx, picked: selectedByIdx[idx] ?? null }))
+    const answers = firstAnswers.current ?? selectedByIdx;
+    const reviewItems = questions
+      .map((q, idx) => ({ q, idx, picked: answers[idx] ?? null }))
       .filter((item) => (examFilter === 'all' ? true : item.picked !== item.q.correctIndex));
 
     const requiredText = planSpec?.passScore
@@ -333,7 +351,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
           </div>
           {hasRetryLoop && firstPassScore !== null && (
             <p className="text-xs text-emerald-300 mt-1 font-semibold">
-              Все ошибки дожаты до 100%! Итог первого прохода: {firstPassScore}/{shownTotal}
+              Все ошибки исправлены. Ниже — разбор первой попытки {firstPassScore}/{shownTotal}
             </p>
           )}
           {requiredText && (
@@ -376,7 +394,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   onClick={onExit}
                   className="rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-3 py-2.5 text-sm font-bold text-slate-950 cursor-pointer"
                 >
-                  На главную
+                  {planSpec ? 'К плану' : 'На главную'}
                 </button>
               </>
             )}
@@ -394,7 +412,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-slate-900 border-slate-800 text-slate-400'
             }`}
           >
-            Ошибки ({deck.length - summary.score})
+            Ошибки ({shownTotal - shownScore})
           </button>
           <button
             type="button"
@@ -405,7 +423,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                 : 'bg-slate-900 border-slate-800 text-slate-400'
             }`}
           >
-            Все ({deck.length})
+            Все ({shownTotal})
           </button>
         </div>
 
@@ -451,6 +469,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
                     {q.explanationRu}
                   </p>
+                  <Reference id={q.id} />
                 </div>
               );
             })
@@ -700,6 +719,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
               </span>
             </div>
             <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanationRu}</p>
+            <Reference id={currentQuestion.id} />
           </div>
 
           <button
@@ -710,7 +730,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
             {currentIndex + 1 < deck.length
               ? 'Следующий вопрос'
               : hasRetryLoop && retryQueue.length > 0
-                ? `Дожать ошибки (${retryQueue.length})`
+                ? `Повторить ошибки (${retryQueue.length})`
                 : 'Посмотреть результат'}
             <ArrowRight className="w-4 h-4" />
           </button>

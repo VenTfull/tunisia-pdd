@@ -104,10 +104,13 @@ export function loadLocalProgress(): UserProgress {
   }
 }
 
+let localRevision = 0;
+
 export async function hydrateProgressFromCloud(): Promise<UserProgress | null> {
   try {
+    const revision = localRevision;
     const raw = await cloudStorageGet(CLOUD_PREFIX);
-    if (!raw) return null;
+    if (!raw || revision !== localRevision) return null;
     const cloud = normalizeProgress(JSON.parse(raw));
     const local = loadLocalProgress();
     const cloudScore =
@@ -131,6 +134,7 @@ export async function hydrateProgressFromCloud(): Promise<UserProgress | null> {
 let cloudSaveTimer: number | null = null;
 
 export function saveProgress(progress: UserProgress): void {
+  localRevision++;
   const serialized = JSON.stringify(progress);
   try {
     localStorage.setItem(STORAGE_KEY_V2, serialized);

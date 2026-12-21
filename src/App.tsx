@@ -1,3 +1,4 @@
+import { shuffleOptions } from './lib/shuffle';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { BarChart3, BookOpenCheck, BookText, CalendarCheck, Home } from 'lucide-react';
 import { CheatSheetView } from './components/CheatSheetView';
@@ -103,7 +104,7 @@ export const App: React.FC = () => {
         );
       }
       setQuizMode(mode);
-      setQuizPool(pool);
+      setQuizPool(pool.map(q => shuffleOptions(q)));
       setScreen({ name: 'quiz', mode });
     },
     [progress]
@@ -197,6 +198,7 @@ export const App: React.FC = () => {
 
         {screen.name === 'quiz' && (
           <QuizView
+            key={screen.mode.type === 'plan_day' ? screen.mode.dayNumber : screen.mode.type}
             mode={screen.mode}
             questions={quizPool}
             bookmarkIds={progress.bookmarkIds}

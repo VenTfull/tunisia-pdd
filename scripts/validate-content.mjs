@@ -75,6 +75,7 @@ if (questions.length === 300) ok(`Total questions: ${questions.length} (exact 30
 else fail(`Expected 300 questions, got ${questions.length}`);
 
 // 2. Uniqueness & field checks
+const { shuffleOptions } = loadTsModule('src/lib/shuffle.ts');
 const seenIds = new Set();
 const seenAr = new Set();
 const catCounts = {};
@@ -102,9 +103,18 @@ for (const q of questions) {
   if (!q.explanationRu?.trim()) fail(`Question ${q.id} missing explanationRu`);
   if (!Array.isArray(q.options) || q.options.length < 2) {
     fail(`Question ${q.id} needs >= 2 options`);
-  } else if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+  } else if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex >= q.options.length) {
     fail(`Question ${q.id} invalid correctIndex: ${q.correctIndex}`);
   } else {
+    for (const lang of ['ar','ru']) {
+      if (new Set(q.options.map(o => o[lang]?.trim())).size !== q.options.length) fail('Duplicate options ' + q.id + lang);
+    }
+    const original = q.options.slice();
+    for (const n of [0, 0.45, 0.99]) {
+      const next = shuffleOptions(q, () => n);
+      if (next.options[next.correctIndex] !== original[q.correctIndex] ||
+          original.some((o,i) => !next.options.includes(o) || o !== q.options[i])) fail('Shuffle mismatch ' + q.id);
+    }
     q.options.forEach((opt, i) => {
       if (!opt.ar?.trim() || !opt.ru?.trim()) fail(`Question ${q.id} option ${i} missing ar/ru`);
     });
@@ -169,6 +179,10 @@ const check = (id, needle, label) => {
 };
 check('c01', '110', 'Autoroute dry speed = 110 km/h');
 check('c02', '90', 'Autoroute rain speed = 90 km/h');
+check('c08', '54', '2021 table at 90 km/h');
+check('a02', '190', 'SAMU');
+check('a03', '198', 'Protection civile');
+check('a14', '20', 'Burn cooling');
 check('c06', '80', 'Probation max speed = 80 km/h');
 check('l01', '25', 'Points license initial balance = 25');
 check('l05', '0.3', 'Regular driver BAC = 0.3 g/l');
