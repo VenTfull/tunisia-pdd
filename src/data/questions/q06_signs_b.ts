@@ -4,7 +4,7 @@ import { Question } from '../../types';
 export const Q06_SIGNS_B: Question[] = [
   // Pack 8 (remaining 1)
   {
-    id: 's24', pack: 8, category: 'signs', visual: { kind: 'sign_prohibit_speed', value: 90 },
+    id: 's24', pack: 8, category: 'signs', visual: { kind: 'scene_city_limit_sign', label: 'exit' },
     questionAr: 'عند رؤية لوحة اسم المدينة مشطوبة بخط أحمر مائل:',
     questionRu: 'Табличка с названием города, перечёркнутая красной линией, означает:',
     options: [
@@ -13,7 +13,7 @@ export const Q06_SIGNS_B: Question[] = [
       { ar: 'إجباري التوقف', ru: 'Обязательная остановка' },
     ],
     correctIndex: 1,
-    explanationRu: 'Перечёркнутое название города возвращает загородный режим 90 км/ч (70 км/ч при ухудшении видимости из-за погоды, 80 км/ч для стажёра).',
+    explanationRu: 'На обычной загородной дороге общий лимит составляет 90 км/ч, для стажёра — 80 км/ч. При ухудшении видимости из-за погоды для обоих действует более низкий лимит 70 км/ч.',
     keyTerms: [{ ar: 'مشطوبة بخط أحمر', ru: 'перечёркнутая красной линией', translit: 'маштуба би-хатт ахмар' }],
   },
 
@@ -29,7 +29,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Синий круг = знак предписания (علامة جبر), обязательный к выполнению.',
-    keyTerms: [{ ar: 'جبر', ru: 'предписание', translit: 'джабр' }],
+    keyTerms: [{ ar: 'الدائرية الزرقاء', ru: 'круглая синяя', translit: 'ад-даирия аз-зарка' }],
   },
   {
     id: 's26', pack: 9, category: 'signs', visual: { kind: 'sign_mandatory_straight' },
@@ -42,7 +42,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Не путайте синий КРУГ (обязан ехать прямо) и синий КВАДРАТ (информация об одностороннем движении).',
-    keyTerms: [{ ar: 'الأمام فقط', ru: 'только прямо', translit: 'аль-амам факат' }],
+    keyTerms: [{ ar: 'السهم الأبيض', ru: 'белая стрелка', translit: 'ас-сахм аль-абъяд' }],
   },
   {
     id: 's27', pack: 9, category: 'signs', visual: { kind: 'sign_info_one_way' },
@@ -55,7 +55,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Любимый вопрос ATTT на внимательность: форма знака полностью меняет смысл!',
-    keyTerms: [{ ar: 'المربعة / الدائرية', ru: 'квадратный / круглый', translit: 'аль-мураббаъа / ад-даирия' }],
+    keyTerms: [{ ar: 'المربعة', ru: 'квадратная', translit: 'аль-мураббаа' }],
   },
   {
     id: 's28', pack: 9, category: 'signs', visual: { kind: 'sign_info_crosswalk' },
@@ -68,7 +68,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Синий квадрат ставится прямо у перехода (в отличие от красного треугольника, который предупреждает за 50/150 м).',
-    keyTerms: [{ ar: 'مكان وجود', ru: 'точное местонахождение', translit: 'макан вуджуд' }],
+    keyTerms: [{ ar: 'مثلث أبيض', ru: 'белый треугольник', translit: 'мусалляс абъяд' }],
   },
   {
     id: 's29', pack: 9, category: 'signs', visual: { kind: 'sign_direction_colors' },
@@ -81,7 +81,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Цветовой код Туниса: жёлтый = временно/объезд; белый = местные направления; синий/зелёный = главные трассы и города.',
-    keyTerms: [{ ar: 'تحويل مسار', ru: 'объезд / смена маршрута', translit: 'тахвиль масар' }],
+    keyTerms: [{ ar: 'الخلفية', ru: 'фон', translit: 'аль-хальфия' }],
   },
   {
     id: 's30', pack: 9, category: 'signs', visual: { kind: 'sign_direction_colors' },
@@ -94,7 +94,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Белые указатели ведут к ближайшим населённым пунктам, больницам, вокзалам и кварталам.',
-    keyTerms: [{ ar: 'اتجاهات محلية', ru: 'местные направления', translit: 'иттиджахат махаллия' }],
+    keyTerms: [{ ar: 'لوحات التوجيه', ru: 'указатели направления', translit: 'ляухат ат-тауджих' }],
   },
   {
     id: 's31', pack: 9, category: 'signs', visual: { kind: 'sign_direction_colors' },
@@ -106,11 +106,11 @@ export const Q06_SIGNS_B: Question[] = [
       { ar: 'منعرجات جبلية فقط', ru: 'Только горные серпантины' },
     ],
     correctIndex: 0,
-    explanationRu: 'Автомагистраль и дальние магистрали обозначаются синим/зелёным фоном.',
-    keyTerms: [{ ar: 'المدن الكبرى', ru: 'крупные города', translit: 'аль-мудун аль-кубра' }],
+    explanationRu: 'Синий фон указывает на автомагистраль (Autoroute), зелёный — на главные дороги и крупные города.',
+    keyTerms: [{ ar: 'لوحات الاتجاه', ru: 'указатели направления', translit: 'ляухат аль-иттиджах' }],
   },
   {
-    id: 's32', pack: 9, category: 'signs', visual: { kind: 'sign_info_autoroute' },
+    id: 's32', pack: 9, category: 'signs', visual: { kind: 'sign_info_autoroute', label: 'exit' },
     questionAr: 'إذا شُطبت علامة «طريق سيارة» بخط أحمر، فماذا يعني ذلك؟',
     questionRu: 'Перечёркнутый красной линией знак автомагистрали означает:',
     options: [
@@ -119,11 +119,11 @@ export const Q06_SIGNS_B: Question[] = [
       { ar: 'محطة استخلاص مجانية', ru: 'Бесплатный проезд' },
     ],
     correctIndex: 0,
-    explanationRu: 'При выезде с автомагистрали сразу снижайте скорость до 90 км/ч (или ещё ниже по знакам).',
-    keyTerms: [{ ar: 'نهاية الطريق السيارة', ru: 'конец автомагистрали', translit: 'нихаят ат-тарик ас-сайяра' }],
+    explanationRu: 'Дальше соблюдайте ограничения для дороги, на которую вы выехали. На обычной загородной дороге общий лимит составляет 90 км/ч, при ухудшении видимости из-за погоды — 70 км/ч.',
+    keyTerms: [{ ar: 'بخط أحمر', ru: 'красной линией', translit: 'би-хатт ахмар' }],
   },
   {
-    id: 's33', pack: 9, category: 'signs', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 's33', pack: 9, category: 'signs', visual: { kind: 'scene_overtaking_solid_line', label: 'warning' },
     questionAr: 'ماذا تعني الخطوط المتقطعة على الأرض إذا بدأت «تتقارب» وتقصر المسافة بينها؟',
     questionRu: 'Что означает прерывистая разметка, штрихи которой начинают сгущаться (приближаться друг к другу)?',
     options: [
@@ -149,9 +149,9 @@ export const Q06_SIGNS_B: Question[] = [
     keyTerms: [{ ar: 'خط مزدوج', ru: 'двойная смешанная линия', translit: 'хатт муздавадж' }],
   },
   {
-    id: 's35', pack: 9, category: 'signs', visual: { kind: 'scene_dual_mixed_line' },
-    questionAr: 'وإذا كان الخط المتقطع هو الأقرب لجهتي في الخط المزدوج:',
-    questionRu: 'А если в двойной смешанной линии БЛИЖЕ ко мне прерывистая?',
+    id: 's35', pack: 9, category: 'signs', visual: { kind: 'scene_dual_mixed_line', label: 'near-dashed' },
+    questionAr: 'هل يجوز اجتياز الخط المزدوج للمجاوزة إذا كان الخط المتقطع هو الأقرب لجهتي؟',
+    questionRu: 'Можно ли пересечь двойную смешанную линию для обгона, если с моей стороны линия прерывистая?',
     options: [
       { ar: 'يُسمح بالاجتياز للمجاوزة إذا كانت الطريق شاغرة وآمنة', ru: 'Пересекать для обгона разрешено (если безопасно)' },
       { ar: 'يُمنع الاجتياز تماماً', ru: 'Пересекать запрещено' },
@@ -162,7 +162,7 @@ export const Q06_SIGNS_B: Question[] = [
     keyTerms: [{ ar: 'الأقرب لجهتي', ru: 'ближайший к моей стороне', translit: 'аль-акраб ли-джихати' }],
   },
   {
-    id: 's36', pack: 9, category: 'signs', visual: { kind: 'sign_info_crosswalk' },
+    id: 's36', pack: 9, category: 'signs', visual: { kind: 'scene_unmarked_crossroad', label: 'lanes' },
     questionAr: 'ما دلالة الأسهم المرسومة على المعبد (الأسهم التوجيهية) قبل مفترق طرقات؟',
     questionRu: 'Что указывают белые стрелки, нанесённые на асфальт перед перекрёстком?',
     options: [
@@ -172,7 +172,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Займите нужную полосу по стрелкам на асфальте (أسهم توجيهية) заранее, до сплошных линий.',
-    keyTerms: [{ ar: 'أسهم توجيهية', ru: 'направляющие стрелки', translit: 'асхум тауджихия' }],
+    keyTerms: [{ ar: 'الأسهم التوجيهية', ru: 'направляющие стрелки', translit: 'аль-асхум ат-тауджихия' }],
   },
   {
     id: 's37', pack: 9, category: 'signs', visual: { kind: 'sign_danger_curve_right' },
@@ -198,10 +198,10 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Красный пояс (حلقة حمراء) на столбике всегда предупреждает о перекрёстке (مفترق).',
-    keyTerms: [{ ar: 'حلقة حمراء', ru: 'красное кольцо', translit: 'халяка хамраъ' }],
+    keyTerms: [{ ar: 'الحلقة الحمراء', ru: 'красное кольцо', translit: 'аль-халяка аль-хамра' }],
   },
   {
-    id: 's39', pack: 9, category: 'signs', visual: { kind: 'sign_danger_slippery' },
+    id: 's39', pack: 9, category: 'signs', visual: { kind: 'scene_temp_roadworks_sign', label: 'markings' },
     questionAr: 'الخط الأصفر المرسوم على الأرض بصفة مؤقتة (منطقة أشغال):',
     questionRu: 'Временная жёлтая разметка на асфальте (в зоне ремонта дорог):',
     options: [
@@ -211,7 +211,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Временное жёлтое обозначение (знаки и линии) всегда главнее постоянного белого!',
-    keyTerms: [{ ar: 'الخط الأصفر المؤقت', ru: 'временная жёлтая линия', translit: 'аль-хатт аль-асфар аль-муаккат' }],
+    keyTerms: [{ ar: 'منطقة أشغال', ru: 'зона дорожных работ', translit: 'минтакат ашгаль' }],
   },
 
   // Pack 10 (6 of 15)
@@ -226,7 +226,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Жёлтая прерывистая на бордюре = 1 красная полоса (/) = запрещена только стоянка (الوقوف).',
-    keyTerms: [{ ar: 'خط أصفر متقطع', ru: 'жёлтая прерывистая линия', translit: 'хатт асфар мутакатты' }],
+    keyTerms: [{ ar: 'الخط الأصفر المتقطع', ru: 'жёлтая прерывистая линия', translit: 'аль-хатт аль-асфар аль-мутакаттиъ' }],
   },
   {
     id: 's41', pack: 10, category: 'signs', visual: { kind: 'scene_curb_yellow_lines' },
@@ -239,10 +239,10 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Жёлтая сплошная на бордюре = красный крест (✕) = нельзя ни парковаться, ни останавливаться.',
-    keyTerms: [{ ar: 'خط أصفر متواصل', ru: 'сплошная жёлтая линия', translit: 'хатт асфар мутавасыль' }],
+    keyTerms: [{ ar: 'الخط الأصفر المتواصل', ru: 'жёлтая сплошная линия', translit: 'аль-хатт аль-асфар аль-мутавасыл' }],
   },
   {
-    id: 's42', pack: 10, category: 'signs', visual: { kind: 'sign_info_crosswalk' },
+    id: 's42', pack: 10, category: 'signs', visual: { kind: 'scene_urban_road', label: 'parking' },
     questionAr: 'علامة مربعة زرقاء بها حرف (P) أو رسم موقف سيارات تعني:',
     questionRu: 'Синий квадрат с буквой «P» означает:',
     options: [
@@ -252,7 +252,7 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Информационный знак (P) указывает на парковку; под ним могут быть ограничения по времени или типу авто.',
-    keyTerms: [{ ar: 'مأوى سيارات', ru: 'парковка', translit: 'маъва сайярат' }],
+    keyTerms: [{ ar: 'موقف سيارات', ru: 'автостоянка', translit: 'маукиф сайярат' }],
   },
   {
     id: 's43', pack: 10, category: 'signs', visual: { kind: 'sign_mandatory_min_speed_30' },
@@ -265,10 +265,10 @@ export const Q06_SIGNS_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Окончание предписания (синий круг) обычно перечёркивается красной диагональной линией.',
-    keyTerms: [{ ar: 'شطب الرقم', ru: 'перечёркивание цифры', translit: 'шатб ар-ракам' }],
+    keyTerms: [{ ar: 'السرعة الدنيا', ru: 'минимальная скорость', translit: 'ас-суръа ад-дунья' }],
   },
   {
-    id: 's44', pack: 10, category: 'signs', visual: { kind: 'sign_danger_two_way' },
+    id: 's44', pack: 10, category: 'signs', visual: { kind: 'sign_info_autoroute' },
     questionAr: 'خط الحافة اليمنى للمعبد على الطريق السيارة يكون عادةً:',
     questionRu: 'Какая линия отделяет правую полосу от обочины на автомагистрали?',
     options: [

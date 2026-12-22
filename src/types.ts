@@ -70,7 +70,16 @@ export type VisualKind =
   | 'scene_constat_amiable'
   | 'scene_eco_driving'
   | 'scene_hazmat_adr'
-  | 'sign_direction_colors';
+  | 'sign_direction_colors'
+  | 'scene_urban_road'
+  | 'scene_urban_rain'
+  | 'scene_rural_road'
+  | 'scene_wet_braking'
+  | 'scene_reaction_braking'
+  | 'scene_lateral_clearance'
+  | 'scene_driver_docs'
+  | 'scene_city_limit_sign'
+  | 'scene_temp_roadworks_sign';
 
 export interface VisualSpec {
   kind: VisualKind;

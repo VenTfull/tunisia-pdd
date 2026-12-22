@@ -27,7 +27,7 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Грудь и спина регулировщика = стена (СТОП). Бок (плечо) = дорога открыта (МОЖНО ЕХАТЬ).',
-    keyTerms: [{ ar: 'بصدره أو ظهره', ru: 'грудью или спиной', translit: 'би-садрихи ау захрихи' }],
+    keyTerms: [{ ar: 'يواجهني بصدره', ru: 'стоит ко мне лицом', translit: 'юваджихуни би-садрихи' }],
   },
   {
     id: 'p24', pack: 6, category: 'priority', visual: { kind: 'scene_police_officer' },
@@ -66,10 +66,10 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Мигающий жёлтый отменяет светофорное регулирование — возвращаемся к дорожным знакам!',
-    keyTerms: [{ ar: 'ضوء أصفر رفاف', ru: 'мигающий жёлтый', translit: 'дау асфар раффаф' }],
+    keyTerms: [{ ar: 'الضوء الأصفر', ru: 'жёлтый сигнал', translit: 'ад-дау аль-асфар' }],
   },
   {
-    id: 'p27', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop' },
+    id: 'p27', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop', label: 'flashing' },
     questionAr: 'ضوء أصفر رفاف في مفترق بدون أي علامات أولوية ولا عون مرور:',
     questionRu: 'Мигающий жёлтый на перекрёстке без каких-либо знаков и регулировщика:',
     options: [
@@ -121,7 +121,7 @@ export const Q04_PRIORITY_B: Question[] = [
     keyTerms: [{ ar: 'مهمة استعجالية', ru: 'срочная миссия', translit: 'мухимма истиъджалия' }],
   },
   {
-    id: 'p31', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop' },
+    id: 'p31', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop', label: 'steady' },
     questionAr: 'ماذا يجب فعله عند ظهور الضوء البرتقالي (الأصفر الثابت) قبل الأحمر مباشرةً؟',
     questionRu: 'Что делать, когда загорелся постоянный жёлтый (оранжевый) сигнал светофора?',
     options: [
@@ -134,7 +134,7 @@ export const Q04_PRIORITY_B: Question[] = [
     keyTerms: [{ ar: 'الضوء البرتقالي', ru: 'жёлтый / оранжевый свет', translit: 'ад-дау аль-буртукали' }],
   },
   {
-    id: 'p32', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop' },
+    id: 'p32', pack: 6, category: 'priority', visual: { kind: 'scene_flashing_yellow_stop', label: 'arrow' },
     questionAr: 'إذا كان هناك سهم ضوئي أخضر صغير إضافي نحو اليمين والضوء الرئيسي أحمر:',
     questionRu: 'Если рядом с основным красным светофором горит зелёная стрелка направо:',
     options: [
@@ -160,7 +160,7 @@ export const Q04_PRIORITY_B: Question[] = [
     keyTerms: [{ ar: 'جسر ضيّق', ru: 'узкий мост', translit: 'джиср даик' }],
   },
   {
-    id: 'p34', pack: 6, category: 'priority', visual: { kind: 'scene_tram_crossing' },
+    id: 'p34', pack: 6, category: 'priority', visual: { kind: 'scene_urban_road', label: 'bus' },
     questionAr: 'حافلة النقل العمومي داخل موطن العمران تغادر محطتها وتُشير بغمّازها الأيسر للاندماج:',
     questionRu: 'Городской автобус отъезжает от остановки с включённым левым поворотником:',
     options: [
@@ -173,7 +173,7 @@ export const Q04_PRIORITY_B: Question[] = [
     keyTerms: [{ ar: 'تغادر محطتها', ru: 'отъезжает от остановки', translit: 'тугадир махаттатуха' }],
   },
   {
-    id: 'p35', pack: 6, category: 'priority', visual: { kind: 'scene_left_turn_opposite' },
+    id: 'p35', pack: 6, category: 'priority', visual: { kind: 'scene_left_turn_opposite', label: 'both' },
     questionAr: 'في مفترق بدون علامات، سيارتان تريدان كل منهما الدوران إلى يسار الأخرى (تقاطع مساريهما). كيف تلتفّان؟',
     questionRu: 'На перекрёстке две встречные машины поворачивают налево. Как правильно разъехаться?',
     options: [
@@ -211,7 +211,7 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Только экстренные службы (190, 193, 197, 198) имеют право приоритета при включённых сигналах.',
-    keyTerms: [{ ar: 'الحماية المدنية', ru: 'гражданская защита', translit: 'аль-химая аль-мадания' }],
+    keyTerms: [{ ar: 'العربات ذات الأولوية', ru: 'транспорт с правом приоритета', translit: 'аль-арабат зат аль-аулявия' }],
   },
   {
     id: 'p38', pack: 7, category: 'priority', visual: { kind: 'scene_tram_crossing' },
@@ -224,10 +224,10 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Белые горизонтальные/вертикальные огни предназначены трамваю; автомобили следуют обычному светофору и не блокируют рельсы.',
-    keyTerms: [{ ar: 'الإشارات الخاصة بالسيارات', ru: 'светофоры для авто', translit: 'аль-ишарат аль-хасса' }],
+    keyTerms: [{ ar: 'سكة مترو', ru: 'рельсы метро', translit: 'сиккат метро' }],
   },
   {
-    id: 'p39', pack: 7, category: 'priority', visual: { kind: 'scene_unmarked_crossroad' },
+    id: 'p39', pack: 7, category: 'priority', visual: { kind: 'scene_urban_road' },
     questionAr: 'في شارع مسدود أو موقف خاص، إذا كنت سأرجع للخلف للخروج إلى الطريق:',
     questionRu: 'При выезде задним ходом со двора или парковки на улицу:',
     options: [
@@ -237,7 +237,7 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Движение задним ходом (الرجوع على الأعقاب) никогда не даёт приоритета.',
-    keyTerms: [{ ar: 'الرجوع للخلف', ru: 'движение задним ходом', translit: 'ар-руджуъ ли-ль-хальф' }],
+    keyTerms: [{ ar: 'شارع مسدود', ru: 'тупик', translit: 'шариъ масдуд' }],
   },
   {
     id: 'p40', pack: 7, category: 'priority', visual: { kind: 'sign_yield' },
@@ -250,7 +250,7 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Жирная линия на схеме (لوحة إضافية) всегда обозначает главную дорогу.',
-    keyTerms: [{ ar: 'مسار الطريق ذات الأولوية', ru: 'ход главной дороги', translit: 'масар ат-тарик' }],
+    keyTerms: [{ ar: 'سهم إضافي', ru: 'дополнительная стрелка', translit: 'сахм идафи' }],
   },
   {
     id: 'p41', pack: 7, category: 'priority', visual: { kind: 'scene_unmarked_crossroad' },
@@ -276,6 +276,6 @@ export const Q04_PRIORITY_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'На нерегулируемом перекрёстке равнозначных дорог правило приоритета справа распространяется и на велосипедиста.',
-    keyTerms: [{ ar: 'دراجة هوائية', ru: 'велосипед', translit: 'дарраджа хаваия' }],
+    keyTerms: [{ ar: 'راكب دراجة', ru: 'велосипедист', translit: 'ракиб дарраджа' }],
   },
 ];

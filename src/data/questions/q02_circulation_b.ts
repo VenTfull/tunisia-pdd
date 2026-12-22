@@ -4,7 +4,7 @@ import { Question } from '../../types';
 export const Q02_CIRCULATION_B: Question[] = [
   // Pack 2 (remaining 3)
   {
-    id: 'c28', pack: 2, category: 'circulation', visual: { kind: 'scene_autoroute_rain' },
+    id: 'c28', pack: 2, category: 'circulation', visual: { kind: 'scene_wet_braking', label: 'fog' },
     questionAr: 'عندما يقل مدى الرؤية بسبب الضباب، كيف أختار سرعتي؟',
     questionRu: 'Как выбрать скорость в густом тумане?',
     options: [
@@ -14,7 +14,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Учитывайте сниженный из-за видимости лимит. Если его недостаточно для безопасной остановки, двигайтесь ещё медленнее.',
-    keyTerms: [{ ar: 'ضباب كثيف', ru: 'густой туман', translit: 'дабаб касиф' }],
+    keyTerms: [{ ar: 'مدى الرؤية', ru: 'дальность видимости', translit: 'мада ар-руъя' }],
   },
   {
     id: 'c29', pack: 2, category: 'circulation', visual: { kind: 'scene_safety_distance' },
@@ -40,7 +40,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Первые капли дождя образуют с дорожной пылью и маслом скользкую плёнку — именно в начале дождя риск заноса максимален!',
-    keyTerms: [{ ar: 'بداية نزول المطر', ru: 'начало дождя', translit: 'бидаят нузуль аль-матар' }],
+    keyTerms: [{ ar: 'هطول المطر', ru: 'дождь', translit: 'хутуль аль-матар' }],
   },
 
   // Pack 3 (15) — Tunnels, Light Rail, Railways & Special Conditions
@@ -81,7 +81,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'В замкнутом пространстве тоннеля ограничен обзор и выше риск цепных аварий — дистанцию увеличивают.',
-    keyTerms: [{ ar: 'مضاعفة المسافة', ru: 'удвоение дистанции', translit: 'мудаъафат аль-масафа' }],
+    keyTerms: [{ ar: 'مسافة الأمان', ru: 'безопасная дистанция', translit: 'масафат аль-аман' }],
   },
   {
     id: 'c34', pack: 3, category: 'circulation', visual: { kind: 'scene_tunnel_lights' },
@@ -107,7 +107,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'На переезде приоритет у рельсового транспорта. Для трамвая, который движется по общей проезжей части, действуют также общие правила с учётом особенностей его движения.',
-    keyTerms: [{ ar: 'المترو الخفيف', ru: 'лёгкое метро / трамвай', translit: 'аль-метро аль-хафиф' }, { ar: 'الأولوية المطلقة', ru: 'абсолютный приоритет', translit: 'аль-аулявия аль-мутляка' }],
+    keyTerms: [{ ar: 'خط سكة حديدية', ru: 'железнодорожная линия', translit: 'хатт сикка хадидия' }, { ar: 'الأولوية', ru: 'приоритет', translit: 'аль-аулявия' }],
   },
   {
     id: 'c36', pack: 3, category: 'circulation', visual: { kind: 'scene_tram_crossing' },
@@ -133,10 +133,10 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Проезд на мигающий красный или под закрывающийся шлагбаум — тяжкое уголовное нарушение (جنحة) в Тунисе со штрафом, возможным арестом и −4 балла!',
-    keyTerms: [{ ar: 'تقاطع سكة حديدية', ru: 'ж/д переезд', translit: 'такатуъ сикка хадидия' }, { ar: 'حاجز', ru: 'шлагбаум', translit: 'хаджиз' }],
+    keyTerms: [{ ar: 'تقاطع سكة حديدية', ru: 'ж/д переезд', translit: 'такатуъ сикка хадидия' }, { ar: 'الحاجز', ru: 'шлагбаум', translit: 'аль-хаджиз' }],
   },
   {
-    id: 'c38', pack: 3, category: 'circulation', visual: { kind: 'scene_railway_barrier' },
+    id: 'c38', pack: 3, category: 'circulation', visual: { kind: 'scene_railway_barrier', label: 'uncontrolled' },
     questionAr: 'في تقاطع سكة حديدية غير مجهّز بحاجز (مجهز بعلامة X فقط)، ماذا أفعل؟',
     questionRu: 'На нерегулируемом ж/д переезде без шлагбаума (только крест X) как нужно действовать?',
     options: [
@@ -172,10 +172,10 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'После открытия переезда проверьте сигналы и пути в обоих направлениях. Другой поезд может идти по соседнему пути.',
-    keyTerms: [{ ar: 'الاتجاه المعاكس', ru: 'встречное направление', translit: 'аль-иттижах аль-муъакис' }],
+    keyTerms: [{ ar: 'قبل العبور', ru: 'перед пересечением', translit: 'кабля аль-убур' }],
   },
   {
-    id: 'c41', pack: 3, category: 'circulation', visual: { kind: 'sign_info_crosswalk' },
+    id: 'c41', pack: 3, category: 'circulation', visual: { kind: 'scene_urban_road' },
     questionAr: 'أين يُمنع استخدام الدراجة الهوائية أو السكوتر؟',
     questionRu: 'Где запрещено движение велосипедистам и самокатам?',
     options: [
@@ -185,7 +185,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Велосипеды не должны мешать пешеходам на тротуаре (رصيف) и не допускаются на автомагистрали.',
-    keyTerms: [{ ar: 'الأرصفة', ru: 'тротуары', translit: 'аль-арсыфа' }],
+    keyTerms: [{ ar: 'الدراجة الهوائية', ru: 'велосипед', translit: 'ад-дарраджа аль-хаваия' }],
   },
   {
     id: 'c42', pack: 3, category: 'circulation', visual: { kind: 'sign_danger_pedestrian' },
@@ -224,7 +224,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Нельзя спускаться на нейтралке! Включайте пониженную передачу (فرملة المحرك), чтобы не перегреть тормоза.',
-    keyTerms: [{ ar: 'فرملة المحرك', ru: 'торможение двигателем', translit: 'фармалят аль-мухаррик' }, { ar: 'منحدر حاد', ru: 'крутой спуск', translit: 'мунхадар хадд' }],
+    keyTerms: [{ ar: 'إتلاف الفرامل', ru: 'повреждение тормозов', translit: 'итляф аль-фарамиль' }, { ar: 'منحدر حاد', ru: 'крутой спуск', translit: 'мунхадар хадд' }],
   },
   {
     id: 'c45', pack: 3, category: 'circulation', visual: { kind: 'scene_lights_dashboard' },
@@ -237,7 +237,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Ночью скорость нужно подбирать так, чтобы остановочный путь был меньше дистанции освещения фар.',
-    keyTerms: [{ ar: 'مدى الرؤية', ru: 'дальность обзора', translit: 'мада ар-руя' }],
+    keyTerms: [{ ar: 'السياقة ليلاً', ru: 'вождение ночью', translit: 'ас-сияка ляйлян' }],
   },
 
   // Pack 4 (9 of 15)
@@ -252,7 +252,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Отведите взгляд к правой разметке/краю дороги и снизьте скорость, чтобы не ослепнуть надолго и не съехать на встречку.',
-    keyTerms: [{ ar: 'الحافة اليمنى', ru: 'правый край дороги', translit: 'аль-хаффа аль-юмна' }],
+    keyTerms: [{ ar: 'الاتجاه المعاكس', ru: 'встречное направление', translit: 'аль-иттиджах аль-муъакис' }],
   },
   {
     id: 'c47', pack: 4, category: 'circulation', visual: { kind: 'sign_danger_slippery' },
@@ -265,10 +265,10 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'После проезда глубокой воды колодки намокают — нажмите легко на тормоз пару раз, чтобы просушить их.',
-    keyTerms: [{ ar: 'وادي / مياه', ru: 'поток / вода на дороге', translit: 'вади / миях' }],
+    keyTerms: [{ ar: 'مياه جارية', ru: 'поток воды', translit: 'миях джария' }],
   },
   {
-    id: 'c48', pack: 4, category: 'circulation', visual: { kind: 'sign_prohibit_horn' },
+    id: 'c48', pack: 4, category: 'circulation', visual: { kind: 'scene_rural_road' },
     questionAr: 'خارج مواطن العمران، متى يُسمح باستعمال المنبه الصوتي باعتدال؟',
     questionRu: 'Вне населённого пункта когда разрешено коротко подавать звуковой сигнал?',
     options: [
@@ -304,10 +304,10 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'На двусторонней дороге жмёмся к центральной линии, не пересекая её, чтобы машины могли объехать справа.',
-    keyTerms: [{ ar: 'محور الطريق', ru: 'осевая линия дороги', translit: 'михвар ат-тарик' }],
+    keyTerms: [{ ar: 'طريق ذات اتجاهين', ru: 'дорога с двусторонним движением', translit: 'тарик зат иттиджахейн' }],
   },
   {
-    id: 'c51', pack: 4, category: 'circulation', visual: { kind: 'sign_danger_slippery' },
+    id: 'c51', pack: 4, category: 'circulation', visual: { kind: 'scene_rural_road' },
     questionAr: 'في حالة هبوب رياح جانبية قوية (خاصة عند الخروج من نفق أو جسر)، يجب:',
     questionRu: 'При сильном боковом ветре (на мосту или при выезде из тоннеля) следует:',
     options: [
@@ -320,7 +320,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     keyTerms: [{ ar: 'رياح جانبية', ru: 'боковой ветер', translit: 'риях джанибия' }],
   },
   {
-    id: 'c52', pack: 4, category: 'circulation', visual: { kind: 'scene_safety_distance' },
+    id: 'c52', pack: 4, category: 'circulation', visual: { kind: 'scene_lateral_clearance' },
     questionAr: 'ما الحد الأدنى للمسافة الجانبية عند تجاوز دراجة هوائية أو دراجة نارية ذات عجلتين؟',
     questionRu: 'Каков минимальный боковой интервал при обгоне велосипеда или двухколёсного мотоцикла?',
     options: [
@@ -330,7 +330,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Минимум составляет один метр. При боковом ветре и других рисках оставьте больше места или отложите обгон.',
-    keyTerms: [{ ar: 'المسافة الجانبية', ru: 'боковой интервал', translit: 'аль-масафа аль-джанибия' }],
+    keyTerms: [{ ar: 'دراجة نارية', ru: 'мотоцикл', translit: 'дарраджа нария' }],
   },
   {
     id: 'c53', pack: 4, category: 'circulation', visual: { kind: 'sign_danger_pedestrian' },
@@ -346,7 +346,7 @@ export const Q02_CIRCULATION_B: Question[] = [
     keyTerms: [{ ar: 'بدون رصيف', ru: 'без тротуара', translit: 'бидун расыф' }],
   },
   {
-    id: 'c54', pack: 4, category: 'circulation', visual: { kind: 'scene_autoroute_rain' },
+    id: 'c54', pack: 4, category: 'circulation', visual: { kind: 'sign_info_autoroute' },
     questionAr: 'عند الخروج من طريق سيارة بعد سفر طويل، ماذا يقع أحياناً لإحساس السائق بالسرعة؟',
     questionRu: 'После долгой езды по автомагистрали при съезде в город что происходит с ощущением скорости?',
     options: [
@@ -356,6 +356,6 @@ export const Q02_CIRCULATION_B: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Эффект адаптации к скорости (تكيّف السرعة): после 110 км/ч скорость 70 кажется медленной — смотрите на спидометр!',
-    keyTerms: [{ ar: 'العدّاد', ru: 'спидометр', translit: 'аль-аддад' }],
+    keyTerms: [{ ar: 'طريق سيارة', ru: 'автомагистраль', translit: 'тарик сайяра' }],
   },
 ];

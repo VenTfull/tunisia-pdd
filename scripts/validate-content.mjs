@@ -33,7 +33,7 @@ const fail = (msg) => {
   console.error(`  ✗ ${msg}`);
 };
 
-console.log('Validating Tunisia PDD v2 (300 questions + 60-day plan)...\n');
+console.log('Validating Tunisia PDD v4 (300 questions + 60-day plan)...\n');
 
 const questionFiles = [
   ['src/data/questions/q01_circulation_a.ts', 'Q01_CIRCULATION_A'],
@@ -84,6 +84,8 @@ else fail(`Expected 300 questions, got ${questions.length}`);
 
 // 2. Uniqueness & field checks
 const { shuffleOptions } = loadTsModule('src/lib/shuffle.ts');
+const { termExistsInText, stripArabicTashkeel, buildHighlightedSegments } = loadTsModule('src/lib/arabicHighlight.ts');
+let validVocabulary = 0;
 const seenIds = new Set();
 const seenAr = new Set();
 const catCounts = {};
@@ -127,12 +129,34 @@ for (const q of questions) {
       if (!opt.ar?.trim() || !opt.ru?.trim()) fail(`Question ${q.id} option ${i} missing ar/ru`);
     });
   }
-  if (!Array.isArray(q.keyTerms) || q.keyTerms.length === 0) {
-    fail(`Question ${q.id} missing keyTerms`);
+  if (!Array.isArray(q.keyTerms) || q.keyTerms.length < 1 || q.keyTerms.length > 3) {
+    fail(`Question ${q.id} needs 1–3 keyTerms`);
+  } else {
+    const before = errors.length;
+    const seen = new Set();
+    for (const term of q.keyTerms) {
+      const ar = stripArabicTashkeel(term.ar ?? '').trim();
+      if (!termExistsInText(normAr, ar)) fail(`${q.id} missing term in questionAr: ${term.ar}`);
+      if (!term.ru?.trim() || !term.translit?.trim()) fail(`${q.id} incomplete term: ${term.ar}`);
+      if (seen.has(ar)) fail(`${q.id} duplicate term: ${ar}`);
+      else if ([...seen].some(t => t.includes(ar) || ar.includes(t))) fail(`${q.id} nested term: ${ar}`);
+      seen.add(ar);
+    }
+    if (before === errors.length) {
+      const segments = buildHighlightedSegments(q.questionAr, q.keyTerms);
+      if (segments.map(s => s.text).join('') !== q.questionAr ||
+          q.keyTerms.some((_, i) => !segments.some(s => s.termIndex === i))) {
+        fail(`${q.id} incomplete highlight coverage`);
+      } else validVocabulary++;
+    }
   }
   if (!q.visual?.kind || !handledVisuals.has(q.visual.kind)) {
     fail(`Question ${q.id} visual "${q.visual?.kind}" NOT handled in TrafficVisual.tsx`);
   }
+}
+
+if (validVocabulary === 300 && questions.length === 300) {
+  ok('All keyTerms match verbatim inside questionAr (300/300 questions)');
 }
 
 // 3. Exact 10-axis totals & exam quota sum

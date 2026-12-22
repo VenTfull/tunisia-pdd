@@ -4,7 +4,7 @@ import { Question } from '../../types';
 export const Q09_DRIVER_VEHICLE: Question[] = [
   // Pack 14 (remaining 9)
   {
-    id: 'd01', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd01', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما هو الوزن الجملي المرخص فيه (PTAC) الأقصى للعربة التي يمكن قيادتها برخصة صنف «ب»؟',
     questionRu: 'Какая максимальная разрешённая масса (PTAC) автомобиля для прав категории B?',
     options: [
@@ -14,10 +14,10 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Права категории B (صنف ب): легковые/грузовые до 3,5 тонн и до 9 мест (водитель + 8 пассажиров).',
-    keyTerms: [{ ar: 'الوزن الجملي المرخص فيه', ru: 'макс. масса (PTAC)', translit: 'аль-вазн аль-джумли' }],
+    keyTerms: [{ ar: 'الوزن الجملي المرخص فيه', ru: 'разрешённая полная масса', translit: 'аль-вазн аль-джумли аль-мураххас фих' }],
   },
   {
-    id: 'd02', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd02', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'كم هو عدد مقاعد الركاب الأقصى (دون احتساب السائق) في عربة صنف «ب»؟',
     questionRu: 'Максимум пассажирских мест (НЕ считая водителя) для категории B?',
     options: [
@@ -30,7 +30,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'مقاعد الركاب', ru: 'пассажирские места', translit: 'макаъид ар-руккаб' }],
   },
   {
-    id: 'd03', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
+    id: 'd03', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'برخصة صنف «ب»، ما هو الوزن الأقصى للمقطورة الخفيفة التي يمكن جرّها دون رخصة إضافية (BE)؟',
     questionRu: 'Какой максимальный вес лёгкого прицепа можно буксировать с категорией B?',
     options: [
@@ -40,7 +40,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'К автомобилю до 3500 кг можно прицепить лёгкий прицеп массой до 750 кг.',
-    keyTerms: [{ ar: 'مقطورة خفيفة', ru: 'лёгкий прицеп', translit: 'мактуура хафифа' }],
+    keyTerms: [{ ar: 'الوزن الأقصى', ru: 'максимальная масса', translit: 'аль-вазн аль-акса' }],
   },
   {
     id: 'd04', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
@@ -53,7 +53,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Максимум вылета сзади — 3 метра (и не касаться земли!). Если вылет больше 1 метра — обязателен красный знак.',
-    keyTerms: [{ ar: 'بروز الحمولة', ru: 'выступ груза', translit: 'буруз аль-хумууля' }],
+    keyTerms: [{ ar: 'لبروز الحمولة', ru: 'для выступа груза', translit: 'ли-буруз аль-хумуля' }],
   },
   {
     id: 'd05', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
@@ -66,7 +66,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Свыше 1 метра сзади (до 3 м) обязательно вешать заметный красный флажок/отражатель (علامة حمراء).',
-    keyTerms: [{ ar: 'علامة حمراء', ru: 'красная метка', translit: 'аляма хамраъ' }],
+    keyTerms: [{ ar: 'بروز الحمولة', ru: 'выступ груза', translit: 'буруз аль-хумуля' }],
   },
   {
     id: 'd06', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
@@ -79,7 +79,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Спереди — строго 0 метров! Сзади — максимум 3 метра (от 1 м с красной меткой).',
-    keyTerms: [{ ar: 'من الأمام', ru: 'спереди', translit: 'мин аль-амам' }],
+    keyTerms: [{ ar: 'مقدّمة السيارة', ru: 'передняя часть автомобиля', translit: 'мукаддимат ас-сайяра' }],
   },
   {
     id: 'd07', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
@@ -105,7 +105,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Расписание техосмотра (الفحص الفني) для частных авто в Тунисе: первый через 4 года → с 4 до 10 лет каждые 2 года → после 10 лет каждый год!',
-    keyTerms: [{ ar: 'الفحص الفني الدوري', ru: 'периодический техосмотр', translit: 'аль-фахс аль-фанни ад-даури' }],
+    keyTerms: [{ ar: 'فحص فني دوري', ru: 'периодический техосмотр', translit: 'фахс фанни даури' }],
   },
   {
     id: 'd09', pack: 14, category: 'driver_vehicle', visual: { kind: 'scene_visite_technique' },
@@ -123,7 +123,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
 
   // Pack 15 (15)
   {
-    id: 'd10', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd10', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما الوثائق الأساسية الواجب توفرها داخل السيارة عند كل مراقبة مرورية؟',
     questionRu: 'Какие обязательные документы должны быть при себе в автомобиле?',
     options: [
@@ -133,10 +133,10 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Комплект документов в Тунисе: права, Carte grise, страховка, техосмотр и оплаченный дорожный налог (la vignette).',
-    keyTerms: [{ ar: 'شهادة التسجيل', ru: 'техпаспорт', translit: 'шахадат ат-тасджиль' }, { ar: 'معاليم الجولان', ru: 'дорожный налог (vignette)', translit: 'маъалим аль-джавалян' }],
+    keyTerms: [{ ar: 'الوثائق الأساسية', ru: 'основные документы', translit: 'аль-васаик аль-асасия' }, { ar: 'مراقبة مرورية', ru: 'дорожный контроль', translit: 'муракаба мурурия' }],
   },
   {
-    id: 'd11', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd11', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما هو التصرف الصحيح لتجنب «التعب والنعاس» خلال السفر الطويل؟',
     questionRu: 'Какое правило помогает избежать усталости и сна за рулём в дальней поездке?',
     options: [
@@ -149,7 +149,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'التعب والنعاس', ru: 'усталость и сонливость', translit: 'ат-таъаб ва-н-нуъас' }],
   },
   {
-    id: 'd12', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_safety_distance' },
+    id: 'd12', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_reaction_braking' },
     questionAr: 'كيف يتأثر «حقل الرؤية» الجانبي للسائق عندما تزداد السرعة؟',
     questionRu: 'Как меняется поле зрения водителя при росте скорости?',
     options: [
@@ -162,7 +162,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'حقل الرؤية', ru: 'поле зрения', translit: 'хакль ар-руя' }],
   },
   {
-    id: 'd13', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_alcohol_ban' },
+    id: 'd13', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'بعض الأدوية (مثل أدوية الحساسية أو المهدئات) يمكن أن تسبب أثناء السياقة:',
     questionRu: 'Некоторые лекарства (от аллергии, успокоительные) могут вызвать за рулём:',
     options: [
@@ -175,7 +175,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'الأدوية', ru: 'лекарства', translit: 'аль-адвия' }],
   },
   {
-    id: 'd14', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
+    id: 'd14', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'أين يُفضّل وضع الأمتعة الثقيلة داخل السيارة للحفاظ على توازنها؟',
     questionRu: 'Где лучше размещать тяжёлый багаж для сохранения устойчивости машины?',
     options: [
@@ -188,7 +188,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'الأمتعة الثقيلة', ru: 'тяжёлый багаж', translit: 'аль-амтиъа ас-сакыля' }],
   },
   {
-    id: 'd15', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
+    id: 'd15', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما تأثير الحمولة غير المثبتة داخل المقصورة عند التوقف الفجئي أو الاصطدام؟',
     questionRu: 'Чем опасны незакреплённые предметы в салоне при резком торможении/ударе?',
     options: [
@@ -201,7 +201,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'غير المثبتة', ru: 'незакреплённая', translit: 'гайр аль-мусаббата' }],
   },
   {
-    id: 'd16', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd16', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما هو الترتيب الصحيح لوضعية الأطفال الصغار داخل السيارة؟',
     questionRu: 'Как правильно перевозить маленьких детей в автомобиле?',
     options: [
@@ -211,10 +211,10 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'На руках при аварии удержать ребёнка физически невозможно — обязательно автокресло.',
-    keyTerms: [{ ar: 'مقعد أطفال', ru: 'детское кресло', translit: 'макъад атфаль' }],
+    keyTerms: [{ ar: 'الأطفال الصغار', ru: 'маленькие дети', translit: 'аль-атфаль ас-сигар' }],
   },
   {
-    id: 'd17', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd17', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما هي أهمية ضبط «مسند الرأس» (Appuie-tête) في مقعد السائق؟',
     questionRu: 'Зачем правильно регулировать подголовник сиденья?',
     options: [
@@ -227,7 +227,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'مسند الرأس', ru: 'подголовник', translit: 'муснад ар-раъс' }],
   },
   {
-    id: 'd18', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd18', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'كيف يُنصح بضبط وضعية الجلوس والمسافة من المقود؟',
     questionRu: 'Как правильно настроить посадку водителя относительно руля?',
     options: [
@@ -240,7 +240,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'وضعية الجلوس', ru: 'посадка водителя', translit: 'вадъият аль-джулюс' }],
   },
   {
-    id: 'd19', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_lights_dashboard' },
+    id: 'd19', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'متى يجب تعديل المرايا الجانبية والداخلية؟',
     questionRu: 'Когда необходимо настраивать зеркала заднего вида?',
     options: [
@@ -250,10 +250,10 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Все настройки сиденья, руля, ремня и зеркал делаются до старта.',
-    keyTerms: [{ ar: 'قبل الانطلاق', ru: 'до старта', translit: 'кабль аль-интыляк' }],
+    keyTerms: [{ ar: 'المرايا الجانبية', ru: 'боковые зеркала', translit: 'аль-марая аль-джанибия' }],
   },
   {
-    id: 'd20', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd20', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'يجب على السائق والركاب وضع «حزام الأمان»:',
     questionRu: 'Водитель и пассажиры обязаны пристёгиваться ремнём безопасности:',
     options: [
@@ -266,7 +266,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     keyTerms: [{ ar: 'حزام الأمان', ru: 'ремень безопасности', translit: 'хизам аль-аман' }],
   },
   {
-    id: 'd21', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd21', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_driver_docs' },
     questionAr: 'عند شراء سيارة مستعملة في تونس، ما هي الوثيقة الأساسية لإثبات الملكية؟',
     questionRu: 'Какой документ подтверждает регистрацию и владельца авто в Тунисе?',
     options: [
@@ -276,10 +276,10 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Техпаспорт (البطاقة الرمادية) необходимо переоформить на нового владельца в установленный срок.',
-    keyTerms: [{ ar: 'البطاقة الرمادية', ru: 'техпаспорт (Carte grise)', translit: 'аль-битака ар-рамадия' }],
+    keyTerms: [{ ar: 'سيارة مستعملة', ru: 'подержанный автомобиль', translit: 'сайяра мустаъмаля' }],
   },
   {
-    id: 'd22', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_points_license' },
+    id: 'd22', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_reaction_braking' },
     questionAr: 'ما الذي يؤثر سلباً وبشكل مباشر على «وقت رد الفعل» للسائق؟',
     questionRu: 'Что непосредственно ухудшает (удлиняет) время реакции водителя?',
     options: [
@@ -289,7 +289,7 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Даже 1 лишняя секунда задержки на 90 км/ч — это +25 метров слепого движения!',
-    keyTerms: [{ ar: 'الانشغال', ru: 'отвлечение', translit: 'аль-иншигаль' }],
+    keyTerms: [{ ar: 'وقت رد الفعل', ru: 'время реакции', translit: 'вакт радд аль-фиъль' }],
   },
   {
     id: 'd23', pack: 15, category: 'driver_vehicle', visual: { kind: 'scene_load_overhang' },
@@ -315,6 +315,6 @@ export const Q09_DRIVER_VEHICLE: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Исправность узлов безопасности и контроль выхлопных газов — ключевая задача центров ATTT.',
-    keyTerms: [{ ar: 'نسبة التلوث', ru: 'уровень выбросов/выхлопа', translit: 'нисбат ат-таляввус' }],
+    keyTerms: [{ ar: 'الفحص الفني الدوري', ru: 'периодический техосмотр', translit: 'аль-фахс аль-фанни ад-даури' }],
   },
 ];

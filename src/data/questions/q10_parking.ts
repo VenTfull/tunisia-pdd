@@ -4,7 +4,7 @@ import { Question } from '../../types';
 export const Q10_PARKING: Question[] = [
   // Pack 16 (15)
   {
-    id: 'k01', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k01', pack: 16, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'ما الفرق بين «التوقف» و«الوقوف» في قانون الطرقات التونسي؟',
     questionRu: 'В чём разница между «التوقف» и «الوقوف» в ПДД Туниса?',
     options: [
@@ -14,7 +14,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Запомните навсегда: التوقف (Arrêt) = посадка/высадка у машины; الوقوف (Stationnement) = парковка, водитель ушёл.',
-    keyTerms: [{ ar: 'التوقف / الوقوف', ru: 'остановка / стоянка', translit: 'ат-таваккуф / аль-вукуф' }],
+    keyTerms: [{ ar: 'التوقف', ru: 'остановка', translit: 'ат-таваккуф' }, { ar: 'الوقوف', ru: 'стоянка', translit: 'аль-вукуф' }],
   },
   {
     id: 'k02', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
@@ -27,7 +27,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: '1 полоса (/) запрещает только الوقوف, а короткая التوقف разрешена.',
-    keyTerms: [{ ar: 'دون مغادرة السيارة', ru: 'не покидая автомобиль', translit: 'дуна мугадарат ас-сайяра' }],
+    keyTerms: [{ ar: 'خط أحمر مائل', ru: 'красная косая линия', translit: 'хатт ахмар маиль' }],
   },
   {
     id: 'k03', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_stopping' },
@@ -53,7 +53,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Пунктирная жёлтая = аналог 1 косой полосы (/).',
-    keyTerms: [{ ar: 'أصفر متقطع', ru: 'жёлтый пунктир', translit: 'асфар мутакатты' }],
+    keyTerms: [{ ar: 'متقطع', ru: 'прерывистый', translit: 'мутакаттиъ' }],
   },
   {
     id: 'k05', pack: 16, category: 'parking', visual: { kind: 'scene_curb_yellow_lines' },
@@ -66,7 +66,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Сплошная жёлтая = аналог креста (✕).',
-    keyTerms: [{ ar: 'أصفر متواصل', ru: 'жёлтая сплошная', translit: 'асфар мутавасыль' }],
+    keyTerms: [{ ar: 'متواصل', ru: 'сплошной', translit: 'мутавасыл' }],
   },
   {
     id: 'k06', pack: 16, category: 'parking', visual: { kind: 'sign_parking_alternating' },
@@ -79,7 +79,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Чередующаяся стоянка (الوقوف بالتناوب): 1–15 = первая половина месяца, 16–31 = вторая половина месяца.',
-    keyTerms: [{ ar: 'الوقوف بالتناوب', ru: 'поочерёдная парковка', translit: 'аль-вукуф би-т-танавуб' }],
+    keyTerms: [{ ar: 'من جهة', ru: 'со стороны', translit: 'мин джихат' }],
   },
   {
     id: 'k07', pack: 16, category: 'parking', visual: { kind: 'sign_parking_alternating' },
@@ -92,7 +92,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Смена стороны происходит обычно вечером последнего дня каждого периода.',
-    keyTerms: [{ ar: 'اليوم 20 من الشهر', ru: '20-е число месяца', translit: 'аль-яум 20' }],
+    keyTerms: [{ ar: 'اليوم 20 من الشهر', ru: 'сегодня 20-е число месяца', translit: 'аль-яум ишрун мин аш-шахр' }],
   },
   {
     id: 'k08', pack: 16, category: 'parking', visual: { kind: 'sign_info_one_way' },
@@ -105,7 +105,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'В городе на односторонней улице при отсутствии иных ограничений можно парковаться по ходу движения с обеих сторон. Если машины стоят с двух сторон, слева нельзя парковаться, когда для проезда остаётся меньше 3 м.',
-    keyTerms: [{ ar: 'عرض كافٍ', ru: 'достаточная ширина', translit: 'ард кафин' }],
+    keyTerms: [{ ar: 'اتجاه واحد', ru: 'одно направление', translit: 'иттиджах вахид' }],
   },
   {
     id: 'k09', pack: 16, category: 'parking', visual: { kind: 'sign_danger_two_way' },
@@ -118,10 +118,10 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'На двусторонней дороге парковаться против хода движения (на встречной стороне) запрещено.',
-    keyTerms: [{ ar: 'في اتجاه السير', ru: 'по ходу движения', translit: 'фи иттижах ас-сейр' }],
+    keyTerms: [{ ar: 'طريق ذات اتجاهين', ru: 'двусторонняя дорога', translit: 'тарик зат иттиджахейн' }],
   },
   {
-    id: 'k10', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_stopping' },
+    id: 'k10', pack: 16, category: 'parking', visual: { kind: 'scene_unmarked_crossroad' },
     questionAr: 'هل يجوز التوقف أو الوقوف على بعد مترين من تقاطع داخل المدينة؟',
     questionRu: 'Можно ли остановиться или припарковаться в двух метрах от перекрёстка в городе?',
     options: [
@@ -131,7 +131,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'В городе остановка и стоянка запрещены ближе 3 м от перекрёстка, за городом — ближе 10 м. Расстояние отсчитывается от линии сопряжения тротуаров.',
-    keyTerms: [{ ar: 'يحجب الرؤية', ru: 'закрывает обзор', translit: 'яхджуб ар-руя' }],
+    keyTerms: [{ ar: 'على بعد مترين', ru: 'на расстоянии двух метров', translit: 'аля буъд митрейн' }],
   },
   {
     id: 'k11', pack: 16, category: 'parking', visual: { kind: 'scene_tunnel_lights' },
@@ -144,10 +144,10 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'На мосту и в тоннеле есть исключение для специально оборудованных мест.',
-    keyTerms: [{ ar: 'فوق جسر', ru: 'на мосту', translit: 'фаука джиср' }],
+    keyTerms: [{ ar: 'داخل نفق', ru: 'в тоннеле', translit: 'дахиль нафак' }],
   },
   {
-    id: 'k12', pack: 16, category: 'parking', visual: { kind: 'scene_tram_crossing' },
+    id: 'k12', pack: 16, category: 'parking', visual: { kind: 'scene_urban_road', label: 'bus' },
     questionAr: 'قرب محطة حافلات أو مترو خفيف، ما هي القاعدة الصحيحة للوقوف؟',
     questionRu: 'Какое правило стоянки действует около автобусной или трамвайной остановки?',
     options: [
@@ -160,7 +160,7 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'محطة حافلات', ru: 'автобусная остановка', translit: 'махаттат хафилят' }],
   },
   {
-    id: 'k13', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k13', pack: 16, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'هل يجوز الوقوف أمام مدخل مرآب مخصص لدخول السيارات وخروجها؟',
     questionRu: 'Можно ли поставить автомобиль на стоянку прямо перед въездом в гараж?',
     options: [
@@ -173,7 +173,7 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'مدخل مرآب', ru: 'въезд в гараж', translit: 'мадхаль миръаб' }],
   },
   {
-    id: 'k14', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k14', pack: 16, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'في مكان وقوف غير مضاء داخل المدينة ليلاً، أي أضواء يجب تشغيلها؟',
     questionRu: 'При парковке ночью на неосвещённой улице в городе нужно оставить включёнными:',
     options: [
@@ -186,7 +186,7 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'غير مضاء', ru: 'неосвещённый', translit: 'гайр мудаъ' }],
   },
   {
-    id: 'k15', pack: 16, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k15', pack: 16, category: 'parking', visual: { kind: 'scene_rural_road' },
     questionAr: 'خارج مواطن العمران، أين أركن إذا كان الكتف واسعا وخاليا من المترجلين وغير مخصص لغيري ولا توجد أماكن مهيأة على المعبد؟',
     questionRu: 'Где припарковаться за городом, если на проезжей части нет специальных мест, а широкая обочина свободна и не отведена другим участникам?',
     options: [
@@ -196,12 +196,12 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Обочина должна быть достаточно широкой, не использоваться пешеходами и не быть выделенной для других участников. На проезжей части допустимы специально оборудованные места.',
-    keyTerms: [{ ar: 'الحاشية الترابية', ru: 'обочина', translit: 'аль-хашия ат-турабия' }],
+    keyTerms: [{ ar: 'الكتف', ru: 'обочина', translit: 'аль-катиф' }],
   },
 
   // Pack 17 (9 of 15)
   {
-    id: 'k16', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_stopping' },
+    id: 'k16', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'عند ركن السيارة في «صعود» أو «نزول» حاد، ما الاحتياط الضروري بالإضافة لفرامل اليد؟',
     questionRu: 'Какую дополнительную меру безопасности принять при парковке на крутом уклоне?',
     options: [
@@ -211,10 +211,10 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Передача + ручной тормоз + повёрнутые к бордюру колёса не дадут машине скатиться.',
-    keyTerms: [{ ar: 'فرامل اليد', ru: 'ручной тормоз', translit: 'фарамиль аль-яд' }],
+    keyTerms: [{ ar: 'لفرامل اليد', ru: 'к ручному тормозу', translit: 'ли-фарамиль аль-яд' }],
   },
   {
-    id: 'k17', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k17', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'قبل فتح باب السيارة بعد الوقوف للنزول، ما القاعدة الأساسية؟',
     questionRu: 'Что обязательно проверить перед тем, как открыть дверь при выходе из машины?',
     options: [
@@ -227,7 +227,7 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'فتح باب السيارة', ru: 'открытие двери', translit: 'фатх баб ас-сайяра' }],
   },
   {
-    id: 'k18', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k18', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'ما حكم الوقوف في صف ثان على المعبد؟',
     questionRu: 'Разрешена ли стоянка вторым рядом на проезжей части?',
     options: [
@@ -237,10 +237,10 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Стоянка вторым рядом на проезжей части относится к создающей помехи.',
-    keyTerms: [{ ar: 'الوقوف المزدوج', ru: 'парковка вторым рядом', translit: 'аль-вукуф аль-муздавадж' }],
+    keyTerms: [{ ar: 'في صف ثان', ru: 'во втором ряду', translit: 'фи сафф санин' }],
   },
   {
-    id: 'k19', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k19', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'هل يُسمح بالوقوف على الرصيف المخصص للمترجلين إن كان الرصيف عريضاً؟',
     questionRu: 'Можно ли парковаться на тротуаре, если он широкий?',
     options: [
@@ -250,7 +250,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Стоянка на тротуаре заставляет людей с колясками выходить на проезжую часть.',
-    keyTerms: [{ ar: 'مخصص للمترجلين', ru: 'предназначен пешеходам', translit: 'мухассас ли-ль-мутараджилин' }],
+    keyTerms: [{ ar: 'المخصص للمترجلين', ru: 'предназначенный для пешеходов', translit: 'аль-мухассас ли-ль-мутараджилин' }],
   },
   {
     id: 'k20', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
@@ -263,7 +263,7 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Обратите внимание: общий знак «Конец всех запретов» НЕ отменяет запрет парковки!',
-    keyTerms: [{ ar: 'نفس جهة العلامة', ru: 'та же сторона улицы', translit: 'нафс джихат аль-аляма' }],
+    keyTerms: [{ ar: 'تنتهي صلاحيتها', ru: 'её действие заканчивается', translit: 'тантахи саляхиятуха' }],
   },
   {
     id: 'k21', pack: 17, category: 'parking', visual: { kind: 'scene_breakdown_triangle' },
@@ -279,8 +279,8 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'اضطررت للتوقف', ru: 'вынужден остановиться', translit: 'идтарарту ли-т-таваккуф' }],
   },
   {
-    id: 'k22', pack: 17, category: 'parking', visual: { kind: 'sign_info_crosswalk' },
-    questionAr: 'أين يُمنع الوقوف بخصوص الأماكن المخصّصة لذوي الإعاقة؟',
+    id: 'k22', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road', label: 'accessible' },
+    questionAr: 'هل يجوز الوقوف في الأماكن المخصّصة لذوي الإعاقة دون ترخيص خاص؟',
     questionRu: 'Можно ли парковаться на месте для людей с инвалидностью без специального разрешения?',
     options: [
       { ar: 'نعم لـ 5 دقائق', ru: 'Да, на 5 минут' },
@@ -289,10 +289,10 @@ export const Q10_PARKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Место предназначено для указанной категории пользователей. Без соответствующего права занимать его нельзя.',
-    keyTerms: [{ ar: 'ذوي الإعاقة', ru: 'люди с инвалидностью', translit: 'зави аль-иъака' }],
+    keyTerms: [{ ar: 'لذوي الإعاقة', ru: 'для людей с инвалидностью', translit: 'ли-зави аль-иъака' }],
   },
   {
-    id: 'k23', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_stopping' },
+    id: 'k23', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'هل يُسمح بالتوقف أو الوقوف أمام فوهة إطفاء الحريق (Bouche d\'incendie)؟',
     questionRu: 'Можно ли блокировать пожарный гидрант (فوهة إطفاء الحريق)?',
     options: [
@@ -305,7 +305,7 @@ export const Q10_PARKING: Question[] = [
     keyTerms: [{ ar: 'فوهة إطفاء', ru: 'пожарный гидрант', translit: 'фувахат итфаъ' }],
   },
   {
-    id: 'k24', pack: 17, category: 'parking', visual: { kind: 'sign_prohibit_parking' },
+    id: 'k24', pack: 17, category: 'parking', visual: { kind: 'scene_urban_road' },
     questionAr: 'عند ركن السيارة على مسلك الدراجات الهوائية، ما حكم القانون؟',
     questionRu: 'Стоянка или остановка на велосипедной дорожке:',
     options: [

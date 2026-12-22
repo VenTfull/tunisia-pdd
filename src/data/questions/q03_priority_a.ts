@@ -14,7 +14,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'На нерегулируемом перекрёстке равнозначных дорог водитель уступает тому, кто приближается справа.',
-    keyTerms: [{ ar: 'بدون علامات', ru: 'без знаков', translit: 'бидун алямат' }, { ar: 'أولوية اليمين', ru: 'помеха справа', translit: 'аулявият аль-ямин' }],
+    keyTerms: [{ ar: 'مفترق طريقين', ru: 'перекрёсток двух дорог', translit: 'муфтарак тарикейн' }, { ar: 'القادمة من اليمين', ru: 'приближающаяся справа', translit: 'аль-кадима мин аль-ямин' }],
   },
   {
     id: 'p02', pack: 4, category: 'priority', visual: { kind: 'sign_stop' },
@@ -27,7 +27,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'STOP (قف) всегда требует полной остановки колёс даже на пустом перекрёстке.',
-    keyTerms: [{ ar: 'التوقف التام', ru: 'полная остановка', translit: 'ат-таваккуф ат-тамм' }],
+    keyTerms: [{ ar: 'خالية تماماً', ru: 'совершенно свободная', translit: 'халия тамаман' }],
   },
   {
     id: 'p03', pack: 4, category: 'priority', visual: { kind: 'sign_yield' },
@@ -66,7 +66,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'На равнозначных дорогах при отсутствии регулирования уступают тому, кто едет справа. Выезд с грунтовой дороги или прилегающей территории рассматривается отдельно.',
-    keyTerms: [{ ar: 'خالياً من أي علامة', ru: 'без знаков', translit: 'халиян мин ай аляма' }],
+    keyTerms: [{ ar: 'دون إشارات', ru: 'без знаков', translit: 'дуна ишарат' }],
   },
   {
     id: 'p06', pack: 4, category: 'priority', visual: { kind: 'sign_priority_road' },
@@ -79,7 +79,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Жёлтый ромб (طريق ذات أولوية) даёт преимущество на перекрёстках до знака его отмены.',
-    keyTerms: [{ ar: 'طريق ذات أولوية', ru: 'главная дорога', translit: 'тарик зат аулявия' }],
+    keyTerms: [{ ar: 'المعينة الصفراء', ru: 'ромбовидная жёлтая', translit: 'аль-муайяна ас-сафра' }],
   },
 
   // Pack 5 (15)
@@ -110,7 +110,7 @@ export const Q03_PRIORITY_A: Question[] = [
     keyTerms: [{ ar: 'خارج المدينة', ru: 'вне города', translit: 'харидж аль-мадина' }],
   },
   {
-    id: 'p09', pack: 5, category: 'priority', visual: { kind: 'scene_unmarked_crossroad' },
+    id: 'p09', pack: 5, category: 'priority', visual: { kind: 'scene_unmarked_crossroad', label: 'three' },
     questionAr: 'عند تقاطع بدون علامات مع 3 سيارات (واحدة من اليمين، وأنا، وواحدة من اليسار)، من يمر أولاً؟',
     questionRu: 'На перекрёстке без знаков 3 машины (справа, я, слева). Кто едет первым?',
     options: [
@@ -120,7 +120,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Первой всегда проезжает машина, у которой справа нет других автомобилей (اليمين شاغر).',
-    keyTerms: [{ ar: 'يمينها شاغر', ru: 'справа свободно', translit: 'яминуха шагыр' }],
+    keyTerms: [{ ar: 'بدون علامات', ru: 'без знаков', translit: 'бидун алямат' }],
   },
   {
     id: 'p10', pack: 5, category: 'priority', visual: { kind: 'scene_unmarked_crossroad' },
@@ -159,7 +159,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'При выходе с кольца всегда включаем правый поворотник (الغمّاز الأيمن), чтобы машины на въезде знали ваш манёвр.',
-    keyTerms: [{ ar: 'مغادرة الدوران', ru: 'съезд с кольца', translit: 'мугадарат ад-даваран' }],
+    keyTerms: [{ ar: 'لمغادرة الدوران', ru: 'для съезда с кольца', translit: 'ли-мугадарат ад-даваран' }],
   },
   {
     id: 'p13', pack: 5, category: 'priority', visual: { kind: 'scene_roundabout_yield' },
@@ -172,7 +172,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Для первого выезда направо или прямо держите правую внешнюю полосу; внутренняя — для левого выезда или разворота.',
-    keyTerms: [{ ar: 'المسلك الخارجي', ru: 'внешняя полоса', translit: 'аль-масляк аль-хариджи' }],
+    keyTerms: [{ ar: 'المخرج الأول', ru: 'первый съезд', translit: 'аль-махрадж аль-авваль' }],
   },
   {
     id: 'p14', pack: 5, category: 'priority', visual: { kind: 'sign_stop' },
@@ -185,7 +185,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Передние колёса не должны пересекать стоп-линию; если обзор закрыт — остановитесь у линии, затем аккуратно выдвиньтесь до линии обзора.',
-    keyTerms: [{ ar: 'خط التوقف', ru: 'стоп-линия', translit: 'хатт ат-таваккуф' }],
+    keyTerms: [{ ar: 'أبيض متواصل', ru: 'белый сплошной', translit: 'абъяд мутавасыл' }],
   },
   {
     id: 'p15', pack: 5, category: 'priority', visual: { kind: 'sign_yield' },
@@ -198,10 +198,10 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Сплошная линия — это STOP (قف); широкая прерывистая линия (خط متقطع) — Уступи дорогу (أفسح المجال).',
-    keyTerms: [{ ar: 'خط متقطع عريض', ru: 'широкая прерывистая линия', translit: 'хатт мутакатты арид' }],
+    keyTerms: [{ ar: 'الخط الأرضي', ru: 'линия разметки', translit: 'аль-хатт аль-арды' }],
   },
   {
-    id: 'p16', pack: 5, category: 'priority', visual: { kind: 'sign_stop' },
+    id: 'p16', pack: 5, category: 'priority', visual: { kind: 'sign_stop', label: 'advance' },
     questionAr: 'قبل الوصول إلى مفترق توجد فيه علامة «قف»، قد نرى لوحة صغيرة مكتوب عليها «قف على بعد 150 م». ماذا تعني؟',
     questionRu: 'Табличка «STOP через 150 м» перед перекрёстком означает:',
     options: [
@@ -211,7 +211,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Табличка под перевёрнутым треугольником заранее предупреждает о приближении к STOP.',
-    keyTerms: [{ ar: 'إشارة متقدمة', ru: 'предварительный знак', translit: 'ишара мутакаддима' }],
+    keyTerms: [{ ar: 'لوحة صغيرة', ru: 'небольшая табличка', translit: 'ляуха сагира' }],
   },
   {
     id: 'p17', pack: 5, category: 'priority', visual: { kind: 'sign_priority_road' },
@@ -224,7 +224,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Освободите дорогу, при необходимости остановитесь. Уступайте безопасно, не создавая новой аварийной ситуации.',
-    keyTerms: [{ ar: 'عربة ذات أولوية', ru: 'приоритетный спецтранспорт', translit: 'араба зат аулявия' }],
+    keyTerms: [{ ar: 'سيارة إسعاف', ru: 'машина скорой помощи', translit: 'сайярат исъаф' }],
   },
   {
     id: 'p18', pack: 5, category: 'priority', visual: { kind: 'sign_info_crosswalk' },
@@ -263,7 +263,7 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Приоритет — это право, но не гарантия: всегда убеждайтесь, что другие водители заметили вас и тормозят.',
-    keyTerms: [{ ar: 'الانتباه', ru: 'внимание / осторожность', translit: 'аль-интибах' }],
+    keyTerms: [{ ar: 'دخول أي مفترق', ru: 'въезд на любой перекрёсток', translit: 'духуль аййи муфтарак' }],
   },
   {
     id: 'p21', pack: 5, category: 'priority', visual: { kind: 'scene_unmarked_crossroad' },
@@ -276,6 +276,6 @@ export const Q03_PRIORITY_A: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'При повороте направо на зелёный или без знаков пропустите пешеходов, переходящих пересекаемую улицу.',
-    keyTerms: [{ ar: 'أدور إلى اليمين', ru: 'поворачиваю направо', translit: 'адур иля аль-ямин' }],
+    keyTerms: [{ ar: 'سأدور إلى اليمين', ru: 'поверну направо', translit: 'са-адур иля аль-ямин' }],
   },
 ];

@@ -6,6 +6,7 @@ import {
   Bookmark,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Eye,
   EyeOff,
   Languages,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
 import { getPlanDaySpec } from '../data/studyPlan';
+import { buildHighlightedSegments, TERM_PALETTE, type TextSegment } from '../lib/arabicHighlight';
 import { shuffleOptions } from '../lib/shuffle';
 import { isArabicSpeechSupported, speakArabic, stopSpeech } from '../lib/speech';
 import { hapticImpact, hapticNotify, setVerticalSwipesEnabled, syncTelegramBackButton } from '../lib/telegram';
@@ -59,6 +61,15 @@ function Reference({ id }: { id: string }) {
   );
 }
 
+function renderPlainSegment(seg: TextSegment, index: number) {
+  if (!seg.isLtrToken) return seg.text;
+  return (
+    <bdi key={index} dir="ltr" className="font-sans text-[15px] font-semibold text-sky-100/90 mx-0.5 inline-block">
+      {seg.text}
+    </bdi>
+  );
+}
+
 const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
 const EXAM_QUESTION_SECONDS = 30;
 const PASSING_SCORE = 24;
@@ -90,7 +101,8 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedByIdx, setSelectedByIdx] = useState<Record<number, number | null>>({});
   const [showRuLocal, setShowRuLocal] = useState(false);
-  const [showKeyTerms, setShowKeyTerms] = useState(false);
+  const [showKeyTerms, setShowKeyTerms] = useState(true);
+  const [activeTermIdx, setActiveTermIdx] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -125,7 +137,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   useEffect(() => {
     setShowRuLocal(false);
-    setShowKeyTerms(false);
     setSpeaking(false);
     window.scrollTo(0, 0);
     return stopSpeech;
@@ -248,7 +259,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
     }
   };
 
+  const resetVocabulary = () => {
+    setShowKeyTerms(true);
+    setActiveTermIdx(null);
+  };
+
   const handleNext = () => {
+    resetVocabulary();
     hapticImpact('light');
     if (currentIndex + 1 < deck.length) {
       setCurrentIndex((i) => i + 1);
@@ -276,6 +293,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
   };
 
   const handleRestart = () => {
+    resetVocabulary();
     firstAnswers.current = null;
     firstDeck.current = null;
     setConfirmExit(false);
@@ -470,16 +488,16 @@ export const QuizView: React.FC<QuizViewProps> = ({
                     </span>
                   </div>
                   <p className="text-sm font-bold text-white font-ar text-right" dir="rtl">
-                    {q.questionAr}
+                    {buildHighlightedSegments(q.questionAr, []).map(renderPlainSegment)}
                   </p>
                   <p className="text-xs text-slate-300">{q.questionRu}</p>
                   {!isCorrect && picked !== null && (
                     <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-1.5 text-xs text-rose-200">
-                      Ваш ответ: <span className="font-ar font-semibold" dir="rtl">{q.options[picked].ar}</span> — {q.options[picked].ru}
+                      Ваш ответ: <span className="font-ar font-semibold" dir="rtl">{buildHighlightedSegments(q.options[picked].ar, []).map(renderPlainSegment)}</span> — {q.options[picked].ru}
                     </div>
                   )}
                   <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 text-xs text-emerald-200">
-                    Правильно: <span className="font-ar font-semibold" dir="rtl">{q.options[q.correctIndex].ar}</span> — {q.options[q.correctIndex].ru}
+                    Правильно: <span className="font-ar font-semibold" dir="rtl">{buildHighlightedSegments(q.options[q.correctIndex].ar, []).map(renderPlainSegment)}</span> — {q.options[q.correctIndex].ru}
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
                     {q.explanationRu}
@@ -499,6 +517,13 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const categoryMeta = CATEGORY_MAP[currentQuestion.category];
   const progressPct = ((currentIndex + 1) / deck.length) * 100;
   const canToggleRu = !isExam && !hideRuInitially;
+  const speechSupported = isArabicSpeechSupported();
+  const showVocabHints = !isExam && (isAnswered || !hideRuInitially);
+  const segments = buildHighlightedSegments(currentQuestion.questionAr, showVocabHints ? currentQuestion.keyTerms : []);
+  const toggleTerm = (idx: number) => {
+    setShowKeyTerms(true);
+    setActiveTermIdx(prev => prev === idx ? null : idx);
+  };
   const playQuestion = (slow: boolean) => {
     if (speaking && !slow) {
       stopSpeech();
@@ -619,84 +644,104 @@ export const QuizView: React.FC<QuizViewProps> = ({
         </div>
       </div>
 
-      <TrafficVisual visual={currentQuestion.visual} />
+      <TrafficVisual visual={currentQuestion.visual} revealed={!isExam && isAnswered} />
 
-      {/* Question Card */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/95 p-4 space-y-2.5 shadow-lg">
-        <p
-          className="text-[18px] font-bold text-white font-ar text-right leading-relaxed"
-          dir="rtl"
-          lang="ar"
-        >
-          {currentQuestion.questionAr}
+      <div className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/95 p-3.5 shadow-lg">
+        <div className="flex flex-wrap items-center justify-between gap-1.5">
+          <span className="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
+            Вопрос <span className="ml-1 text-sky-300">AR</span>
+          </span>
+          {speechSupported && (
+            <div className="flex gap-1.5 text-xs font-semibold text-sky-200">
+              <button type="button" onClick={() => playQuestion(false)}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-500/10 px-2.5 py-2 hover:bg-sky-500/15">
+                {speaking ? <Square className="size-3.5" /> : <Volume2 className="size-4" />}
+                {speaking ? 'Остановить' : 'Озвучить'}
+              </button>
+              <button type="button" onClick={() => playQuestion(true)} aria-label="Озвучить медленно, 0.8×"
+                className="cursor-pointer rounded-xl bg-slate-800 px-2.5 py-2 hover:bg-slate-700">
+                0.8×
+              </button>
+            </div>
+          )}
+        </div>
+
+        <p dir="rtl" lang="ar" className="text-[19px] font-bold font-ar text-right leading-[1.95] text-white">
+          {segments.map((seg, i) => {
+            const idx = seg.termIndex;
+            if (idx === null) return renderPlainSegment(seg, i);
+            const palette = TERM_PALETTE[idx % TERM_PALETTE.length];
+            const active = activeTermIdx === idx;
+            return (
+              <button key={i} type="button" aria-pressed={active} onClick={() => toggleTerm(idx)}
+                className={`inline max-w-full cursor-pointer rounded-md border-b-2 px-1 align-baseline leading-[1.55] transition-colors ${active ? palette.inlineActive : palette.inline}`}>
+                {seg.text}
+              </button>
+            );
+          })}
         </p>
 
-        {isArabicSpeechSupported() && (
-          <div className="flex justify-end gap-1.5 text-xs font-semibold text-sky-200">
-            <button type="button" onClick={() => playQuestion(false)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-500/10 px-3 py-2 hover:bg-sky-500/15">
-              {speaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-4 w-4" />}
-              {speaking ? 'Остановить' : 'Озвучить'}
+        {showVocabHints && currentQuestion.keyTerms.length > 0 && (
+          <div className="border-t border-slate-800 pt-1">
+            <button type="button" aria-expanded={showKeyTerms} onClick={() => setShowKeyTerms(v => !v)}
+              className="flex w-full cursor-pointer items-center justify-between gap-1 py-2 text-left text-xs font-medium text-slate-300">
+              Слова в вопросе — нажмите на выделение
+              <ChevronDown className={`size-4 shrink-0 transition-transform ${showKeyTerms ? 'rotate-180' : ''}`} />
             </button>
-            <button type="button" onClick={() => playQuestion(true)} aria-label="Озвучить медленно, 0.8×"
-              className="cursor-pointer rounded-xl bg-slate-800 px-3 py-2 hover:bg-slate-700">
-              0.8×
-            </button>
+            {showKeyTerms && (
+              <div className="space-y-1.5">
+                {currentQuestion.keyTerms.map((term, idx) => {
+                  const palette = TERM_PALETTE[idx % TERM_PALETTE.length];
+                  const active = activeTermIdx === idx;
+                  return (
+                    <div key={term.ar}
+                      className={`@container flex items-center rounded-xl border transition-colors ${active ? palette.chipActive : palette.chip}`}>
+                      <button type="button" aria-pressed={active} onClick={() => toggleTerm(idx)}
+                        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 px-2.5 py-2 text-left @max-[310px]:grid @max-[310px]:grid-cols-[auto_1fr] @max-[310px]:gap-y-0.5">
+                        <span className={`size-2 shrink-0 rounded-full ${palette.dot}`} />
+                        <span className="min-w-0 flex-1 wrap-anywhere text-xs font-semibold text-slate-100 @max-[310px]:col-start-2 @max-[310px]:row-start-2">
+                          {term.ru}
+                          {term.translit && (
+                            <span className="mt-0.5 block text-[11px] font-normal text-slate-400">[{term.translit}]</span>
+                          )}
+                        </span>
+                        <span dir="rtl" lang="ar" className="max-w-[47%] font-ar text-base font-bold @max-[310px]:max-w-full">{term.ar}</span>
+                      </button>
+                      {speechSupported && (
+                        <button type="button" aria-label={`Озвучить ${term.ar}`}
+                          className="mr-1 grid size-9 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-white/10"
+                          onClick={event => {
+                            event.stopPropagation();
+                            setSpeaking(false);
+                            speakArabic(term.ar, true);
+                          }}>
+                          <Volume2 className="size-4" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
         )}
 
         {shouldShowRu && (
-          <p className="text-sm text-sky-200 border-t border-slate-800 pt-2 leading-snug">
+          <p dir="ltr" className="rounded-xl bg-slate-950/65 border border-slate-800/80 px-3 py-2 text-sm text-sky-100 leading-snug">
             {currentQuestion.questionRu}
           </p>
         )}
 
         {!isExam && hideRuInitially && !isAnswered && (
-          <p className="text-[11px] text-amber-300/90 border-t border-slate-800 pt-2">
-            Режим закрепления: перевод и разбор откроются сразу после вашего ответа.
-          </p>
+          <p className="text-xs text-amber-300/90">Перевод, словарь и разбор откроются после ответа.</p>
         )}
 
-        {canToggleRu && (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            {translationMode !== 'always' && !isAnswered && (
-              <button
-                type="button"
-                onClick={() => setShowRuLocal((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 px-2.5 py-1 text-[11px] font-semibold text-slate-200 cursor-pointer"
-              >
-                {showRuLocal ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                {showRuLocal ? 'Скрыть перевод' : 'Показать перевод RU'}
-              </button>
-            )}
-            {currentQuestion.keyTerms.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setShowKeyTerms((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-semibold text-emerald-200 cursor-pointer"
-              >
-                Слова в вопросе ({currentQuestion.keyTerms.length})
-              </button>
-            )}
-          </div>
-        )}
-
-        {!isExam && showKeyTerms && currentQuestion.keyTerms.length > 0 && (
-          <div className="rounded-xl bg-slate-950/80 border border-slate-800 p-2.5 space-y-1.5">
-            {currentQuestion.keyTerms.map((term, idx) => (
-              <div key={idx} className="flex items-center justify-between gap-2 text-xs">
-                <div className="text-left min-w-0">
-                  <span className="font-semibold text-slate-200">{term.ru}</span>
-                  {term.translit && (
-                    <span className="text-slate-500 ml-1.5 text-[10px]">[{term.translit}]</span>
-                  )}
-                </div>
-                <span className="font-ar font-bold text-emerald-300 flex-shrink-0" dir="rtl">
-                  {term.ar}
-                </span>
-              </div>
-            ))}
-          </div>
+        {canToggleRu && translationMode !== 'always' && !isAnswered && (
+          <button type="button" onClick={() => setShowRuLocal(v => !v)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-200">
+            {showRuLocal ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />}
+            {showRuLocal ? 'Скрыть перевод' : 'Показать перевод RU'}
+          </button>
         )}
       </div>
 
@@ -729,20 +774,23 @@ export const QuizView: React.FC<QuizViewProps> = ({
             <button
               key={idx}
               type="button"
+              data-option={idx}
               disabled={isAnswered}
               onClick={() => handleSelectOption(idx)}
               className={`w-full rounded-2xl border p-3.5 text-right transition cursor-pointer disabled:cursor-default ${cardStyle}`}
             >
               <div className="flex items-start gap-3" dir="rtl">
                 <span
-                  className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border text-sm font-extrabold font-ar ${badgeStyle}`}
+                  className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border text-sm font-extrabold font-ar ${badgeStyle}`}
                 >
                   {ARABIC_LETTERS[idx] ?? idx + 1}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <div className="font-ar text-[15px] font-semibold leading-snug">{opt.ar}</div>
+                  <div lang="ar" className="font-ar text-[17px] font-semibold leading-[1.8]">
+                    {buildHighlightedSegments(opt.ar, []).map(renderPlainSegment)}
+                  </div>
                   {shouldShowRu && (
-                    <div className="text-xs text-slate-300 mt-1 text-left font-sans" dir="ltr">
+                    <div className="mt-1.5 text-left font-sans text-sm leading-snug text-slate-300" dir="ltr">
                       {opt.ru}
                     </div>
                   )}

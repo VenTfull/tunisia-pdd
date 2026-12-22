@@ -18,9 +18,11 @@
   }
 }
 
-.font-ar {
-  font-family: var(--font-ar);
-  line-height: 1.55;
+@layer components {
+  .font-ar {
+    font-family: var(--font-ar);
+    line-height: 1.55;
+  }
 }
 
 .safe-bottom {

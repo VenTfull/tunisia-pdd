@@ -53,7 +53,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Ослепление (إبهار) встречного или впереди идущего водителя очень опасно.',
-    keyTerms: [{ ar: 'إبهار', ru: 'ослепление', translit: 'ибхар' }],
+    keyTerms: [{ ar: 'أسير خلفها', ru: 'еду за ней', translit: 'асир хальфаха' }],
   },
   {
     id: 'f05', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_lights_dashboard' },
@@ -66,7 +66,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Дальний свет в тумане слепит самого водителя отражением от капель воды.',
-    keyTerms: [{ ar: 'أضواء الضباب', ru: 'противотуманные фары', translit: 'адва ад-дабаб' }],
+    keyTerms: [{ ar: 'المطر الغزير', ru: 'сильный дождь', translit: 'аль-матар аль-газыр' }],
   },
   {
     id: 'f06', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_lights_dashboard' },
@@ -92,7 +92,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'По всей окружности шины глубина должна быть не менее 1,6 мм.',
-    keyTerms: [{ ar: 'عمق النقوش', ru: 'глубина протектора', translit: 'умк ан-нукуш' }],
+    keyTerms: [{ ar: 'لعمق النقوش', ru: 'для глубины канавок протектора', translit: 'ли-умк ан-нукуш' }],
   },
   {
     id: 'f08', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_tire_tread' },
@@ -105,7 +105,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'При нагреве воздух расширяется и давление завышается примерно на 0,3 бар — проверяйте раз в месяц на холодных.',
-    keyTerms: [{ ar: 'الإطارات باردة', ru: 'холодные шины', translit: 'аль-итарат барида' }],
+    keyTerms: [{ ar: 'ضغط الإطارات', ru: 'давление в шинах', translit: 'дагт аль-итарат' }],
   },
   {
     id: 'f09', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_tire_tread' },
@@ -134,7 +134,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     keyTerms: [{ ar: 'خطر عاجل', ru: 'срочная опасность', translit: 'хатар аджиль' }],
   },
   {
-    id: 'f11', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_lights_dashboard' },
+    id: 'f11', pack: 19, category: 'maintenance_eco', visual: { kind: 'scene_reaction_braking' },
     questionAr: 'ما وظيفة نظام منع انغلاق العجلات (ABS) أثناء الفرملة القوية؟',
     questionRu: 'Какую задачу выполняет система ABS при экстренном торможении?',
     options: [
@@ -211,7 +211,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Длительный холостой ход впустую сжигает топливо и отравляет воздух.',
-    keyTerms: [{ ar: 'إيقاف تشغيل المحرك', ru: 'выключение двигателя', translit: 'икаф ташгиль аль-мухаррик' }],
+    keyTerms: [{ ar: 'انتظار طويل', ru: 'долгое ожидание', translit: 'интизар тавиль' }],
   },
   {
     id: 'f17', pack: 20, category: 'maintenance_eco', visual: { kind: 'scene_tire_tread' },
@@ -251,7 +251,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Оранжевая табличка (لوحة برتقالية) всегда предупреждает об опасных грузах: топливо, газ, химикаты, кислоты.',
-    keyTerms: [{ ar: 'لوحة برتقالية', ru: 'оранжевая табличка', translit: 'ляуха буртукалия' }, { ar: 'مواد خطرة', ru: 'опасные грузы', translit: 'мавадд хатыра' }],
+    keyTerms: [{ ar: 'اللوحة البرتقالية', ru: 'оранжевая табличка', translit: 'аль-ляуха аль-буртукалия' }, { ar: 'الشاحنات', ru: 'грузовики', translit: 'аш-шахинат' }],
   },
   {
     id: 'h02', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
@@ -264,7 +264,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Верхняя строка — код опасности (повтор цифры = усиленная опасность, например 33!). Нижняя — 4-значный номер вещества ООН.',
-    keyTerms: [{ ar: 'رمز الخطر', ru: 'код опасности', translit: 'рамз аль-хатар' }],
+    keyTerms: [{ ar: 'العلوي', ru: 'верхний', translit: 'аль-ульви' }],
   },
   {
     id: 'h03', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
@@ -277,10 +277,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'При аварии такого грузовика продиктуйте оба числа спасателям (198), чтобы они знали, чем тушить!',
-    keyTerms: [{ ar: 'رقم الأمم المتحدة', ru: 'номер ООН (UN)', translit: 'ракам аль-умам аль-муттахида' }],
+    keyTerms: [{ ar: 'السفلي', ru: 'нижний', translit: 'ас-суфли' }],
   },
   {
-    id: 'h04', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h04', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'flame' },
     questionAr: 'ماذا تعني اللافتة المعيّنة الحمراء التي يظهر فيها رسم «شعلة نار»؟',
     questionRu: 'Что обозначает красный ромб с изображением пламени?',
     options: [
@@ -290,10 +290,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Пламя на красном ромбе — горючие жидкости (класс 3, например бензин или дизель).',
-    keyTerms: [{ ar: 'سريعة الاشتعال', ru: 'легковоспламеняющееся', translit: 'сариъат аль-иштиъаль' }],
+    keyTerms: [{ ar: 'شعلة نار', ru: 'язык пламени', translit: 'шулят нар' }],
   },
   {
-    id: 'h05', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h05', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'toxic' },
     questionAr: 'رمز «الجمجمة والعظمتين» على شاحنة نقل مواد خطرة يعني:',
     questionRu: 'Знак черепа и скрещённых костей на грузовике означает:',
     options: [
@@ -303,10 +303,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'При утечке токсичного вещества немедленно покиньте зону против ветра и звоните 198!',
-    keyTerms: [{ ar: 'مواد سامة', ru: 'токсичные вещества', translit: 'мавадд самма' }],
+    keyTerms: [{ ar: 'الجمجمة', ru: 'череп', translit: 'аль-джумджума' }],
   },
   {
-    id: 'h06', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h06', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'corrosive' },
     questionAr: 'ماذا تعني لوحة «أنابيب اختبار تسكب سائلاً على يد» (لون أبيض وأسود)؟',
     questionRu: 'Бело-чёрный ромб с пробирками, капающими на руку и металл, означает:',
     options: [
@@ -316,10 +316,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Никогда не прикасайтесь к вытекшей жидкости около такой фуры.',
-    keyTerms: [{ ar: 'مواد آكلة', ru: 'коррозионные/едкие вещества', translit: 'мавадд аккаля' }],
+    keyTerms: [{ ar: 'أنابيب اختبار', ru: 'пробирки', translit: 'анабиб ихтибар' }],
   },
   {
-    id: 'h07', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h07', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'radiation' },
     questionAr: 'الرمز الأصفر والأبيض على شكل «مروحة ثلاثية» يدلّ على:',
     questionRu: 'Жёлто-белый ромб с символом трилистника (вентилятора) означает:',
     options: [
@@ -329,10 +329,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Трилистник — международный знак радиационной опасности (مواد مشعة).',
-    keyTerms: [{ ar: 'مواد مشعّة', ru: 'радиоактивные материалы', translit: 'мавадд мушиъъа' }],
+    keyTerms: [{ ar: 'مروحة ثلاثية', ru: 'трёхлопастный вентилятор', translit: 'мирваха сулясия' }],
   },
   {
-    id: 'h08', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h08', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'explosive' },
     questionAr: 'الرمز البرتقالي الذي يُظهر «كرة متفجرة» يعني أن الشاحنة تنقل:',
     questionRu: 'Оранжевый ромб с изображением взрывающейся бомбы означает:',
     options: [
@@ -342,7 +342,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Держите повышенную дистанцию и никогда не допускайте искр/сигарет.',
-    keyTerms: [{ ar: 'مواد متفجرة', ru: 'взрывчатые вещества', translit: 'мавадд мутафаджджира' }],
+    keyTerms: [{ ar: 'كرة متفجرة', ru: 'взрывающийся шар', translit: 'кура мутафаджжира' }],
   },
   {
     id: 'h09', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
@@ -355,7 +355,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Цистерны с топливом или газом имеют высокий центр тяжести и огромный риск при столкновении.',
-    keyTerms: [{ ar: 'زيادة مسافة الأمان', ru: 'увеличение дистанции', translit: 'зиядат масафат аль-аман' }],
+    keyTerms: [{ ar: 'مواد خطرة', ru: 'опасные грузы', translit: 'мавадд хатыра' }],
   },
   {
     id: 'h10', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
@@ -368,10 +368,10 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Ветер несёт ядовитые и легковоспламеняющиеся пары — отходите на безопасное расстояние наветренно.',
-    keyTerms: [{ ar: 'عكس اتجاه الريح', ru: 'против ветра', translit: 'акс иттижах ар-рих' }],
+    keyTerms: [{ ar: 'تسرب', ru: 'утечка', translit: 'тасарруб' }],
   },
   {
-    id: 'h11', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
+    id: 'h11', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr', label: 'water' },
     questionAr: 'ماذا يعني وجود حرف «X» قبل رقم الخطر في اللوحة البرتقالية (مثل X423)؟',
     questionRu: 'Что означает буква «X» перед кодом опасности на табличке ADR (напр. X423)?',
     options: [
@@ -381,7 +381,7 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Буква X перед кодом — важный маркер для пожарных: вода вызывает взрывную реакцию!',
-    keyTerms: [{ ar: 'تفاعل مع الماء', ru: 'реакция с водой', translit: 'тафаъуль маъ аль-маъ' }],
+    keyTerms: [{ ar: 'رقم الخطر', ru: 'код опасности', translit: 'ракам аль-хатар' }],
   },
   {
     id: 'h12', pack: 20, category: 'hazmat', visual: { kind: 'scene_hazmat_adr' },
@@ -394,6 +394,6 @@ export const Q12_MAINT_HAZMAT: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Из безопасного места звоните 198. Укажите место происшествия. Сообщите номера с оранжевой таблички, только если они видны издалека. Не приближайтесь к машине.',
-    keyTerms: [{ ar: 'الحماية المدنية', ru: 'гражданская защита', translit: 'аль-химая аль-мадания' }],
+    keyTerms: [{ ar: 'رقم طوارئ', ru: 'номер экстренной службы', translit: 'ракам тавари' }],
   },
 ];

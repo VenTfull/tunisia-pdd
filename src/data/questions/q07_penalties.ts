@@ -40,7 +40,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'При 0 баллов права аннулируются, новая сдача — только спустя 3 месяца.',
-    keyTerms: [{ ar: 'نفاد النقاط', ru: 'исчерпание баллов', translit: 'нафад ан-нукат' }],
+    keyTerms: [{ ar: 'نفاد جميع النقاط', ru: 'потеря всех баллов', translit: 'нафад джамиъ ан-никат' }],
   },
   {
     id: 'l04', pack: 10, category: 'penalties_points', visual: { kind: 'scene_points_license' },
@@ -53,7 +53,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'При потере ≤ 8 баллов — 1 год без нарушений; если потеряно больше — 2 года.',
-    keyTerms: [{ ar: 'بصفة آلية', ru: 'автоматически', translit: 'би-сыфа алия' }],
+    keyTerms: [{ ar: 'الرصيد', ru: 'баланс баллов', translit: 'ар-расыд' }],
   },
   {
     id: 'l05', pack: 10, category: 'penalties_points', visual: { kind: 'scene_alcohol_ban' },
@@ -79,7 +79,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Для стажёров и профессиональных водителей закон требует строго 0,0 г/л.',
-    keyTerms: [{ ar: 'منع بات', ru: 'строгий запрет', translit: 'манъ батт' }],
+    keyTerms: [{ ar: 'النقل العمومي', ru: 'общественный транспорт', translit: 'ан-накль аль-умуми' }],
   },
   {
     id: 'l07', pack: 10, category: 'penalties_points', visual: { kind: 'scene_probation_80' },
@@ -95,7 +95,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'فترة التربّص', ru: 'период стажировки', translit: 'фатрат ат-тарабус' }],
   },
   {
-    id: 'l08', pack: 10, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l08', pack: 10, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما قيمة خطية المخالفة العادية من «الصنف الأول» في تونس؟',
     questionRu: 'Какой штраф за административное нарушение 1 класса в Тунисе?',
     options: [
@@ -108,7 +108,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'الصنف الأول', ru: '1-й класс', translit: 'ас-сынф аль-авваль' }],
   },
   {
-    id: 'l09', pack: 10, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l09', pack: 10, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما قيمة خطية المخالفة من «الصنف الثاني»؟',
     questionRu: 'Какой штраф за нарушение 2 класса?',
     options: [
@@ -123,7 +123,7 @@ export const Q07_PENALTIES: Question[] = [
 
   // Pack 11 (15)
   {
-    id: 'l10', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l10', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما قيمة خطية المخالفة من «الصنف الثالث»؟',
     questionRu: 'Какой штраф за нарушение 3 класса?',
     options: [
@@ -159,7 +159,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Остановитесь перед переездом и дождитесь разрешения движения. Видимость поезда не определяет разрешение на проезд.',
-    keyTerms: [{ ar: 'بصدد الإغلاق', ru: 'в процессе закрытия', translit: 'би-садад аль-игляк' }],
+    keyTerms: [{ ar: 'عبور السكة الحديدية', ru: 'пересечение железной дороги', translit: 'убур ас-сикка аль-хадидия' }],
   },
   {
     id: 'l13', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
@@ -188,7 +188,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'على وجه الخطأ', ru: 'по неосторожности', translit: 'аля ваджх аль-хатаъ' }],
   },
   {
-    id: 'l15', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l15', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'السياقة دون الحصول على رخصة سياقة أو برخصة مسحوبة الصلوحية تُعدّ:',
     questionRu: 'Вождение без прав или с изъятыми/приостановленными правами считается:',
     options: [
@@ -211,10 +211,10 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Требование остановиться действует и на пустой дороге.',
-    keyTerms: [{ ar: 'الإشارة الحمراء', ru: 'красный сигнал', translit: 'аль-ишара аль-хамраъ' }],
+    keyTerms: [{ ar: 'عدم احترام', ru: 'несоблюдение', translit: 'адам ихтирам' }],
   },
   {
-    id: 'l17', pack: 11, category: 'penalties_points', visual: { kind: 'scene_alcohol_ban' },
+    id: 'l17', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'الهروب من مكان الحادث (الفرار) بعد التسبب في ضرر:',
     questionRu: 'Скрытие с места ДТП (الفرار) после причинения ущерба:',
     options: [
@@ -227,7 +227,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'الفرار', ru: 'скрытие с места ДТП', translit: 'аль-фирар' }],
   },
   {
-    id: 'l18', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l18', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'حكم استعمال الهاتف الجوال باليد أثناء السياقة في تونس:',
     questionRu: 'Использование мобильного телефона в руке во время движения в Тунисе:',
     options: [
@@ -240,7 +240,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'الهاتف الجوال', ru: 'мобильный телефон', translit: 'аль-хатиф аль-джавваль' }],
   },
   {
-    id: 'l19', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l19', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ما عقوبة عدم امتثال السائق لأمر التوقف الصادر عن أعوان المرور؟',
     questionRu: 'Отказ подчиниться требованию инспектора об остановке влечёт:',
     options: [
@@ -250,7 +250,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Неподчинение законному требованию полицейского/Нацгвардии (رفض الامتثال) — тяжкая статья.',
-    keyTerms: [{ ar: 'عدم الامتثال', ru: 'неподчинение', translit: 'адам аль-имтисаль' }],
+    keyTerms: [{ ar: 'أعوان المرور', ru: 'сотрудники дорожной полиции', translit: 'аъван аль-мурур' }],
   },
   {
     id: 'l20', pack: 11, category: 'penalties_points', visual: { kind: 'scene_visite_technique' },
@@ -266,7 +266,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'شهادة فحص فني', ru: 'талон техосмотра', translit: 'шахадат фахс фанни' }],
   },
   {
-    id: 'l21', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l21', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'متى يجب دفع خطية المخالفة المخفّضة في تونس لتجنّب مضاعفتها؟',
     questionRu: 'Почему важно оплатить обычный штраф вовремя (в первые дни)?',
     options: [
@@ -276,10 +276,10 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'В Тунисе просрочка оплаты штрафа ведёт к его удвоению и проблемам с выдачей/продлением документов.',
-    keyTerms: [{ ar: 'الأجل القانوني', ru: 'законный срок', translit: 'аль-аджаль аль-кануни' }],
+    keyTerms: [{ ar: 'خطية المخالفة', ru: 'штраф за нарушение', translit: 'хатыйят аль-мухаляфа' }],
   },
   {
-    id: 'l22', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l22', pack: 11, category: 'penalties_points', visual: { kind: 'scene_probation_80' },
     questionAr: 'هل يحق لسائق جديد (متربص) أن يتجاوز السرعة 80 كم/س في الطريق السيارة إذا كان الطقس جافاً؟',
     questionRu: 'Может ли водитель-стажёр ехать быстрее 80 км/ч на автомагистрали в сухую погоду?',
     options: [
@@ -289,10 +289,10 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Ограничение 80 км/ч для стажёра действует непрерывно все 2 года.',
-    keyTerms: [{ ar: 'الطقس الجاف', ru: 'сухая погода', translit: 'ат-такс аль-джафф' }],
+    keyTerms: [{ ar: 'متربص', ru: 'стажёр', translit: 'мутараббис' }],
   },
   {
-    id: 'l23', pack: 11, category: 'penalties_points', visual: { kind: 'scene_alcohol_ban' },
+    id: 'l23', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'تعاطي المخدرات والسياقة تحت تأثيرها يُعتبر:',
     questionRu: 'Вождение под воздействием наркотических веществ считается:',
     options: [
@@ -305,7 +305,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'المخدرات', ru: 'наркотики', translit: 'аль-мухаддират' }],
   },
   {
-    id: 'l24', pack: 11, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l24', pack: 11, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'من هو المسؤول القانوني عن عدم وضع حزام الأمان بالنسبة لراكب قاصر (طفل)؟',
     questionRu: 'Кто несёт ответственность, если несовершеннолетний пассажир не пристёгнут?',
     options: [
@@ -346,7 +346,7 @@ export const Q07_PENALTIES: Question[] = [
     keyTerms: [{ ar: 'الاتجاه المعاكس', ru: 'встречное направление', translit: 'аль-иттижах аль-муъакис' }],
   },
   {
-    id: 'l27', pack: 12, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l27', pack: 12, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'السائق الذي يحاول التهرب من المراقبة المرورية دون إصابات:',
     questionRu: 'Попытка скрыться от дорожного контроля расценивается как:',
     options: [
@@ -356,7 +356,7 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Скрытие от полиции/Нацгвардии всегда усугубляет наказание.',
-    keyTerms: [{ ar: 'مراقبة مرورية', ru: 'дорожный контроль', translit: 'муракаба мурурия' }],
+    keyTerms: [{ ar: 'المراقبة المرورية', ru: 'дорожный контроль', translit: 'аль-муракаба аль-мурурия' }],
   },
   {
     id: 'l28', pack: 12, category: 'penalties_points', visual: { kind: 'scene_alcohol_ban' },
@@ -369,10 +369,10 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Кофе, холодный душ или энергетик не снижают промилле! Печень перерабатывает алкоголь со скоростью около 0,1–0,15 г/л в час.',
-    keyTerms: [{ ar: 'الوقت وحده', ru: 'только время', translit: 'аль-вакт вахдаху' }],
+    keyTerms: [{ ar: 'القهوة المركّزة', ru: 'крепкий кофе', translit: 'аль-кахва аль-муракказа' }],
   },
   {
-    id: 'l29', pack: 12, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l29', pack: 12, category: 'penalties_points', visual: { kind: 'scene_probation_80' },
     questionAr: 'وضع علامة «80» للمتربص على السيارة طوال فترة التربص:',
     questionRu: 'Размещение круглой наклейки «80» для стажёра в течение 2 лет:',
     options: [
@@ -382,10 +382,10 @@ export const Q07_PENALTIES: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Наклейка «80» обязательна на задней части машины (и/или лобовом стекле по регламенту) весь срок стажировки.',
-    keyTerms: [{ ar: 'إجباري', ru: 'обязательный', translit: 'иджбари' }],
+    keyTerms: [{ ar: 'فترة التربص', ru: 'период стажировки', translit: 'фатрат ат-тараббус' }],
   },
   {
-    id: 'l30', pack: 12, category: 'penalties_points', visual: { kind: 'scene_points_license' },
+    id: 'l30', pack: 12, category: 'penalties_points', visual: { kind: 'scene_driver_docs' },
     questionAr: 'ترك محرك السيارة متسبّباً في ضجيج مفرط أو دخان كثيف مضر بالبيئة داخل المدينة:',
     questionRu: 'Чрезмерный шум двигателя/выхлопа или густой чёрный дым в городе:',
     options: [

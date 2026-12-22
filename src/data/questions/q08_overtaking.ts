@@ -14,7 +14,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Сплошную линию (خط متواصل) нельзя пересекать ни для обгона, ни для разворота.',
-    keyTerms: [{ ar: 'خط متواصل', ru: 'сплошная линия', translit: 'хатт мутавасыль' }],
+    keyTerms: [{ ar: 'الخط الفاصل', ru: 'разделительная линия', translit: 'аль-хатт аль-фасыль' }],
   },
   {
     id: 'm02', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right' },
@@ -43,7 +43,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'قمة مرتفع', ru: 'вершина подъёма', translit: 'киммат муртафаъ' }],
   },
   {
-    id: 'm04', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm04', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'ما هي أول خطوة يجب القيام بها قبل الشروع في المجاوزة؟',
     questionRu: 'Какое первое действие перед началом обгона?',
     options: [
@@ -53,10 +53,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Частая авария — начать обгон, когда вас уже обгоняет машина сзади. Всегда проверяйте зеркала и мёртвую зону!',
-    keyTerms: [{ ar: 'النقطة العمياء', ru: 'слепая зона', translit: 'ан-нукта аль-амья' }],
+    keyTerms: [{ ar: 'قبل الشروع', ru: 'перед началом', translit: 'кабля аш-шуруъ' }],
   },
   {
-    id: 'm05', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm05', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'إذا بدأت سيارة أخرى بتجاوزي، ماذا يجب عليّ أن أفعل؟',
     questionRu: 'Если меня начала обгонять другая машина:',
     options: [
@@ -66,7 +66,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Ускорение во время того, как вас обгоняют, — опасное нарушение ПДД.',
-    keyTerms: [{ ar: 'أقصى اليمين', ru: 'крайний правый край', translit: 'акса аль-ямин' }],
+    keyTerms: [{ ar: 'بتجاوزي', ru: 'обгонять меня', translit: 'би-таджавузи' }],
   },
   {
     id: 'm06', pack: 12, category: 'overtaking', visual: { kind: 'sign_danger_narrow' },
@@ -79,7 +79,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Если разъезд на крутом уклоне затруднён, уступает спускающийся. Если необходим задний ход, учитывают типы машин и наличие места для разъезда.',
-    keyTerms: [{ ar: 'العربة النازلة', ru: 'спускающееся авто', translit: 'аль-араба ан-назиля' }],
+    keyTerms: [{ ar: 'صعوبة التقابل', ru: 'затруднённый встречный разъезд', translit: 'суубат ат-такабуль' }],
   },
   {
     id: 'm07', pack: 12, category: 'overtaking', visual: { kind: 'sign_danger_narrow' },
@@ -92,10 +92,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Это правило касается именно заднего хода. При обычном затруднённом разъезде на крутом уклоне уступает спускающийся.',
-    keyTerms: [{ ar: 'مناورة', ru: 'манёвр', translit: 'мунавара' }],
+    keyTerms: [{ ar: 'الرجوع إلى الوراء', ru: 'движение задним ходом', translit: 'ар-руджуъ иля аль-вара' }],
   },
   {
-    id: 'm08', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm08', pack: 12, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'في طريق من مسلكين فقط في الاتجاهين، متى أعود إلى اليمين بعد إتمام المجاوزة؟',
     questionRu: 'Когда можно вернуться в правый ряд после завершения обгона?',
     options: [
@@ -105,7 +105,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Возвращайтесь вправо плавно, включив правый поворотник, только увидев обе фары обогнанного авто в центральном зеркале.',
-    keyTerms: [{ ar: 'المرآة الداخلية', ru: 'салонное зеркало', translit: 'аль-миръат ад-дахилия' }],
+    keyTerms: [{ ar: 'إتمام المجاوزة', ru: 'завершение обгона', translit: 'итмам аль-муджаваза' }],
   },
   {
     id: 'm09', pack: 12, category: 'overtaking', visual: { kind: 'sign_info_crosswalk' },
@@ -118,12 +118,12 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'При закрытом обзоре за машиной может оказаться пешеход. Не начинайте манёвр, пока не убедитесь в безопасности.',
-    keyTerms: [{ ar: 'ممرات المترجلين', ru: 'пешеходные переходы', translit: 'мамаррат аль-мутараджилин' }],
+    keyTerms: [{ ar: 'تحجب الرؤية', ru: 'закрывает обзор', translit: 'тахджуб ар-руъя' }],
   },
 
   // Pack 13 (15)
   {
-    id: 'm10', pack: 13, category: 'overtaking', visual: { kind: 'scene_railway_barrier' },
+    id: 'm10', pack: 13, category: 'overtaking', visual: { kind: 'scene_railway_barrier', label: 'uncontrolled' },
     questionAr: 'هل يجوز تجاوز سيارة عند ممر سكة حديدية دون حواجز أو أنصاف حواجز؟',
     questionRu: 'Можно ли обогнать легковой автомобиль на железнодорожном переезде без шлагбаума или полушлагбаума?',
     options: [
@@ -133,10 +133,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Обгон автомобиля на переезде без шлагбаума или полушлагбаума запрещён.',
-    keyTerms: [{ ar: 'مقاطع السكك الحديدية', ru: 'ж/д переезды', translit: 'макатыъ ас-сикак' }],
+    keyTerms: [{ ar: 'دون حواجز', ru: 'без шлагбаумов', translit: 'дуна хаваджиз' }],
   },
   {
-    id: 'm11', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm11', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'هل يُسمح بالمجاوزة ليلاً إذا لم أتمكن من تقدير سرعة أو بعد الأضواء القادمة؟',
     questionRu: 'Разрешено ли обгонять ночью, если трудно оценить скорость встречных фар?',
     options: [
@@ -146,10 +146,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Ночью расстояние до встречной машины визуально кажется больше — не уверены = не обгоняйте!',
-    keyTerms: [{ ar: 'المخاطرة', ru: 'риск', translit: 'аль-мухатара' }],
+    keyTerms: [{ ar: 'الأضواء القادمة', ru: 'встречные огни', translit: 'аль-адва аль-кадима' }],
   },
   {
-    id: 'm12', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm12', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'عند المجاوزة ليلاً خارج مواطن العمران، كيف أنبّه السائق أمامي بأني سأتجاوزه؟',
     questionRu: 'Как ночью вне города лучше предупредить впереди идущего водителя об обгоне?',
     options: [
@@ -159,7 +159,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Ночью используют короткое мигание дальним светом (إشارة ضوئية), а не громкий сигнал.',
-    keyTerms: [{ ar: 'إشارة ضوئية سريعة', ru: 'короткое мигание фарами', translit: 'ишара дауия сариъа' }],
+    keyTerms: [{ ar: 'أنبّه السائق', ru: 'предупреждаю водителя', translit: 'унаббих ас-саик' }],
   },
   {
     id: 'm13', pack: 13, category: 'overtaking', visual: { kind: 'sign_prohibit_overtaking' },
@@ -172,10 +172,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Исключение под знаком запрета обгона касается только двухколёсных ТС без коляски.',
-    keyTerms: [{ ar: 'بأربع عجلات', ru: 'четырёхколёсные', translit: 'би-арбаъ аджалят' }],
+    keyTerms: [{ ar: 'تسير ببطء', ru: 'движется медленно', translit: 'тасир би-бутъ' }],
   },
   {
-    id: 'm14', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm14', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'قبل تجاوز سيارة تقوم هي بنفسها بمجاوزة شاحنة (مجاوزة مزدوجة) في طريق ذات اتجاهين:',
     questionRu: 'Можно ли идти на «двойной обгон» (обгонять машину, которая сама обгоняет грузовик) на двусторонней дороге?',
     options: [
@@ -198,10 +198,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Для обгона автомобиля на пересечении дорог исключение предусмотрено для обозначенной знаками приоритетной дороги.',
-    keyTerms: [{ ar: 'داخل مفترق', ru: 'внутри перекрёстка', translit: 'дахиль муфтарак' }],
+    keyTerms: [{ ar: 'مفترق طرق متساوية', ru: 'перекрёсток равнозначных дорог', translit: 'муфтарак турук мутасавия' }],
   },
   {
-    id: 'm16', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm16', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'three' },
     questionAr: 'في طريق من ثلاث مسالك ذات اتجاهين، ما هي وظيفة المسلك الأوسط؟',
     questionRu: 'На трёхполосной двусторонней дороге для чего используется средняя полоса?',
     options: [
@@ -214,7 +214,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'ثلاث مسالك', ru: 'три полосы', translit: 'саляс масалик' }],
   },
   {
-    id: 'm17', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm17', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'لماذا يجب تجنّب البقاء طويلاً بجانب شاحنة ثقيلة أثناء تجاوزها؟',
     questionRu: 'Почему не следует долго ехать сбоку от фуры во время обгона?',
     options: [
@@ -224,10 +224,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Завершайте обгон фуры уверенно и быстро, не зависая напротив её колёс.',
-    keyTerms: [{ ar: 'تأثير الهواء', ru: 'воздушный поток', translit: 'таъсир аль-хаваъ' }],
+    keyTerms: [{ ar: 'شاحنة ثقيلة', ru: 'тяжёлый грузовик', translit: 'шахина сакыля' }],
   },
   {
-    id: 'm18', pack: 13, category: 'overtaking', visual: { kind: 'scene_autoroute_rain' },
+    id: 'm18', pack: 13, category: 'overtaking', visual: { kind: 'scene_wet_braking' },
     questionAr: 'أثناء نزول المطر الغزير والضباب، كيف تتغيّر مسافة المجاوزة؟',
     questionRu: 'В дождь и туман как меняется безопасность обгона?',
     options: [
@@ -237,10 +237,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Брызги от шин впереди идущих машин резко ухудшают обзор — откажитесь от сомнительных обгонов.',
-    keyTerms: [{ ar: 'الرذاذ', ru: 'водяная пыль / брызги', translit: 'ар-разаз' }],
+    keyTerms: [{ ar: 'مسافة المجاوزة', ru: 'дистанция обгона', translit: 'масафат аль-муджаваза' }],
   },
   {
-    id: 'm19', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm19', pack: 13, category: 'overtaking', visual: { kind: 'scene_lateral_clearance' },
     questionAr: 'لماذا أترك مسافة جانبية كافية عند تجاوز دراجة هوائية أو نارية؟',
     questionRu: 'Почему при обгоне велосипеда или мотоцикла нужно оставлять широкий боковой интервал?',
     options: [
@@ -250,7 +250,7 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Оставьте не менее метра. Если безопасного интервала нет, дождитесь возможности для обгона.',
-    keyTerms: [{ ar: 'تنحرف فجأة', ru: 'резко вильнуть', translit: 'танхариф фаджъатан' }],
+    keyTerms: [{ ar: 'مسافة جانبية', ru: 'боковой интервал', translit: 'масафа джанибия' }],
   },
   {
     id: 'm20', pack: 13, category: 'overtaking', visual: { kind: 'scene_tram_crossing' },
@@ -263,10 +263,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Трамвай едет по центру — опережение справа допустимо при свободном пространстве и отсутствии людей на остановке.',
-    keyTerms: [{ ar: 'يصعدون أو ينزلون', ru: 'садятся или выходят', translit: 'ясъадун ау янзилюн' }],
+    keyTerms: [{ ar: 'المترو الخفيف', ru: 'лёгкое метро', translit: 'аль-метро аль-хафиф' }],
   },
   {
-    id: 'm21', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm21', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'عندما تتجاوزني عربة أخرى ثم تعود فجأة أمامي فتقلّص مسافة الأمان، ماذا أفعل؟',
     questionRu: 'Другая машина обогнала меня и вклинилась прямо передо мной. Что делать?',
     options: [
@@ -276,10 +276,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Спокойное восстановление дистанции 2 секунд — признак зрелого водителя.',
-    keyTerms: [{ ar: 'دواسة البنزين', ru: 'педаль газа', translit: 'даввасат аль-банзин' }],
+    keyTerms: [{ ar: 'مسافة الأمان', ru: 'безопасная дистанция', translit: 'масафат аль-аман' }],
   },
   {
-    id: 'm22', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm22', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'أثناء تجاوز سيارة بسرعة 90 كم/س، هل يحق لي مؤقتاً تجاوز السرعة القصوى القانونية؟',
     questionRu: 'Разрешено ли во время обгона временно превышать максимальный лимит скорости (например, 90 км/ч)?',
     options: [
@@ -292,7 +292,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'مؤقتاً', ru: 'временно', translit: 'муаккатан' }],
   },
   {
-    id: 'm23', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm23', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'في حالة مجاوزة سيارة طويلة (شاحنة بمقطورة)، ما العامل الحاسم لسلامتي؟',
     questionRu: 'Что критически важно при обгоне длинной фуры с прицепом?',
     options: [
@@ -305,7 +305,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'شاحنة بمقطورة', ru: 'фура с прицепом', translit: 'шахина би-мактуура' }],
   },
   {
-    id: 'm24', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right' },
+    id: 'm24', pack: 13, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'هل يجوز تجاوز سيارة عند الاقتراب من قمة مرتفع تحجب الرؤية إذا كان الخط متقطعا؟',
     questionRu: 'Можно ли обогнать автомобиль перед вершиной подъёма при закрытом обзоре и прерывистой линии?',
     options: [
@@ -315,12 +315,12 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Обгон автомобиля при приближении к вершине подъёма запрещён. Прерывистая разметка сама по себе не отменяет запрет.',
-    keyTerms: [{ ar: 'الرؤية غير كافية', ru: 'видимость недостаточна', translit: 'ар-руя гайр кафия' }],
+    keyTerms: [{ ar: 'قمة مرتفع', ru: 'вершина подъёма', translit: 'киммат муртафаъ' }],
   },
 
   // Pack 14 (6 of 15)
   {
-    id: 'm25', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm25', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'عند انتهاء عملية المجاوزة وإعادة الاندماج على اليمين، ما الغمّاز الذي أستعمله؟',
     questionRu: 'Какой поворотник включаем при возврате в правый ряд после обгона?',
     options: [
@@ -330,10 +330,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Начинаем обгон — левый поворотник; возвращаемся — правый.',
-    keyTerms: [{ ar: 'إعادة الاندماج', ru: 'возвращение в полосу', translit: 'иъадат аль-индимадж' }],
+    keyTerms: [{ ar: 'وإعادة الاندماج', ru: 'и возвращение в полосу', translit: 'ва-иъадат аль-индимадж' }],
   },
   {
-    id: 'm26', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm26', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'هل يجوز تجاوز سيارة على جسر ضيق له مسلكان فقط؟',
     questionRu: 'Можно ли обгонять автомобиль на узком мосту с двумя полосами?',
     options: [
@@ -346,7 +346,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'جسر ضيق', ru: 'узкий мост', translit: 'джиср даик' }],
   },
   {
-    id: 'm27', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm27', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line', label: 'transition' },
     questionAr: 'أثناء سيرك خلف سيارة بطيئة في خط متواصل، اقتربت من مكان يتغير فيه الخط لمتقطع: متى أخرج؟',
     questionRu: 'Перед выходом на обгон в момент перехода сплошной линии в прерывистую:',
     options: [
@@ -356,10 +356,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Нельзя «срезать» конец сплошной линии — дождитесь её полного окончания.',
-    keyTerms: [{ ar: 'بداية الخط المتقطع', ru: 'начало прерывистой', translit: 'бидаят аль-хатт аль-мутакатты' }],
+    keyTerms: [{ ar: 'خط متواصل', ru: 'сплошная линия', translit: 'хатт мутавасыл' }],
   },
   {
-    id: 'm28', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right' },
+    id: 'm28', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'على طريق ذات اتجاه واحد ومسلكين في نفس الاتجاه، أريد التقدم على سيارة بطيئة تسير في المسلك الأيمن:',
     questionRu: 'На односторонней дороге в 2 полосы медленная машина едет справа:',
     options: [
@@ -369,10 +369,10 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Классическое безопасное опережение по левой полосе.',
-    keyTerms: [{ ar: 'مسلكين', ru: 'две полосы', translit: 'маслякейн' }],
+    keyTerms: [{ ar: 'ومسلكين', ru: 'и две полосы', translit: 'ва-маслякейн' }],
   },
   {
-    id: 'm29', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm29', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'إذا كنت أسير في المسلك الأيمن وسط صفين متراصّين (اختناق مروري) وتحرك صفي أسرع قليلاً من الأيسر، هل يُعد ذلك مجاوزة ممنوعة؟',
     questionRu: 'В плотной пробке мой правый ряд двигается чуть быстрее левого. Это запрещённый обгон?',
     options: [
@@ -385,7 +385,7 @@ export const Q08_OVERTAKING: Question[] = [
     keyTerms: [{ ar: 'صفين متراصّين', ru: 'плотные ряды', translit: 'саффейн мутарассейн' }],
   },
   {
-    id: 'm30', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_solid_line' },
+    id: 'm30', pack: 14, category: 'overtaking', visual: { kind: 'scene_overtaking_dashed_right', label: 'general' },
     questionAr: 'قبل المجاوزة، لماذا يُنصح بترك مسافة كافية خلف العربة المراد تجاوزها؟',
     questionRu: 'Зачем перед обгоном держать нормальную дистанцию до машины впереди?',
     options: [
@@ -395,6 +395,6 @@ export const Q08_OVERTAKING: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Если прилипнуть к бамперу грузовика, ничего не видно и приходится резко выскакивать на встречку.',
-    keyTerms: [{ ar: 'رؤية أوضح', ru: 'более чёткий обзор', translit: 'руя аудах' }],
+    keyTerms: [{ ar: 'مسافة كافية', ru: 'достаточная дистанция', translit: 'масафа кафия' }],
   },
 ];

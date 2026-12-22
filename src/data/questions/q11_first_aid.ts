@@ -14,7 +14,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: '1) حماية (оградить место ДТП), 2) إعلام (вызвать 190/197/198/193), 3) إسعاف (первая помощь).',
-    keyTerms: [{ ar: 'حماية / إعلام / إسعاف', ru: 'Защита / Оповещение / Помощь', translit: 'химая / иълям / исъаф' }],
+    keyTerms: [{ ar: 'حادث مرور', ru: 'дорожное происшествие', translit: 'хадис мурур' }],
   },
   {
     id: 'a02', pack: 17, category: 'first_aid', visual: { kind: 'scene_emergency_samu' },
@@ -79,7 +79,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'По Кодексу страхования Туниса срок подачи уведомления о ДТП — 5 рабочих дней (а при краже — 2 дня!).',
-    keyTerms: [{ ar: '5 أيام عمل', ru: '5 рабочих дней', translit: '5 айям амаль' }],
+    keyTerms: [{ ar: 'شركة التأمين', ru: 'страховая компания', translit: 'шарикат ат-тамин' }],
   },
 
   // Pack 18 (15)
@@ -94,7 +94,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Вызовите помощь, следите за дыханием и избегайте движений шеи. Если дыхание ненормальное, сразу сообщите диспетчеру и следуйте указаниям по реанимации.',
-    keyTerms: [{ ar: 'نزع خوذة', ru: 'снятие шлема', translit: 'назъ хуза' }],
+    keyTerms: [{ ar: 'الخوذة', ru: 'шлем', translit: 'аль-хауза' }],
   },
   {
     id: 'a08', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -120,7 +120,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Вызовите помощь и контролируйте дыхание. При подозрении на травму после ДТП не поворачивайте человека автоматически. При ненормальном дыхании следуйте указаниям диспетчера по реанимации.',
-    keyTerms: [{ ar: 'الوضعية الجانبية للسلامة', ru: 'боковое положение (PLS)', translit: 'аль-вадъия аль-джанибия' }],
+    keyTerms: [{ ar: 'فاقد للوعي', ru: 'без сознания', translit: 'факид ли-ль-ваъи' }],
   },
   {
     id: 'a10', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -133,7 +133,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Если ткань пропиталась кровью — не снимайте её, накладывайте новую поверх.',
-    keyTerms: [{ ar: 'الضغط المباشر', ru: 'прямое прижатие', translit: 'ад-дагт аль-мубашир' }],
+    keyTerms: [{ ar: 'نزيف خارجي', ru: 'наружное кровотечение', translit: 'назиф хариджи' }],
   },
   {
     id: 'a11', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -146,7 +146,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Полное открытие капота даст приток кислорода и вспышку пламени! Водой бензин не тушат.',
-    keyTerms: [{ ar: 'طفاية حريق', ru: 'огнетушитель', translit: 'таффаят харик' }],
+    keyTerms: [{ ar: 'محرك السيارة', ru: 'двигатель автомобиля', translit: 'мухаррик ас-сайяра' }],
   },
   {
     id: 'a12', pack: 18, category: 'first_aid', visual: { kind: 'scene_breakdown_triangle' },
@@ -159,7 +159,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 1,
     explanationRu: 'Главная угроза на трассе — вторичные наезды на высокой скорости.',
-    keyTerms: [{ ar: 'الحاجز المعدني', ru: 'отбойник', translit: 'аль-хаджиз аль-маъдани' }],
+    keyTerms: [{ ar: 'الركاب السالمون', ru: 'невредимые пассажиры', translit: 'ар-руккаб ас-салимун' }],
   },
   {
     id: 'a13', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -172,7 +172,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'На автомагистрали называйте километровый столбик и направление движения (например, تونس → سوسة).',
-    keyTerms: [{ ar: 'المكان الدقيق', ru: 'точное место', translit: 'аль-макан ад-дакык' }],
+    keyTerms: [{ ar: 'المعلومات الأساسية', ru: 'основные сведения', translit: 'аль-маълюмат аль-асасия' }],
   },
   {
     id: 'a14', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -185,7 +185,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Начните охлаждение сразу. Не используйте лёд и не отрывайте прилипшую одежду.',
-    keyTerms: [{ ar: 'حروق', ru: 'ожоги', translit: 'хурук' }],
+    keyTerms: [{ ar: 'الإسعاف الأولي', ru: 'первая помощь', translit: 'аль-исъаф аль-аввали' }],
   },
   {
     id: 'a15', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -198,7 +198,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'До приезда специалистов не трогайте положение тела раненого, кроме случаев пожара/дыма.',
-    keyTerms: [{ ar: 'العمود الفقري', ru: 'позвоночник', translit: 'аль-амуд аль-факари' }],
+    keyTerms: [{ ar: 'خطر مباشر', ru: 'непосредственная опасность', translit: 'хатар мубашир' }],
   },
   {
     id: 'a16', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -211,7 +211,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Обязательно заглушите двигатель, затяните ручник и попросите прохожих не курить!',
-    keyTerms: [{ ar: 'تسرب الوقود', ru: 'утечка топлива', translit: 'тасарруб аль-вакуд' }],
+    keyTerms: [{ ar: 'إطفاء محرك السيارة', ru: 'выключение двигателя', translit: 'итфа мухаррик ас-сайяра' }],
   },
   {
     id: 'a17', pack: 18, category: 'first_aid', visual: { kind: 'scene_constat_amiable' },
@@ -227,7 +227,7 @@ export const Q11_FIRST_AID: Question[] = [
     keyTerms: [{ ar: 'تحديد المسؤولية', ru: 'определение виновности', translit: 'тахдид аль-масъулия' }],
   },
   {
-    id: 'a18', pack: 18, category: 'first_aid', visual: { kind: 'scene_constat_amiable' },
+    id: 'a18', pack: 18, category: 'first_aid', visual: { kind: 'scene_driver_docs' },
     questionAr: 'في حالة سرقة السيارة في تونس، ما هو الأجل القانوني لإعلام شركة التأمين؟',
     questionRu: 'При угоне/краже автомобиля в какой срок нужно уведомить страховую компанию?',
     options: [
@@ -250,7 +250,7 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Даже без медицинских навыков вы обязаны защитить место ДТП и вызвать 190/197/198.',
-    keyTerms: [{ ar: 'شخص في خطر', ru: 'человек в опасности', translit: 'шахс фи хатар' }],
+    keyTerms: [{ ar: 'المساعدة الإجبارية', ru: 'обязательная помощь', translit: 'аль-мусаада аль-иджбария' }],
   },
   {
     id: 'a20', pack: 18, category: 'first_aid', visual: { kind: 'scene_first_aid_pas' },
@@ -276,6 +276,6 @@ export const Q11_FIRST_AID: Question[] = [
     ],
     correctIndex: 0,
     explanationRu: 'Никогда не трясите голову и шею пострадавшего! Если не отвечает, проверьте дыхание (не более 10 секунд).',
-    keyTerms: [{ ar: 'مخاطبته', ru: 'обратиться к нему', translit: 'мухатабатуху' }],
+    keyTerms: [{ ar: 'الشخص المصاب', ru: 'пострадавший', translit: 'аш-шахс аль-мусаб' }],
   },
 ];
