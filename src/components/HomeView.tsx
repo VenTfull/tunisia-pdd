@@ -3,6 +3,7 @@ import React from 'react';
 import {
   AlertCircle,
   Bookmark,
+  BookOpen,
   CalendarCheck,
   Car,
   ChevronRight,
@@ -12,6 +13,7 @@ import {
   IdCard,
   MoveHorizontal,
   Play,
+  Repeat2,
   ShieldAlert,
   Signpost,
   SquareParking,
@@ -33,6 +35,8 @@ interface HomeViewProps {
   onStartPlanDay: (dayNumber: number) => void;
   onStartExam: (timed: boolean) => void;
   onStartCited: () => void;
+  dueSrsCount: number;
+  onStartSrsDue: () => void;
   onStartCategory: (categoryId: CategoryId) => void;
   onStartMistakes: () => void;
   onStartBookmarks: () => void;
@@ -75,6 +79,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onStartPlanDay,
   onStartExam,
   onStartCited,
+  dueSrsCount,
+  onStartSrsDue,
   onStartCategory,
   onStartMistakes,
   onStartBookmarks,
@@ -279,10 +285,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </div>
 
+      {dueSrsCount > 0 && (
+        <button type="button" onClick={onStartSrsDue}
+          className="flex w-full items-center gap-2 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-left text-sm font-bold text-emerald-200 hover:bg-emerald-500/15 active:scale-[0.99] transition cursor-pointer">
+          <Repeat2 className="h-4 w-4 shrink-0" />
+          <span className="flex-1">Повтор SRS сегодня · {dueSrsCount}</span>
+          <ChevronRight className="h-4 w-4 shrink-0" />
+        </button>
+      )}
+
       <button type="button" onClick={onStartCited}
-        className="w-full rounded-2xl border border-sky-500/30 bg-sky-500/10 p-4 text-left text-sky-100">
-        <span className="block font-bold">Вопросы с источниками · {citedIds.size}</span>
-        <span className="block mt-1 text-xs">Начать тренировку. После ответа можно открыть документ и проверить правило.</span>
+        className="flex w-full items-center gap-2 rounded-2xl border border-sky-500/30 bg-sky-500/10 p-3 text-left text-sky-200 hover:bg-sky-500/15 active:scale-[0.99] transition cursor-pointer">
+        <BookOpen className="h-4 w-4 shrink-0" />
+        <span className="flex-1">
+          <span className="block text-sm font-bold">Вопросы с источниками · {citedIds.size}</span>
+          <span className="mt-1 block text-xs text-slate-300">После ответа можно сверить правило с документом.</span>
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0" />
       </button>
       <div>
         <div className="flex items-center justify-between px-1 mb-2.5">

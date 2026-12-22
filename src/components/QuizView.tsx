@@ -1,22 +1,27 @@
 import { references } from '../data/references';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
   Languages,
   RefreshCw,
   RotateCcw,
+  Square,
   Timer,
   Trophy,
+  Volume2,
   XCircle,
 } from 'lucide-react';
 import { CATEGORY_MAP } from '../data/categories';
 import { getPlanDaySpec } from '../data/studyPlan';
-import { hapticImpact, hapticNotify, setVerticalSwipesEnabled } from '../lib/telegram';
+import { shuffleOptions } from '../lib/shuffle';
+import { isArabicSpeechSupported, speakArabic, stopSpeech } from '../lib/speech';
+import { hapticImpact, hapticNotify, setVerticalSwipesEnabled, syncTelegramBackButton } from '../lib/telegram';
 import { CategoryId, ExamAttempt, Question, QuizMode, TranslationMode } from '../types';
 import { TrafficVisual } from './TrafficVisual';
 
@@ -42,11 +47,16 @@ interface QuizViewProps {
   onExit: () => void;
 }
 
-function Reference({id}: {id: string}) {
+function Reference({ id }: { id: string }) {
   const source = references.find(([ids]) => ids.includes(id));
-  return source
-    ? <a className="block text-xs text-sky-300 underline" href={source[2]} target="_blank" rel="noopener noreferrer">{source[1]} ↗</a>
-    : <span className="block text-xs text-slate-400">Сверка с источником не завершена</span>;
+  if (!source) return null;
+  return (
+    <a href={source[2]} target="_blank" rel="noopener noreferrer"
+      className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1.5 text-xs text-sky-200 hover:bg-sky-500/15">
+      <BookOpen className="h-3.5 w-3.5 shrink-0" />
+      <span>{source[1]}</span> ↗
+    </a>
+  );
 }
 
 const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
@@ -82,13 +92,27 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const [showRuLocal, setShowRuLocal] = useState(false);
   const [showKeyTerms, setShowKeyTerms] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
   const [examFilter, setExamFilter] = useState<'mistakes' | 'all'>('mistakes');
   const [timeLeft, setTimeLeft] = useState(EXAM_QUESTION_SECONDS);
   const startedAtRef = useRef<number>(Date.now());
   const savedResultRef = useRef(false);
 
   const firstAnswers = useRef<typeof selectedByIdx | null>(null);
+  const firstDeck = useRef<Question[] | null>(null);
   const deadline = useRef(0);
+
+  const guardExit = isExam && !finished && currentIndex > 0;
+  const requestExit = useCallback(() => {
+    if (guardExit) setConfirmExit(true);
+    else onExit();
+  }, [guardExit, onExit]);
+
+  useEffect(() => {
+    syncTelegramBackButton(true, requestExit);
+    return () => syncTelegramBackButton(false);
+  }, [requestExit]);
 
   useEffect(() => {
     setVerticalSwipesEnabled(false);
@@ -102,7 +126,9 @@ export const QuizView: React.FC<QuizViewProps> = ({
   useEffect(() => {
     setShowRuLocal(false);
     setShowKeyTerms(false);
+    setSpeaking(false);
     window.scrollTo(0, 0);
+    return stopSpeech;
   }, [currentIndex, deck, finished]);
 
   useEffect(() => {
@@ -233,6 +259,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     if (hasRetryLoop && retryQueue.length > 0) {
       if (firstPassScore === null) {
         firstAnswers.current = selectedByIdx;
+        firstDeck.current = deck;
         setFirstPassScore(summary.score);
       }
       const nextRetry = [...retryQueue];
@@ -250,8 +277,10 @@ export const QuizView: React.FC<QuizViewProps> = ({
 
   const handleRestart = () => {
     firstAnswers.current = null;
+    firstDeck.current = null;
+    setConfirmExit(false);
     setExamFilter('mistakes');
-    setDeck(questions);
+    setDeck(questions.map(q => shuffleOptions(q)));
     setInRetryRound(false);
     setRetryQueue([]);
     setFirstPassScore(null);
@@ -290,7 +319,7 @@ export const QuizView: React.FC<QuizViewProps> = ({
     const shownTotal = questions.length;
     const passed = summary.passed;
     const answers = firstAnswers.current ?? selectedByIdx;
-    const reviewItems = questions
+    const reviewItems = (firstDeck.current ?? deck)
       .map((q, idx) => ({ q, idx, picked: answers[idx] ?? null }))
       .filter((item) => (examFilter === 'all' ? true : item.picked !== item.q.correctIndex));
 
@@ -446,11 +475,11 @@ export const QuizView: React.FC<QuizViewProps> = ({
                   <p className="text-xs text-slate-300">{q.questionRu}</p>
                   {!isCorrect && picked !== null && (
                     <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-1.5 text-xs text-rose-200">
-                      Ваш ответ: <span className="font-ar font-semibold">{q.options[picked].ar}</span> — {q.options[picked].ru}
+                      Ваш ответ: <span className="font-ar font-semibold" dir="rtl">{q.options[picked].ar}</span> — {q.options[picked].ru}
                     </div>
                   )}
                   <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 text-xs text-emerald-200">
-                    Правильно: <span className="font-ar font-semibold">{q.options[q.correctIndex].ar}</span> — {q.options[q.correctIndex].ru}
+                    Правильно: <span className="font-ar font-semibold" dir="rtl">{q.options[q.correctIndex].ar}</span> — {q.options[q.correctIndex].ru}
                   </div>
                   <p className="text-xs text-slate-300 leading-relaxed bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
                     {q.explanationRu}
@@ -470,17 +499,46 @@ export const QuizView: React.FC<QuizViewProps> = ({
   const categoryMeta = CATEGORY_MAP[currentQuestion.category];
   const progressPct = ((currentIndex + 1) / deck.length) * 100;
   const canToggleRu = !isExam && !hideRuInitially;
+  const playQuestion = (slow: boolean) => {
+    if (speaking && !slow) {
+      stopSpeech();
+      setSpeaking(false);
+      return;
+    }
+    setSpeaking(speakArabic(currentQuestion.questionAr, slow, () => setSpeaking(false)));
+  };
   const shouldShowRu =
     !isExam &&
     (isAnswered || (!hideRuInitially && (translationMode === 'always' || showRuLocal)));
 
-  return (
-    <div className="space-y-3 pb-24">
+  const exitDialog = confirmExit && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="exit-title" aria-describedby="exit-detail"
+        onKeyDown={event => { if (event.key === 'Escape') setConfirmExit(false); }}
+        className="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-5 shadow-xl">
+        <h2 id="exit-title" className="text-lg font-bold text-white">Прервать экзамен?</h2>
+        <p id="exit-detail" className="mb-5 mt-1 text-sm text-slate-300">Текущий прогресс попытки не сохранится.</p>
+        <div className="flex gap-2 text-sm font-bold">
+          <button type="button" autoFocus onClick={() => setConfirmExit(false)}
+            className="flex-1 cursor-pointer rounded-xl bg-emerald-500 px-3 py-3 text-slate-950">
+            Продолжить экзамен
+          </button>
+          <button type="button" onClick={onExit}
+            className="cursor-pointer rounded-xl bg-rose-500/15 px-4 py-3 text-rose-200">
+            Выйти
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const activeQuestion = (
+    <div className="space-y-3 pb-24" inert={confirmExit}>
       {/* Top toolbar */}
       <div className="flex items-center justify-between gap-2">
         <button
           type="button"
-          onClick={onExit}
+          onClick={requestExit}
           className="inline-flex items-center gap-1 rounded-xl bg-slate-900 border border-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -572,6 +630,20 @@ export const QuizView: React.FC<QuizViewProps> = ({
         >
           {currentQuestion.questionAr}
         </p>
+
+        {isArabicSpeechSupported() && (
+          <div className="flex justify-end gap-1.5 text-xs font-semibold text-sky-200">
+            <button type="button" onClick={() => playQuestion(false)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-sky-500/10 px-3 py-2 hover:bg-sky-500/15">
+              {speaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-4 w-4" />}
+              {speaking ? 'Остановить' : 'Озвучить'}
+            </button>
+            <button type="button" onClick={() => playQuestion(true)} aria-label="Озвучить медленно, 0.8×"
+              className="cursor-pointer rounded-xl bg-slate-800 px-3 py-2 hover:bg-slate-700">
+              0.8×
+            </button>
+          </div>
+        )}
 
         {shouldShowRu && (
           <p className="text-sm text-sky-200 border-t border-slate-800 pt-2 leading-snug">
@@ -730,4 +802,6 @@ export const QuizView: React.FC<QuizViewProps> = ({
       )}
     </div>
   );
+
+  return <>{activeQuestion}{exitDialog}</>;
 };

@@ -16,7 +16,9 @@ import {
   sortQuestionsAntiRepeat,
 } from './data/studyPlan';
 import {
+  getDueSrsQuestionIds,
   hydrateProgressFromCloud,
+  importProgressJson,
   loadLocalProgress,
   markPlanDayCompleted,
   recordExamResult,
@@ -34,10 +36,12 @@ import {
 } from './lib/telegram';
 import { AppScreen, CategoryId, ExamAttempt, Question, QuizMode, UserProgress } from './types';
 
+const questionsById = new Map(QUESTIONS.map(q => [q.id, q]));
+
 export const App: React.FC = () => {
   const [screen, setScreen] = useState<AppScreen>({ name: 'home' });
   const [quizPool, setQuizPool] = useState<Question[]>([]);
-  const [quizMode, setQuizMode] = useState<QuizMode>({ type: 'practice' });
+  const [quizSessionId, setQuizSessionId] = useState(0);
   const [progress, setProgress] = useState<UserProgress>(() => loadLocalProgress());
   const [userFirstName, setUserFirstName] = useState<string | null>(null);
 
@@ -51,12 +55,12 @@ export const App: React.FC = () => {
 
   const goBackFromQuiz = useCallback(() => {
     hapticImpact('light');
-    if (quizMode.type === 'plan_day') {
+    if (screen.name === 'quiz' && screen.mode.type === 'plan_day') {
       setScreen({ name: 'plan' });
     } else {
       setScreen({ name: 'home' });
     }
-  }, [quizMode]);
+  }, [screen]);
 
   const goHome = useCallback(() => {
     hapticImpact('light');
@@ -64,12 +68,17 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (screen.name === 'quiz') {
-      syncTelegramBackButton(true, goBackFromQuiz);
-    } else {
-      syncTelegramBackButton(screen.name !== 'home', goHome);
-    }
-  }, [screen.name, goHome, goBackFromQuiz]);
+    // QuizView handles both back buttons, including the exam exit guard.
+    if (screen.name === 'quiz') return;
+    syncTelegramBackButton(screen.name !== 'home', goHome);
+    return () => syncTelegramBackButton(false);
+  }, [screen.name, goHome]);
+
+  const dueQuestions = useMemo(() => {
+    return getDueSrsQuestionIds(progress)
+      .map(id => questionsById.get(id))
+      .filter((q): q is Question => q !== undefined);
+  }, [progress]);
 
   const questionsByCategory = useMemo(() => {
     const map = {} as Record<CategoryId, number>;
@@ -85,6 +94,8 @@ export const App: React.FC = () => {
       let pool: Question[] = [];
       if (mode.type === 'exam') {
         pool = buildOfficialExamQuestions(QUESTIONS, progress);
+      } else if (mode.type === 'srs_due') {
+        pool = dueQuestions;
       } else if (mode.type === 'plan_day') {
         const spec = getPlanDaySpec(mode.dayNumber);
         pool = buildPlanDayQuestions(spec, QUESTIONS, progress);
@@ -104,11 +115,11 @@ export const App: React.FC = () => {
           progress
         );
       }
-      setQuizMode(mode);
+      setQuizSessionId(id => id + 1);
       setQuizPool(pool.map(q => shuffleOptions(q)));
       setScreen({ name: 'quiz', mode });
     },
-    [progress]
+    [progress, dueQuestions]
   );
 
   const handlePracticeAnswer = useCallback(
@@ -184,6 +195,8 @@ export const App: React.FC = () => {
             onStartPlanDay={(day) => launchQuiz({ type: 'plan_day', dayNumber: day })}
             onStartExam={(timed) => launchQuiz({ type: 'exam', timed })}
             onStartCited={() => launchQuiz({ type: 'practice', citedOnly: true })}
+            dueSrsCount={dueQuestions.length}
+            onStartSrsDue={() => launchQuiz({ type: 'srs_due' })}
             onStartCategory={(categoryId) => launchQuiz({ type: 'practice', categoryId })}
             onStartMistakes={() => launchQuiz({ type: 'mistakes' })}
             onStartBookmarks={() => launchQuiz({ type: 'bookmarks' })}
@@ -200,7 +213,7 @@ export const App: React.FC = () => {
 
         {screen.name === 'quiz' && (
           <QuizView
-            key={screen.mode.type === 'plan_day' ? screen.mode.dayNumber : screen.mode.type}
+            key={quizSessionId}
             mode={screen.mode}
             questions={quizPool}
             bookmarkIds={progress.bookmarkIds}
@@ -229,6 +242,7 @@ export const App: React.FC = () => {
             totalQuestions={QUESTIONS.length}
             progress={progress}
             onResetProgress={handleResetProgress}
+            onImportProgress={raw => setProgress(importProgressJson(raw))}
           />
         )}
       </main>

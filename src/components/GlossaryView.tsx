@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
-import { BookText, Check, Layers, RotateCw, Search } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { BookText, Check, Layers, RotateCw, Search, Volume2 } from 'lucide-react';
+import { isArabicSpeechSupported, speakArabic, stopSpeech } from '../lib/speech';
 import { GLOSSARY_TERMS } from '../data/glossary';
 import { hapticImpact, hapticNotify } from '../lib/telegram';
 import { GlossaryCategory } from '../types';
@@ -44,6 +45,19 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ learnedIds, onSetLea
   }, [filteredTerms, learnedIds]);
 
   const activeCard = deck[cardIdx % Math.max(1, deck.length)];
+  const speechSupported = isArabicSpeechSupported();
+  useEffect(() => stopSpeech, [subMode, cardIdx, activeCard?.id, filteredTerms]);
+
+  const speaker = (text: string) => speechSupported && (
+    <button type="button" aria-label="Озвучить термин"
+      className="shrink-0 cursor-pointer rounded-xl bg-sky-500/10 p-2 text-sky-200 hover:bg-sky-500/15"
+      onClick={event => {
+        event.stopPropagation();
+        speakArabic(text);
+      }}>
+      <Volume2 className="h-4 w-4" />
+    </button>
+  );
 
   const handleCardAnswer = (learned: boolean) => {
     if (!activeCard) return;
@@ -148,11 +162,12 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ learnedIds, onSetLea
                     className="rounded-2xl border border-slate-800 bg-slate-900/90 px-3.5 py-2.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <span className="text-sm font-bold text-white">{term.ru}</span>
-                        <span className="text-base font-extrabold font-ar text-emerald-300 flex-shrink-0" dir="rtl">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex-1 text-sm font-bold text-white">{term.ru}</span>
+                        <span className="max-w-[50%] text-base font-extrabold font-ar text-emerald-300" dir="rtl">
                           {term.ar}
                         </span>
+                        {speaker(term.ar)}
                       </div>
                       <div className="flex items-center justify-between gap-2 mt-0.5">
                         <span className="text-[11px] text-slate-400">[{term.translitRu}]</span>
@@ -188,12 +203,13 @@ export const GlossaryView: React.FC<GlossaryViewProps> = ({ learnedIds, onSetLea
               </div>
 
               <div
-                className="card-flip-scene cursor-pointer"
+                className="card-flip-scene relative cursor-pointer"
                 onClick={() => {
                   hapticImpact('light');
                   setFlipped((f) => !f);
                 }}
               >
+                <div className="absolute right-3 top-3 z-10">{speaker(activeCard.ar)}</div>
                 <div className={`card-flip-inner ${flipped ? 'is-flipped' : ''}`}>
                   {/* Front: Arabic */}
                   <div className="card-face rounded-3xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-800 p-6 flex flex-col items-center justify-center text-center shadow-xl">

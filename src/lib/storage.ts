@@ -133,20 +133,93 @@ export async function hydrateProgressFromCloud(): Promise<UserProgress | null> {
 
 let cloudSaveTimer: number | null = null;
 
-export function saveProgress(progress: UserProgress): void {
-  localRevision++;
+export function saveProgress(progress: UserProgress, requireLocalSave = false): void {
   const serialized = JSON.stringify(progress);
   try {
     localStorage.setItem(STORAGE_KEY_V2, serialized);
   } catch {
-    // Ignore quota error
+    if (requireLocalSave) throw new Error('Не удалось сохранить копию. Проверьте свободное место и доступ к хранилищу.');
   }
+  localRevision++;
+  if (typeof window === 'undefined') return;
   if (cloudSaveTimer !== null) {
     window.clearTimeout(cloudSaveTimer);
   }
   cloudSaveTimer = window.setTimeout(() => {
     void cloudStorageSet(CLOUD_PREFIX, serialized);
   }, 600);
+}
+
+export function getDueSrsQuestionIds(progress: UserProgress): string[] {
+  return Object.entries(progress.srs)
+    .filter(([, [box, dueDay]]) => box >= 1 && box < 5 && dueDay <= progress.currentPlanDay)
+    .sort(([, a], [, b]) => a[1] - b[1] || a[0] - b[0])
+    .map(([id]) => id);
+}
+
+export function exportProgressJson(progress: UserProgress): string {
+  return JSON.stringify(progress);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isDate(value: unknown): boolean {
+  return typeof value === 'string' && Number.isFinite(Date.parse(value));
+}
+
+function validEntries(value: unknown, check: (entry: unknown, key: string) => boolean): boolean {
+  return isRecord(value) && Object.entries(value).every(([key, entry]) => check(entry, key));
+}
+
+// Validate before normalizing so a broken backup cannot silently reset saved progress.
+function isProgressBackup(data: unknown): boolean {
+  if (!isRecord(data)) return false;
+  const isScore = (item: Record<string, unknown>) =>
+    isCount(item.score) && isCount(item.total) && item.total > 0 && item.score <= item.total;
+
+  return [data.mistakeIds, data.bookmarkIds, data.learnedGlossaryIds].every(
+    ids => Array.isArray(ids) && ids.every(id => typeof id === 'string' && id.length > 0)
+  ) &&
+    validEntries(data.answeredIds, answer => typeof answer === 'boolean') &&
+    validEntries(data.categoryStats, stat => isRecord(stat) && isCount(stat.answered) &&
+      isCount(stat.correct) && stat.correct <= stat.answered) &&
+    Array.isArray(data.examHistory) && data.examHistory.every(exam =>
+      isRecord(exam) && typeof exam.id === 'string' && isDate(exam.date) && isScore(exam) &&
+      typeof exam.passed === 'boolean' && isCount(exam.durationSec) &&
+      validEntries(exam.categoryBreakdown, stat => isRecord(stat) && isCount(stat.right) &&
+        isCount(stat.total) && stat.right <= stat.total)
+    ) &&
+    [data.streakDays, data.todayCount, data.seenCounter].every(isCount) &&
+    (data.lastStudyDate === '' || isDate(data.lastStudyDate)) &&
+    isCount(data.dailyGoal) && data.dailyGoal > 0 &&
+    (data.translationMode === 'toggle' || data.translationMode === 'always') &&
+    validEntries(data.srs, tuple => Array.isArray(tuple) && tuple.length === 4 &&
+      tuple.every(isCount) && tuple[0] <= 5) &&
+    isCount(data.currentPlanDay) && data.currentPlanDay >= 1 && data.currentPlanDay <= 60 &&
+    validEntries(data.completedPlanDays, (day, key) =>
+      /^([1-9]|[1-5]\d|60)$/.test(key) && isRecord(day) && isScore(day) && isDate(day.completedAt)
+    );
+}
+
+export function importProgressJson(rawJson: string): UserProgress {
+  let data: unknown;
+  try {
+    data = JSON.parse(rawJson);
+  } catch {
+    throw new Error('Некорректный JSON. Выберите файл резервной копии.');
+  }
+  if (!isProgressBackup(data)) {
+    throw new Error('В файле нет корректной резервной копии прогресса ПДД Туниса.');
+  }
+  const progress = normalizeProgress(data);
+  saveProgress(progress, true);
+  return progress;
 }
 
 function touchStreakAndToday(progress: UserProgress, addCount: number): UserProgress {

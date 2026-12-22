@@ -234,6 +234,7 @@ export type QuizMode =
   | { type: 'practice'; categoryId?: CategoryId; citedOnly?: boolean }
   | { type: 'mistakes' }
   | { type: 'bookmarks' }
+  | { type: 'srs_due' }
   | { type: 'exam'; timed: boolean }
   | { type: 'plan_day'; dayNumber: number };
 
